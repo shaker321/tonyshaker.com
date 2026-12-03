@@ -1,0 +1,368 @@
+diff --git a/companies/index.html b/companies/index.html
+index 1d97add..ac7f732 100644
+--- a/companies/index.html
++++ b/companies/index.html
+@@ -222,7 +222,7 @@
+                         </div>
+                         <h3 class="font-serif text-3xl text-dusk">1-on-1 Leadership Coaching</h3>
+                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
+-                            Private, tailored engagements grounded in <strong>The Big Picture</strong>—clarifying values, priorities, strengths, and blind spots so leaders operate with clear judgment and sustainable habits.
++                            Private, tailored engagements focused on clarifying values, priorities, strengths, and blind spots so leaders operate with clear judgment and sustainable habits.
+                         </p>
+                     </article>
+ 
+@@ -232,7 +232,7 @@
+                         </div>
+                         <h3 class="font-serif text-3xl text-dusk">The Scouting Report</h3>
+                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
+-                            An optional external calibration: I conduct confidential interviews with key peers, direct reports, and stakeholders to surface how a leader's work actually lands—paired with an actionable debrief for the leader.
++                            An optional external calibration: I conduct confidential interviews with key peers, direct reports, and stakeholders to surface how a leader's work actually lands and provide actionable feedback for growth.
+                         </p>
+                     </article>
+ 
+@@ -242,7 +242,7 @@
+                         </div>
+                         <h3 class="font-serif text-3xl text-dusk">Sponsor Alignment</h3>
+                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
+-                            A brief kickoff and midpoint check-in with the sponsoring manager or HR partner so coaching supports organizational goals—while keeping individual session content strictly confidential.
++                            A brief kickoff and midpoint check-in with the sponsoring manager or HR partner so coaching supports organizational goals while keeping individual session content strictly confidential.
+                         </p>
+                     </article>
+                 </div>
+diff --git a/index.html b/index.html
+index fb525fe..80ec6f1 100644
+--- a/index.html
++++ b/index.html
+@@ -200,7 +200,9 @@
+ 
+                     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                         <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-[#d77b4a] px-7 py-3.5 text-[19px] font-bold text-white shadow-lg shadow-[#d77b4a]/30 transition hover:-translate-y-0.5 hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Book a free consult</a>
+-                        <a href="#about" class="inline-flex items-center justify-center rounded-full border border-white/40 bg-black/25 px-7 py-3.5 text-base font-medium text-white backdrop-blur-md transition hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Learn more</a>
++                        <a href="#about" class="group inline-flex w-fit min-h-12 items-center px-1 text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
++                            <span>Learn more</span>
++                        </a>
+                     </div>
+ 
+                     <p class="mt-3 text-sm font-medium text-white/95 drop-shadow-md">
+@@ -226,7 +228,7 @@
+                     <div class="rounded-[30px] border border-[#d8c4a7] bg-[#f7efe5] p-8 shadow-warm md:p-10">
+                         <p class="text-lg leading-relaxed text-dusk/85">
+                             Hi! I'm Tony. I've spent over a <strong>decade as a software engineer at Meta, Bloomberg,</strong> 
+-                            and early as well as established startups. I did all that as an <strong>Ivy League dropout</strong> 
++                            and early- to mid-stage startups. I did all that as an <strong>Ivy League dropout</strong> 
+                             who consistently chose the <strong>road less traveled</strong>.
+                         </p>
+ 
+@@ -347,20 +349,12 @@
+                 </div>
+ 
+                 <!-- The Big Picture & Optional Scouting Report -->
+-                <div class="mt-8 grid gap-6 lg:grid-cols-2">
+-                    <div class="rounded-[28px] border border-[#d8c4a7] bg-[#f7efe5] p-7 shadow-sm md:p-8">
+-                        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Included in Every Engagement</p>
+-                        <h3 class="mt-1.5 font-serif text-3xl text-dusk">The Big Picture</h3>
+-                        <p class="mt-3 text-base leading-relaxed text-dusk/85">
+-                            Most people make career decisions while looking through a narrow lens. Across every coaching engagement, we zoom out to map the whole terrain—clarifying what you want in life and work, what energizes you, your non-negotiable values, and where your real strengths lie—so your next move is built on clarity rather than guesswork.
+-                        </p>
+-                    </div>
+-
++                <div class="mt-8">
+                     <div class="rounded-[28px] border border-[#d8c4a7] bg-[#edf0e8] p-7 shadow-sm md:p-8">
+                         <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Optional Add-On</p>
+                         <h3 class="mt-1.5 font-serif text-3xl text-dusk">The Scouting Report</h3>
+                         <p class="mt-3 text-base leading-relaxed text-dusk/85">
+-                            It's hard to be both the measuring stick and the person being measured. Alongside our 1-on-1 sessions, I can conduct confidential conversations with a handful of trusted people in your life—colleagues, mentors, or close friends—and pair their candid observations with your own self-reflection to uncover blind spots and standout strengths you might miss on your own.
++                            It's hard to be both the measuring stick and the person being measured. Alongside our 1-on-1 sessions, I can talk confidentially with people you trust (colleagues, mentors, and close friends) and compare what they see with how you see yourself. That usually surfaces blind spots and real strengths you wouldn't catch on your own.
+                         </p>
+                     </div>
+                 </div>
+diff --git a/pricing/index.html b/pricing/index.html
+index 29553e9..7eadf0c 100644
+--- a/pricing/index.html
++++ b/pricing/index.html
+@@ -131,9 +131,9 @@
+                     <a href="/pricing" aria-current="page" class="rounded text-sm font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
+                 </div>
+ 
+-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_navbar" data-cta="pricing_navbar" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap rounded-full bg-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold text-[#c44f0a] shadow-lg shadow-[#c44f0a]/20 transition hover:-translate-y-0.5 hover:bg-[#f7ede4] hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
++                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_navbar" data-cta="pricing_navbar" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap rounded-xl bg-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold text-[#c44f0a] transition-colors hover:bg-[#f7ede4] hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
+ 
+-                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower md:hidden">
++                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower md:hidden">
+                     <span id="menu-icon-open"><i class="fa-solid fa-bars text-base" aria-hidden="true"></i></span>
+                     <span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></span>
+                 </button>
+@@ -152,7 +152,7 @@
+             </div>
+ 
+             <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
+-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_mobile_menu" data-cta="pricing_mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-full bg-[#d77b4a] px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#c96d4d]">
++                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_mobile_menu" data-cta="pricing_mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-[#d77b4a] px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#c96d4d]">
+                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                     <span>Book a free 25-minute consult</span>
+                 </a>
+@@ -197,7 +197,7 @@
+                             <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Before you pay out of pocket</p>
+                             <h2 class="mt-1 font-serif text-3xl text-dusk">Your employer may cover the cost of coaching.</h2>
+                             <p class="mt-3 text-base leading-relaxed text-dusk/85">
+-                                Many clients expense coaching through their company's annual <strong>Learning &amp; Development (L&amp;D) stipend</strong> or professional development budget—especially when we're focused on leadership growth, managing up, stakeholder communication, or stepping into a bigger scope. I provide itemized business invoices (and a brief, role-focused overview you can safely share with your manager or HR), and everything we discuss remains strictly confidential between us.
++                                Many clients expense coaching through their company's annual <strong>Learning &amp; Development (L&amp;D) stipend</strong> or professional development budget especially when we're focused on leadership growth, managing up, stakeholder communication, or stepping into a bigger scope. I provide itemized business invoices (and a brief, role-focused overview you can safely share with your manager or HR), and everything we discuss remains strictly confidential between us.
+                             </p>
+                         </div>
+                     </div>
+@@ -211,7 +211,7 @@
+                 <div class="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+ 
+                     <!-- Single Strategy Session -->
+-                    <article class="flex flex-col justify-between rounded-[30px] border border-[#d8c4a7] bg-[#f8f2e9] p-8 shadow-warm md:p-10">
++                    <article class="flex flex-col justify-between rounded-2xl border border-[#d8c4a7] bg-[#f8f2e9] p-8 shadow-sm md:p-10">
+                         <div>
+                             <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Focused &amp; Tactical</p>
+                             <h2 class="mt-2 font-serif text-4xl text-dusk">Single Strategy Session</h2>
+@@ -220,7 +220,7 @@
+                                 <span class="text-sm text-dusk/75">/ 50-minute call</span>
+                             </div>
+                             <p class="mt-4 text-base leading-relaxed text-dusk/80">
+-                                Best for bounded, high-stakes decisions where you want direct, practical perspective without a multi-month commitment.
++                                Best for a specific, high-stakes decision when you want direct, practical perspective without a long-term commitment.
+                             </p>
+ 
+                             <ul class="mt-6 space-y-3 text-sm text-dusk/85">
+@@ -230,7 +230,7 @@
+                                 </li>
+                                 <li class="flex items-start gap-2.5">
+                                     <i class="fa-solid fa-check mt-1 text-xs text-pine" aria-hidden="true"></i>
+-                                    <span>Prepping for a difficult conversation or gut-checking a fork in the road</span>
++                                    <span>Prepping for a difficult conversation or choosing between two options</span>
+                                 </li>
+                                 <li class="flex items-start gap-2.5">
+                                     <i class="fa-solid fa-check mt-1 text-xs text-pine" aria-hidden="true"></i>
+@@ -244,14 +244,14 @@
+                         </div>
+ 
+                         <div class="mt-8 pt-4">
+-                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_single" data-cta="pricing_single" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-full border border-pine bg-white px-6 py-3.5 text-base font-semibold text-pine transition hover:-translate-y-0.5 hover:bg-pine hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
++                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_single" data-cta="pricing_single" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl border border-pine bg-white px-6 py-3.5 text-base font-semibold text-pine transition-colors hover:bg-pine hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                                 Book a free 25-minute consult
+                             </a>
+                         </div>
+                     </article>
+ 
+                     <!-- 3-Month Core Coaching (Highlighted) -->
+-                    <article class="relative flex flex-col justify-between rounded-[30px] border-2 border-pine bg-pine p-8 text-white shadow-warm md:p-10">
++                    <article class="relative flex flex-col justify-between rounded-2xl border-2 border-pine bg-pine p-8 text-white shadow-sm md:p-10">
+                         <div>
+                             <div class="flex items-center justify-between gap-2">
+                                 <p class="text-xs font-semibold uppercase tracking-[0.25em] text-sunflower">Most Popular</p>
+@@ -266,7 +266,7 @@
+                                 Or 3 monthly payments of <strong>$550/month</strong> ($1,650 total)
+                             </p>
+                             <p class="mt-4 text-base leading-relaxed text-white/90">
+-                                The default path for real, lasting traction—whether you're mastering a challenging role, planning a sabbatical, or executing a career transition.
++                                A focused 3-month path for mastering a role, planning a sabbatical, or making a career transition.
+                             </p>
+ 
+                             <ul class="mt-6 space-y-3 text-sm text-white/90">
+@@ -290,7 +290,7 @@
+                         </div>
+ 
+                         <div class="mt-8 pt-4">
+-                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_core" data-cta="pricing_core" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-full bg-[#d77b4a] px-6 py-3.5 text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
++                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_core" data-cta="pricing_core" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl bg-[#d77b4a] px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                                 Book a free 25-minute consult
+                             </a>
+                         </div>
+@@ -298,40 +298,17 @@
+                 </div>
+ 
+                 <!-- Optional Add-On: The Scouting Report -->
+-                <div class="mt-8 rounded-[28px] border border-[#d8c4a7] bg-[#edf0e8] p-7 shadow-sm md:p-8">
++                <div class="mt-8 rounded-2xl border border-[#d8c4a7] bg-[#edf0e8] p-7 shadow-sm md:p-8">
+                     <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+                         <div class="max-w-3xl">
+                             <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Optional Add-On · Custom Scoped</p>
+                             <h3 class="mt-1 font-serif text-3xl text-dusk">The Scouting Report</h3>
+                             <p class="mt-2 text-sm leading-relaxed text-dusk/85 md:text-base">
+-                                Want an outside read alongside your coaching? I conduct confidential conversations with trusted people in your orbit (colleagues, mentors, or close friends) and pair their observations with your own self-reflection to surface blind spots, patterns, and standout strengths. Mention it on our free consult if you'd like to scope it into your engagement.
++                                Want an outside read alongside your coaching? I conduct confidential conversations with trusted people in your orbit (colleagues, mentors, and close friends) and pair their observations with your own self-reflection to surface blind spots, patterns, and standout strengths.
+                             </p>
+                         </div>
+                     </div>
+                 </div>
+-
+-                <!-- Direct Corporate Sponsorship Banner -->
+-                <div class="mt-8 rounded-[28px] border border-[#d8c4a7] bg-[#f7efe5] p-7 shadow-sm md:p-9">
+-                    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+-                        <div class="max-w-2xl">
+-                            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Direct Company Sponsorship</p>
+-                            <h3 class="mt-1 font-serif text-3xl text-dusk">Employer-Sponsored Leadership Coaching · Starting at $3,000</h3>
+-                            <p class="mt-2 text-sm leading-relaxed text-dusk/85 md:text-base">
+-                                When an organization funds coaching directly through an HR or leadership budget (outside a personal employee stipend), 3-month engagements include 6 bi-weekly 50-minute sessions, async email support, a formal written proposal/SOW, vendor and W-9 onboarding, and optional manager kickoff and midpoint alignment check-ins.
+-                            </p>
+-                        </div>
+-                        <div class="flex shrink-0 flex-col gap-2.5 sm:flex-row md:flex-col">
+-                            <a href="/companies" class="inline-flex items-center justify-center gap-2 rounded-full bg-pine px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+-                                <span>Learn more</span>
+-                                <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+-                            </a>
+-                            <a href="mailto:hello@tonyshaker.com?subject=Employer-Sponsored%20Coaching%20Inquiry" data-track="corporate_inquiry_click" class="inline-flex items-center justify-center gap-2 rounded-full border border-pine bg-white px-6 py-2.5 text-sm font-semibold text-pine transition hover:bg-pine hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+-                                <i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i>
+-                                <span>Email Tony</span>
+-                            </a>
+-                        </div>
+-                    </div>
+-                </div>
+             </div>
+         </section>
+ 
+@@ -345,15 +322,15 @@
+                     </h2>
+                 </div>
+ 
+-                <div class="space-y-4">
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="employer_coverage">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                <div class="rounded-2xl border border-[#d8c4a7] bg-[#f8f2e9] px-6 divide-y divide-[#e5dccd] md:px-8">
++                    <details class="group" data-faq="employer_coverage">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>How does employer reimbursement or sponsorship work?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
+                             <p>It usually works in one of two ways:</p>
+                             <ul class="mt-3 space-y-2 text-sm md:text-base">
+                                 <li><strong class="text-dusk">Personal L&amp;D Stipend:</strong> You pay at the standard individual rate ($1,500 paid in full or $550/month) and submit my itemized business invoice (labeled <em>Leadership &amp; Professional Development Coaching</em>) for reimbursement.</li>
+@@ -363,87 +340,87 @@
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="free_consult">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="free_consult">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>What happens during the free 25-minute consult?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
+-                            We'll talk honestly about where you are in your career, what's feeling stuck or draining, and what you're aiming for. You'll walk away with a few practical next steps regardless of whether we work together. If coaching makes sense for your situation, I'll briefly explain what an engagement would look like—no pressure and no hard sell.
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
++                            We'll talk honestly about where you are in your career, what's feeling stuck or draining, and what you're aiming for. You'll walk away with a few practical next steps regardless of whether we work together. If coaching makes sense for your situation, I'll briefly explain what an engagement would look like. No pressure and no hard sell.
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="after_3_months">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="after_3_months">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>What happens after the first 3 months?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
+                             A 3-month engagement is long enough to build real momentum without locking you into a 6-month commitment upfront. After Month 3, many clients wrap up with a clear plan in motion; others switch to a flexible <strong>$500/month continuation</strong> (2 sessions/month, 50 minutes each, plus email check-ins, cancel anytime) or book occasional Single Strategy Sessions as new milestones come up.
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="single_session_credit">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="single_session_credit">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>Can I start with a single session and upgrade later?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
+                             Yes. If you book a $300 Single Strategy Session and decide within 14 days that you want ongoing support, I credit the full $300 toward a 3-Month Core Coaching engagement ($1,200 remaining for the next 5 sessions plus email support).
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="who_you_work_with">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="who_you_work_with">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>Who do you typically work with?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
+-                            Because of my background, many of my clients are in tech—from early-career engineers and career switchers breaking into the field to experienced ICs and managers. That said, the core work of clarifying what you want, advocating for yourself, setting boundaries, and navigating transitions isn't industry-specific. I've helped everyone from accountants and a future maritime engineer to a professional illustrator and a priest. If you're navigating workplace friction, recovering from burnout, evaluating a sabbatical, or preparing for a meaningful shift, we can likely work well together regardless of your field.
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
++                            Because of my background, many of my clients are in tech ranging from early-career engineers and career switchers breaking into the field to experienced ICs and managers. That said, the core work of clarifying what you want, advocating for yourself, setting boundaries, and navigating transitions isn't industry-specific. I've helped everyone from accountants and a future maritime engineer to a professional illustrator and a priest. If you're navigating workplace friction, recovering from burnout, evaluating a sabbatical, or preparing for a meaningful shift, we can likely work well together regardless of your field.
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="rescheduling">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="rescheduling">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>What is your rescheduling policy for paid sessions?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
+                             Life happens. Paid sessions can be rescheduled anytime with at least 24 hours' notice using your calendar link. Sessions canceled with less than 24 hours' notice (or missed without notice) count toward your package, with reasonable exceptions for genuine emergencies.
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="need_clear_goal">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="need_clear_goal">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>Do I need to know what I want before we start?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
+-                            Not at all. Most clients reach out because they know something feels off, not because they already have a five-year plan. Figuring out what you actually want—and separating your own goals from everyone else's expectations—is often the first part of our work together.
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
++                            Not at all. Most clients reach out because they know something feels off, not because they already have a five-year plan. Figuring out what you actually want and separating your own goals from everyone else's expectations is often the first part of our work together.
+                         </div>
+                     </details>
+ 
+-                    <details class="group rounded-[24px] border border-[#d8c4a7] bg-[#f8f2e9] shadow-sm" data-faq="coaching_vs_therapy">
+-                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-serif text-2xl font-semibold text-dusk md:px-8">
++                    <details class="group" data-faq="coaching_vs_therapy">
++                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-0 py-5 text-left font-serif text-2xl font-semibold text-dusk">
+                             <span>How is career coaching different from therapy?</span>
+                             <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine transition-transform duration-200 group-open:rotate-180">
+                                 <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                             </span>
+                         </summary>
+-                        <div class="border-t border-[#e5dccd] px-6 pb-6 pt-4 text-base leading-relaxed text-dusk/85 md:px-8">
+-                            Career coaching is forward-looking and action-oriented—focused on your decisions, positioning, boundaries, and next steps at work. It is not licensed therapy, counseling, or medical care, and it isn't a substitute for clinical mental health support. The two can complement each other well, and if it ever seems like a therapist would serve you better, I'll tell you honestly.
++                        <div class="px-0 pb-6 pt-1 text-base leading-relaxed text-dusk/85">
++                            Career coaching is forward-looking and action-oriented. It's focused on your decisions, positioning, boundaries, and next steps at work. It is not licensed therapy, counseling, or medical care, and it isn't a substitute for clinical mental health support. The two can complement each other well, and if it ever seems like a therapist would serve you better, I'll tell you honestly.
+                         </div>
+                     </details>
+                 </div>
+@@ -452,7 +429,7 @@
+ 
+         <!-- BOTTOM CTA SECTION -->
+         <section id="contact" class="warm-bg px-5 pb-20 pt-2 md:px-8 lg:px-12 lg:pb-28">
+-            <div class="mx-auto max-w-5xl rounded-[34px] bg-pine p-8 text-white shadow-warm md:p-12 lg:p-14">
++            <div class="mx-auto max-w-5xl rounded-2xl bg-pine p-8 text-white shadow-sm md:p-12 lg:p-14">
+                 <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+                     <div>
+                         <p class="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/85">Start with a conversation</p>
+@@ -465,7 +442,7 @@
+                     </div>
+ 
+                     <div class="flex flex-col gap-3">
+-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_bottom_cta" data-cta="pricing_bottom_cta" target="_blank" rel="noopener noreferrer" class="flex min-h-20 items-center justify-center gap-3 rounded-2xl bg-[#d77b4a] px-6 py-5 text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
++                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=pricing_bottom_cta" data-cta="pricing_bottom_cta" target="_blank" rel="noopener noreferrer" class="flex min-h-20 items-center justify-center gap-3 rounded-xl bg-[#d77b4a] px-6 py-5 text-white shadow-sm transition-colors hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                             <i class="fa-solid fa-calendar-check text-xl text-white" aria-hidden="true"></i>
+                             <span class="text-xl font-bold">Book a free consult</span>
+                         </a>
