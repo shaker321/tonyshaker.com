@@ -109,6 +109,109 @@
         .photo-scrim {
             background: linear-gradient(90deg, rgba(21, 17, 14, 0.55) 0%, rgba(21, 17, 14, 0.15) 50%, rgba(21, 17, 14, 0) 100%);
         }
+
+        /* Modern button system */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            min-height: 48px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #c44f0a;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
+        }
+
+        .btn-primary:hover {
+            background: #c44f0a;
+            box-shadow: 0 12px 28px rgba(43, 42, 39, 0.24);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(55, 94, 71, 0.28);
+            background: #faf5ee;
+            color: #375e47;
+        }
+
+        .btn-secondary:hover {
+            border-color: #375e47;
+            background: #375e47;
+            color: #fff;
+        }
+
+        .btn-glass {
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.10);
+            color: #fff;
+        }
+
+        .btn-glass:hover {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-nav {
+            min-height: 42px;
+            border-radius: 12px;
+            background: #fff;
+            color: #c44f0a;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.14);
+        }
+
+        .btn-nav:hover {
+            background: #f7ede4;
+            color: #9e3e06;
+            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20);
+        }
+
+        .btn-icon {
+            min-height: 40px;
+            width: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.10);
+            color: #fff;
+            border-radius: 12px;
+        }
+
+        .btn-icon:hover {
+            border-color: rgba(255, 255, 255, 0.48);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-icon-light {
+            display: inline-flex;
+            min-height: 40px;
+            width: 40px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5dccd;
+            border-radius: 12px;
+            background: #fff;
+            color: #2b2a27;
+            transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .btn-icon-light:hover {
+            border-color: #375e47;
+            color: #375e47;
+            box-shadow: 0 8px 18px rgba(43, 42, 39, 0.12);
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>
@@ -138,9 +241,9 @@
                     <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
                 </div>
 
-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=navbar" data-cta="navbar" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap rounded-full bg-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold text-[#c44f0a] shadow-lg shadow-[#c44f0a]/20 transition hover:-translate-y-0.5 hover:bg-[#f7ede4] hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=navbar" data-cta="navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
 
-                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower md:hidden">
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="btn-icon md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                     <span id="menu-icon-open"><i class="fa-solid fa-bars text-base" aria-hidden="true"></i></span>
                     <span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></span>
                 </button>
@@ -158,16 +261,16 @@
             </div>
 
             <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=mobile_menu" data-cta="mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-full bg-[#d77b4a] px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#c96d4d]">
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=mobile_menu" data-cta="mobile_menu" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
                     <span>Book a free 25-minute consult</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-medium text-white transition hover:bg-white/15">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-medium text-white transition hover:bg-white/15">
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs">
                         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
@@ -199,7 +302,7 @@
                     </p>
 
                     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-[#d77b4a] px-7 py-3.5 text-[19px] font-bold text-white shadow-lg shadow-[#d77b4a]/30 transition hover:-translate-y-0.5 hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Book a free consult</a>
+                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-7 py-3.5 text-[19px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Book a free consult</a>
                         <a href="#about" class="group inline-flex w-fit min-h-12 items-center px-1 text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
                             <span>Learn more</span>
                         </a>
@@ -369,7 +472,7 @@
                             <strong class="text-dusk">Your company may cover coaching.</strong> Many clients expense sessions through their employer's L&amp;D stipend or professional development budget.
                         </p>
                     </div>
-                    <a href="/pricing" data-track="pricing_services_click" class="inline-flex shrink-0 items-center gap-2 rounded-full border border-pine/30 bg-white px-5 py-2.5 text-sm font-semibold text-pine transition hover:border-pine hover:bg-pine hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <a href="/pricing" data-track="pricing_services_click" class="btn btn-secondary shrink-0 px-5 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Pricing &amp; FAQ</span>
                         <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
@@ -441,10 +544,10 @@
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <button type="button" id="prev-quote" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5dccd] bg-white text-sm text-dusk transition hover:border-[#c44f0a] hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" aria-label="Previous quote">
+                                <button type="button" id="prev-quote" class="btn-icon-light" aria-label="Previous quote">
                                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                                 </button>
-                                <button type="button" id="next-quote" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5dccd] bg-white text-sm text-dusk transition hover:border-[#c44f0a] hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" aria-label="Next quote">
+                                <button type="button" id="next-quote" class="btn-icon-light" aria-label="Next quote">
                                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -473,7 +576,7 @@
 
                     <!-- Consultation actions -->
                     <div class="flex flex-col gap-3">
-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=bottom_cta" data-cta="bottom_cta" target="_blank" rel="noopener noreferrer" class="flex min-h-20 items-center justify-center gap-3 rounded-2xl bg-[#d77b4a] px-6 py-5 text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#c96d4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=bottom_cta" data-cta="bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-20 px-6 py-5 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                             <i class="fa-solid fa-calendar-check text-xl text-white" aria-hidden="true"></i>
                             <span class="text-xl font-bold">Book a free consult</span>
                         </a>
@@ -481,12 +584,12 @@
                             Free 25-minute consult · No sales pitch, just practical next steps.
                         </p>
 
-                        <a href="mailto:hello@tonyshaker.com" data-track="email_click" class="mt-2 flex h-12 items-center justify-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-6 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                        <a href="mailto:hello@tonyshaker.com" data-track="email_click" class="btn btn-glass mt-2 h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                             <i class="fa-solid fa-envelope text-sm text-white/90" aria-hidden="true"></i>
                             <span class="text-sm font-medium text-white">hello@tonyshaker.com</span>
                         </a>
 
-                        <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_contact_click" class="flex h-12 items-center justify-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-6 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                        <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_contact_click" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                             <i class="fa-brands fa-linkedin text-base text-white/90" aria-hidden="true"></i>
                             <span class="text-sm font-medium text-white">Not ready to book? Connect on LinkedIn</span>
                         </a>

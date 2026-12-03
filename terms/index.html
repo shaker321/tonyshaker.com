@@ -83,6 +83,21 @@
         .warm-bg {
             background-color: var(--warm-bg);
         }
+
+        /* Modern button system */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary { background: #c44f0a; color: #fff; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18); }
+        .btn-primary:hover { background: #c44f0a; box-shadow: 0 12px 28px rgba(43, 42, 39, 0.24); }
+        .btn-secondary { border: 1px solid rgba(55, 94, 71, 0.28); background: #faf5ee; color: #375e47; }
+        .btn-secondary:hover { border-color: #375e47; background: #375e47; color: #fff; }
+        .btn-glass { border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; }
+        .btn-glass:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.16); }
+        .btn-nav { min-height: 42px; border-radius: 12px; background: #fff; color: #c44f0a; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.14); }
+        .btn-nav:hover { background: #f7ede4; color: #9e3e06; box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20); }
+        .btn-icon { min-height: 40px; width: 40px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; border-radius: 12px; }
+        .btn-icon:hover { border-color: rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.18); }
     </style>
 </head>
 <body>
@@ -112,9 +127,9 @@
                     <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
                 </div>
 
-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=terms_navbar" data-cta="terms_navbar" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap rounded-full bg-white px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold text-[#c44f0a] shadow-lg shadow-[#c44f0a]/20 transition hover:-translate-y-0.5 hover:bg-[#f7ede4] hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=terms_navbar" data-cta="terms_navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a consult</a>
 
-                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower md:hidden">
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="btn-icon md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                     <span id="menu-icon-open"><i class="fa-solid fa-bars text-base" aria-hidden="true"></i></span>
                     <span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></span>
                 </button>
@@ -133,16 +148,16 @@
             </div>
 
             <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=terms_mobile_menu" data-cta="terms_mobile_menu" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-full bg-[#d77b4a] px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#c96d4d]">
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=terms_mobile_menu" data-cta="terms_mobile_menu" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
                     <span>Book a free 25-minute consult</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-medium text-white transition hover:bg-white/15">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-medium text-white transition hover:bg-white/15">
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs">
                         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
@@ -232,7 +247,7 @@
                 </div>
             </article>
         </div>
-    </main>
+    </
 
     <footer class="border-t border-[#e3d8cd] warm-bg px-5 py-8 md:px-8">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-dusk/85 md:flex-row">
