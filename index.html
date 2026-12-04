@@ -298,7 +298,7 @@
                     </h1>
 
                     <p class="mt-6 max-w-[820px] text-lg leading-relaxed text-white/95 md:text-xl drop-shadow-md">
-                        Whether it's starting a new role, pivoting to a different path, growing into a leadership position, or finding harmony in what you're doing, I help you steer your career to a place of joy and fulfillment that's authentic to you.
+                        Whether it's starting a new role, considering a pivot, growing into leadership, or finding harmony in what you're doing, I help you find joy and fulfilment in a career that's authentic to you.
                     </p>
 
                     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -457,7 +457,7 @@
                         <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Optional Add-On</p>
                         <h3 class="mt-1.5 font-serif text-3xl text-dusk">The Scouting Report</h3>
                         <p class="mt-3 text-base leading-relaxed text-dusk/85">
-                            It's hard to be both the measuring stick and the person being measured. Alongside our 1-on-1 sessions, I can talk confidentially with people you trust (colleagues, mentors, and close friends) and compare what they see with how you see yourself. That usually surfaces blind spots and real strengths you wouldn't catch on your own.
+                            It's hard to be both the measuring stick and the person being measured. Alongside our sessions, I can speak privately with people who know your work (colleagues, mentors, or close friends) and compare what they see with how you see yourself to surface blind spots and real strengths you may not catch on your own.
                         </p>
                     </div>
                 </div>
@@ -538,6 +538,7 @@
 
                         <div class="mt-6 flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
                             <div class="flex items-center gap-2">
+                                <span id="quote-status" class="mr-2 text-xs font-semibold text-dusk/70">1 / 3</span>
                                 <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/60 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="0" aria-label="View testimonial 1" aria-pressed="true"></button>
                                 <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="1" aria-label="View testimonial 2" aria-pressed="false"></button>
                                 <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="2" aria-label="View testimonial 3" aria-pressed="false"></button>
@@ -655,6 +656,10 @@
                 dot.classList.toggle('bg-dusk/20', !isActive);
                 dot.setAttribute('aria-pressed', String(isActive));
             });
+
+            // Update quote status text
+            const quoteStatus = document.getElementById('quote-status');
+            if (quoteStatus) quoteStatus.textContent = `${currentQuote + 1} / ${quoteSlides.length}`;
         }
 
         prevQuote.addEventListener('click', () => {
