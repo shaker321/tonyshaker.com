@@ -110,6 +110,15 @@
             background: linear-gradient(90deg, rgba(21, 17, 14, 0.55) 0%, rgba(21, 17, 14, 0.15) 50%, rgba(21, 17, 14, 0) 100%);
         }
 
+        .photo-scrim {
+            background: rgba(21, 17, 14, 0.56);
+        }
+        @media (min-width: 768px) {
+            .photo-scrim {
+                background: linear-gradient(90deg, rgba(21, 17, 14, 0.58) 0%, rgba(21, 17, 14, 0.22) 55%, rgba(21, 17, 14, 0.05) 100%);
+            }
+        }
+
         /* Modern button system */
         .btn {
             display: inline-flex;
@@ -301,14 +310,13 @@
                         Whether it's starting a new role, considering a pivot, growing into leadership, or finding harmony in what you're doing, I help you find joy and fulfillment in a career that's authentic to you.
                     </p>
 
-                    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
                         <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-7 py-3.5 text-[19px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Book a free consult</a>
-                        <a href="#about" class="group inline-flex w-fit min-h-12 items-center px-1 text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
-                            <span>Learn more</span>
-                        </a>
-                        <a href="#testimonials" data-track="hero_testimonials_click" class="group inline-flex w-fit min-h-12 items-center px-1 text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
-                            <span>Hear from others</span>
-                        </a>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+                            <a href="#testimonials" data-track="hero_testimonials_click" class="group inline-flex min-h-11 items-center text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
+                                <span>Hear from others</span>
+                            </a>
+                        </div>
                     </div>
 
                     <p class="mt-3 text-sm font-medium text-white/95 drop-shadow-md">
@@ -420,7 +428,7 @@
                 </div>
 
                 <div class="grid gap-8 lg:grid-cols-3">
-                    <article class="rounded-[30px] border border-[#e7dfd6] bg-[#f8f2e9] p-7 shadow-warm">
+                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#f8f2e9] p-7 shadow-sm">
                         <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#dd9c69] text-2xl text-white"><i class="fa-solid fa-compass" aria-hidden="true"></i></div>
                         <h3 class="font-serif text-3xl text-dusk">Mastering Your Role</h3>
                         <p class="mt-4 text-base leading-relaxed text-dusk/80">We'll tackle the friction right in front of you. Learn how to navigate office politics, manage up, and have the hard conversations you've been avoiding.</p>
@@ -431,7 +439,7 @@
                         </ul>
                     </article>
 
-                    <article class="rounded-[30px] border border-[#e7dfd6] bg-[#edf0e8] p-7 shadow-warm">
+                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#edf0e8] p-7 shadow-sm">
                         <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#b8c5a1] text-2xl text-pine"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
                         <h3 class="font-serif text-3xl text-dusk">Clarity &amp; The Sabbatical</h3>
                         <p class="mt-4 text-base leading-relaxed text-dusk/80">For when you know something needs to change, but you aren't sure what. We'll figure out what you actually want to do and how to get there.</p>
@@ -442,7 +450,7 @@
                         </ul>
                     </article>
 
-                    <article class="rounded-[30px] border border-[#e7dfd6] bg-[#f7f0df] p-7 shadow-warm">
+                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#f7f0df] p-7 shadow-sm">
                         <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#c7ad71] text-2xl text-white"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i></div>
                         <h3 class="font-serif text-3xl text-dusk">Execution &amp; Transition</h3>
                         <p class="mt-4 text-base leading-relaxed text-dusk/80">If it is time to leave, I will help you land gracefully. We'll translate your experience into a compelling narrative and execute the leap.</p>
