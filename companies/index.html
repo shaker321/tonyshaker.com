@@ -203,8 +203,7 @@
 
         <!-- WHO IT'S FOR -->
         <section class="warm-bg px-5 pb-16 pt-2 md:px-8 lg:px-12 lg:pb-24">
-            <div class="mx-auto max-w-5xl space-y-8">
-
+            <div class="mx-auto max-w-5xl flex flex-col space-y-8">
                 <!-- Where Coaching Helps Most -->
                 <div class="rounded-[30px] border border-[#d8c4a7] bg-[#f8f2e9] p-8 shadow-warm md:p-10">
                     <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Who It Helps Most</p>
@@ -262,28 +261,34 @@
                     </article>
                 </div>
 
-                <!-- Ready to Elevate Your Team? -->
-                <div class="mx-auto max-w-5xl rounded-[34px] bg-pine p-8 text-white shadow-warm md:p-12 lg:p-14">
+                <!-- L&D stipend cross-link -->
+                <div class="mx-auto w-full max-w-5xl rounded-[24px] border border-pine/20 bg-[#faf5ee] px-6 py-5 text-center text-sm leading-relaxed text-dusk/85 md:text-base">
+                    Looking to use a personal L&amp;D stipend instead?
+                    <a href="/pricing" data-track="companies_ld_stipend_click" class="ml-1 rounded font-semibold text-pine underline decoration-pine/40 underline-offset-4 transition hover:text-[#c44f0a] hover:decoration-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#efe1d1]">View pricing &amp; FAQ</a>
+                </div>
+
+                <!-- Bottom contact -->
+                <div id="contact" class="mx-auto w-full max-w-5xl rounded-[34px] bg-pine p-8 text-white shadow-warm md:p-12 lg:p-14">
                     <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
                         <div>
-                            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/85">Ready to Elevate Your Team?</p>
-                            <h2 class="font-serif text-4xl leading-none text-white md:text-5xl">Let's Connect</h2>
+                            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/85">Start the conversation</p>
+                            <h2 class="font-serif text-4xl leading-none text-white md:text-5xl">Let's discuss what your leaders need.</h2>
                             <p class="mt-4 text-base leading-relaxed text-white/90 md:text-lg">
-                                If you're interested in exploring how 1-on-1 coaching can benefit your leaders, let's schedule a time to chat. I offer a complimentary 25-minute consult to discuss your team's needs and how we can work together to drive growth and success.
+                                Every leader is dealing with real decisions, real pressure, and real tradeoffs. We'll use a free 25-minute intro call to talk about the situation, the people involved, and whether coaching would be useful.
                             </p>
                         </div>
 
                         <div class="flex flex-col gap-3">
-                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=companies_engagement" data-cta="companies_engagement" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-20 px-6 py-5 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                            <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=companies_bottom_cta" data-cta="companies_bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-20 px-6 py-5 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                                 <i class="fa-solid fa-calendar-check text-xl text-white" aria-hidden="true"></i>
                                 <span class="text-xl font-bold">Book a free consult</span>
                             </a>
                             <p class="text-center text-sm text-white/95">Free 25-minute consult · No sales pitch, just practical next steps.</p>
-                            <a href="mailto:hello@tonyshaker.com?subject=Company%20Coaching%20Inquiry" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                            <a href="mailto:hello@tonyshaker.com?subject=Company%20Coaching%20Inquiry" data-track="companies_email_click" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                                 <i class="fa-solid fa-envelope text-sm text-white/90" aria-hidden="true"></i>
                                 <span class="text-sm font-medium text-white">hello@tonyshaker.com</span>
                             </a>
-                            <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                            <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="companies_linkedin_click" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                                 <i class="fa-brands fa-linkedin text-base text-white/90" aria-hidden="true"></i>
                                 <span class="text-sm font-medium text-white">Connect on LinkedIn</span>
                             </a>
@@ -315,19 +320,101 @@
 
     <!-- Mobile menu toggle script -->
     <script>
+        // Unified event helper (sends to Umami & Clarity)
+        const isAnalyticsDebug = new URLSearchParams(window.location.search).has('debug_analytics');
+
+        function trackEvent(name, props = {}) {
+            if (typeof window.umami?.track === 'function') {
+                window.umami.track(name, props);
+            }
+            if (typeof window.clarity === 'function') {
+                window.clarity('event', name);
+            }
+            if (isAnalyticsDebug) {
+                console.log('[Analytics]', name, props);
+            }
+        }
+
+        // Persist incoming UTM parameters across pages and forward to all Cal.com CTAs
+        const incomingParams = new URLSearchParams(window.location.search);
+        const allUtmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        let storedUtms = {};
+
+        try {
+            storedUtms = JSON.parse(sessionStorage.getItem('ts_utm') || '{}');
+            let updated = false;
+            allUtmKeys.forEach((key) => {
+                const val = incomingParams.get(key);
+                if (val) {
+                    storedUtms[key] = val;
+                    updated = true;
+                }
+            });
+            if (updated) {
+                sessionStorage.setItem('ts_utm', JSON.stringify(storedUtms));
+            }
+        } catch (e) {}
+
+        document.querySelectorAll('a[data-cta]').forEach((link) => {
+            const placement = link.dataset.cta;
+            const url = new URL(link.href);
+
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach((key) => {
+                if (storedUtms[key]) url.searchParams.set(key, storedUtms[key]);
+            });
+
+            if (storedUtms.utm_content) {
+                url.searchParams.set('utm_content', `${storedUtms.utm_content}_${placement}`);
+            }
+
+            link.href = url.toString();
+
+            link.addEventListener('click', () => {
+                trackEvent('cta_click', {
+                    placement,
+                    source: url.searchParams.get('utm_source') || 'website'
+                });
+            });
+        });
+
+        // Secondary link tracking
+        document.querySelectorAll('a[data-track]').forEach((link) => {
+            link.addEventListener('click', () => {
+                trackEvent(link.dataset.track);
+            });
+        });
+
+        // Mobile hamburger menu
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIconOpen = document.getElementById('menu-icon-open');
         const menuIconClose = document.getElementById('menu-icon-close');
+        let isMenuOpen = false;
 
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        function setMobileMenu(open) {
+            isMenuOpen = open;
+            if (!mobileMenu || !mobileMenuBtn) return;
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            menuIconOpen?.classList.toggle('hidden', open);
+            menuIconClose?.classList.toggle('hidden', !open);
+        }
 
-            mobileMenuBtn.setAttribute('aria-expanded', !isOpen);
-            mobileMenu.classList.toggle('hidden', isOpen);
-            menuIconOpen.classList.toggle('hidden', !isOpen);
-            menuIconClose.classList.toggle('hidden', isOpen);
-        });
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                setMobileMenu(!isMenuOpen);
+                if (isMenuOpen) trackEvent('mobile_menu_open');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => setMobileMenu(false));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+            });
+        }
     </script>
 </body>
 </html>
