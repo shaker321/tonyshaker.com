@@ -23,12 +23,12 @@
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
     <script>
         (function () {
-            let disabled = false;
+            let disabled = Boolean(navigator.globalPrivacyControl);
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('no_track') === '1') localStorage.setItem('umami.disabled', '1');
                 if (params.get('no_track') === '0') localStorage.removeItem('umami.disabled');
-                disabled = Boolean(localStorage.getItem('umami.disabled'));
+                if (localStorage.getItem('umami.disabled')) disabled = true;
             } catch (e) {}
 
             if (!disabled) {
@@ -37,10 +37,15 @@
                     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
                     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
                 })(window, document, "clarity", "script", "zfrlwonevc");
+
+                const umamiScript = document.createElement('script');
+                umamiScript.defer = true;
+                umamiScript.src = 'https://cloud.umami.is/script.js';
+                umamiScript.dataset.websiteId = '79251998-618c-4935-9eed-0d55dd04cfc5';
+                document.head.appendChild(umamiScript);
             }
         })();
     </script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="79251998-618c-4935-9eed-0d55dd04cfc5"></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

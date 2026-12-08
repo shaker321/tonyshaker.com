@@ -12,12 +12,12 @@
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
     <script>
         (function () {
-            let disabled = false;
+            let disabled = Boolean(navigator.globalPrivacyControl);
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('no_track') === '1') localStorage.setItem('umami.disabled', '1');
                 if (params.get('no_track') === '0') localStorage.removeItem('umami.disabled');
-                disabled = Boolean(localStorage.getItem('umami.disabled'));
+                if (localStorage.getItem('umami.disabled')) disabled = true;
             } catch (e) {}
 
             if (!disabled) {
@@ -26,10 +26,15 @@
                     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
                     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
                 })(window, document, "clarity", "script", "zfrlwonevc");
+
+                const umamiScript = document.createElement('script');
+                umamiScript.defer = true;
+                umamiScript.src = 'https://cloud.umami.is/script.js';
+                umamiScript.dataset.websiteId = '79251998-618c-4935-9eed-0d55dd04cfc5';
+                document.head.appendChild(umamiScript);
             }
         })();
     </script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="79251998-618c-4935-9eed-0d55dd04cfc5"></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,7 +181,7 @@
             <article class="rounded-2xl border border-[#d8c4a7] bg-[#f8f2e9] p-6 shadow-sm md:p-12">
                 <p class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Legal</p>
                 <h1 class="mt-2 font-serif text-4xl leading-none text-dusk md:text-6xl">Privacy Policy</h1>
-                <p class="mt-4 text-sm text-dusk/70">Last updated: November 20, 2026</p>
+                <p class="mt-4 text-sm text-dusk/70">Last updated: December 8, 2026</p>
 
                 <div class="mt-6 rounded-2xl border border-pine/20 bg-[#edf0e8] p-5">
                     <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> This page explains what is collected, how the site uses analytics, what you can opt out of, and how to ask for a copy or deletion of information.</p>
@@ -198,13 +203,16 @@
                     <section>
                         <h2 id="privacy-information" class="font-serif text-3xl text-dusk">1. Information You Provide Directly</h2>
                         <p class="mt-3">
-                            We collect personal information only when you choose to share it with us—for example, when you book a consultation through Cal.com, send an email to <strong>hello@tonyshaker.com</strong> or <strong>tony@tonyshaker.com</strong>, or enroll as a coaching client. This may include:
+                            We collect personal information only when you choose to share it with us, for example when you book a consultation through Cal.com, send an email to <strong>hello@tonyshaker.com</strong> or <strong>tony@tonyshaker.com</strong>, or enroll as a coaching client. This may include:
                         </p>
                         <ul class="mt-3 list-disc space-y-2 pl-5">
                             <li>Your name, email address, and optional phone number</li>
                             <li>Scheduling preferences, time zone, and any career context or notes you provide</li>
                             <li>Billing and invoicing details if you purchase coaching services (processed through third-party payment providers; we do not store full credit card numbers on this site)</li>
                         </ul>
+                        <p class="mt-3">
+                            If a coaching client adds <strong>The Scouting Report</strong>, we may also receive contact details and voluntary feedback from mutually agreed-upon third-party interviewees (such as colleagues, mentors, or close friends). Interviewee input is used solely to prepare anonymized themes for the client and is kept confidential.
+                        </p>
                     </section>
 
                     <section>
@@ -235,7 +243,7 @@
                             <li>Understand website performance and improve content and navigation</li>
                         </ul>
                         <p class="mt-3">
-                            <strong><u>We do not sell, rent, or trade your personal information to third parties.</u></strong>
+                            <strong><u>We do not sell your personal information for money.</u></strong> Our use of analytics and session replay tools is described in Section 2.
                         </p>
                     </section>
 
@@ -246,9 +254,11 @@
                         </p>
                         <ul class="mt-3 list-disc space-y-2 pl-5">
                             <li><strong>Cal.com</strong> (appointment scheduling and automated email reminders)</li>
-                            <li><strong>Google Workspace / Google Meet</strong> (email correspondence, calendar invites, and video sessions)</li>
+                            <li><strong>Google Workspace / Google Meet</strong> (email correspondence, calendar invites, shared coaching notes, and video sessions)</li>
                             <li><strong>GitHub Pages</strong> (website hosting)</li>
                             <li><strong>Payment processors such as Stripe</strong> (if you purchase paid coaching packages)</li>
+                            <li><strong>Electronic signature providers</strong> (such as BoldSign or SignWell, used to sign Client Coaching Agreements)</li>
+                            <li><strong>Web font and content delivery networks</strong> (such as Google Fonts, Tailwind CSS CDN, and Cloudflare cdnjs, which receive standard technical data such as IP addresses to deliver site styling and icons)</li>
                         </ul>
                         <p class="mt-3">
                             Links on this site to external websites (such as LinkedIn) are governed by those sites' own privacy practices.
@@ -256,16 +266,19 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk">5. Data Retention &amp; Confidentiality</h2>
+                        <h2 class="font-serif text-3xl text-dusk">5. Data Retention, Security &amp; Confidentiality</h2>
                         <p class="mt-3">
                             We keep your contact and scheduling information only as long as needed to communicate with you, deliver coaching services, or satisfy legal and accounting obligations. Confidentiality of paid coaching sessions is further governed by your signed Client Coaching Agreement.
+                        </p>
+                        <p class="mt-3">
+                            We rely on reputable third-party platforms that use standard administrative and technical safeguards (including encryption in transit) to help protect your information. However, no method of internet transmission or electronic storage is 100% secure, and we cannot guarantee absolute security.
                         </p>
                     </section>
 
                     <section>
                         <h2 id="privacy-choices" class="font-serif text-3xl text-dusk">6. Your Choices &amp; Privacy Rights</h2>
                         <p class="mt-3">
-                            You can disable cookies through your browser settings, or opt out of analytics on this site by visiting <a href="/?no_track=1" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">tonyshaker.com/?no_track=1</a> (which sets a local opt-out preference in your browser). Depending on where you live, you may also have the right to request access to, correction of, or deletion of personal information we hold about you. To make a request, email <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>.
+                            You can disable cookies through your browser settings, enable a browser <strong>Global Privacy Control (GPC)</strong> signal (which this site automatically honors by disabling analytics and session replay scripts), or opt out directly by visiting <a href="/?no_track=1" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">tonyshaker.com/?no_track=1</a> (which sets a local opt-out preference in your browser). Depending on where you live, you may also have the right to request access to, correction of, or deletion of personal information we hold about you. To make a request, email <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>.
                         </p>
                     </section>
 

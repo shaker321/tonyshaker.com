@@ -12,12 +12,12 @@
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
     <script>
         (function () {
-            let disabled = false;
+            let disabled = Boolean(navigator.globalPrivacyControl);
             try {
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('no_track') === '1') localStorage.setItem('umami.disabled', '1');
                 if (params.get('no_track') === '0') localStorage.removeItem('umami.disabled');
-                disabled = Boolean(localStorage.getItem('umami.disabled'));
+                if (localStorage.getItem('umami.disabled')) disabled = true;
             } catch (e) {}
 
             if (!disabled) {
@@ -26,10 +26,15 @@
                     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
                     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
                 })(window, document, "clarity", "script", "zfrlwonevc");
+
+                const umamiScript = document.createElement('script');
+                umamiScript.defer = true;
+                umamiScript.src = 'https://cloud.umami.is/script.js';
+                umamiScript.dataset.websiteId = '79251998-618c-4935-9eed-0d55dd04cfc5';
+                document.head.appendChild(umamiScript);
             }
         })();
     </script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="79251998-618c-4935-9eed-0d55dd04cfc5"></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,7 +181,7 @@
             <article class="rounded-2xl border border-[#d8c4a7] bg-[#f8f2e9] p-6 shadow-sm md:p-12">
                 <p class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Legal</p>
                 <h1 class="mt-2 font-serif text-4xl leading-none text-dusk md:text-6xl">Terms of Use &amp; Disclaimer</h1>
-                <p class="mt-4 text-sm text-dusk/70">Last updated: November 20, 2026</p>
+                <p class="mt-4 text-sm text-dusk/70">Last updated: December 8, 2026</p>
 
                 <div class="mt-6 rounded-2xl border border-pine/20 bg-[#edf0e8] p-5">
                     <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> Coaching is supportive and forward-looking, not therapy or a guarantee of outcomes. Paid work is governed by a separate agreement, and your choices and responsibility remain yours.</p>
@@ -191,14 +196,14 @@
                 <div class="mt-8 space-y-8 text-base leading-relaxed text-dusk/85">
                     <section>
                         <p>
-                            By accessing or using <strong>tonyshaker.com</strong> (the "Site"), operated by Tony Shaker LLC ("we," "us," or "our"), you agree to these Terms of Use. If you do not agree, please do not use this Site.
+                            By accessing or using <strong>tonyshaker.com</strong> (the "Site"), operated by Tony Shaker LLC ("we," "us," or "our"), you agree to these Terms of Use. You must be at least 18 years old to use this Site or book a consultation. If you do not agree, please do not use this Site.
                         </p>
                     </section>
 
                     <section>
                         <h2 id="terms-coaching" class="font-serif text-3xl text-dusk">1. Coaching Disclaimer (Not Professional Regulated Advice)</h2>
                         <p class="mt-3">
-                            All content on this Site—as well as any information shared during free introductory consultations or coaching engagements—is provided for informational and professional development purposes only. Career coaching is <strong>not</strong> licensed psychotherapy, mental health counseling, medical care, legal advice, financial advice, or tax advice, and is not a substitute for consulting qualified licensed professionals in those fields.
+                            All content on this Site, as well as any information shared during free introductory consultations or coaching engagements, is provided for informational and professional development purposes only. Career coaching is <strong>not</strong> licensed psychotherapy, mental health counseling, medical care, legal advice, financial advice, or tax advice, and is not a substitute for consulting qualified licensed professionals in those fields.
                         </p>
                     </section>
 
@@ -217,9 +222,12 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk" id="terms-intellectual-property">4. Intellectual Property</h2>
+                        <h2 class="font-serif text-3xl text-dusk" id="terms-intellectual-property">4. Intellectual Property &amp; Acceptable Use</h2>
                         <p class="mt-3">
                             Unless otherwise noted, all text, branding, layout, and original materials on this Site belong to Tony Shaker LLC and are protected by applicable copyright and intellectual property laws. You may view and share links to this Site for personal, non-commercial use, but you may not reproduce, republish, or commercially exploit Site content without prior written permission.
+                        </p>
+                        <p class="mt-3">
+                            You agree not to use this Site for any unlawful purpose, attempt to interfere with its operation or security, or use automated tools to scrape or copy Site content without permission.
                         </p>
                     </section>
 
@@ -231,21 +239,30 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk" id="terms-liability">6. Limitation of Liability</h2>
+                        <h2 class="font-serif text-3xl text-dusk" id="terms-liability">6. Limitation of Liability &amp; Indemnification</h2>
                         <p class="mt-3">
-                            This Site and our services are provided "as is" and "as available" without warranties of any kind, express or implied. To the fullest extent permitted by law, Tony Shaker LLC and its members shall not be liable for any indirect, incidental, consequential, special, or punitive damages—or any loss of income, employment, data, or opportunity—arising out of your use of this Site, participation in consultations or coaching services, or reliance on any information provided. Except as otherwise stated in a signed Client Coaching Agreement, our total cumulative liability for any claim relating to this Site or our services will not exceed the total fees you paid to Tony Shaker LLC for the relevant services in the twelve (12) months preceding the claim (or $100 if you have not paid any fees).
+                            This Site and our services are provided "as is" and "as available" without warranties of any kind, express or implied. To the fullest extent permitted by law, Tony Shaker LLC and its members shall not be liable for any indirect, incidental, consequential, special, or punitive damages, or any loss of income, employment, data, or opportunity, arising out of your use of this Site, participation in consultations or coaching services, or reliance on any information provided. Except as otherwise stated in a signed Client Coaching Agreement, our total cumulative liability for any claim relating to this Site or our services will not exceed the total fees you paid to Tony Shaker LLC for the relevant services in the twelve (12) months preceding the claim (or $100 if you have not paid any fees).
+                        </p>
+                        <p class="mt-3">
+                            Nothing in these Terms limits or excludes liability for gross negligence, willful misconduct, fraud, or any liability that cannot be legally limited or excluded under applicable law (including New Jersey law).
+                        </p>
+                        <p class="mt-3">
+                            To the fullest extent permitted by applicable law, you agree to indemnify and hold harmless Tony Shaker LLC and its members from any third-party claims, damages, or expenses (including reasonable attorneys' fees) arising from your misuse of this Site or breach of these Terms, except to the extent caused by our gross negligence or willful misconduct.
                         </p>
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk" id="terms-governing-law">7. Governing Law</h2>
+                        <h2 class="font-serif text-3xl text-dusk" id="terms-governing-law">7. Governing Law &amp; Dispute Resolution</h2>
                         <p class="mt-3">
-                            These Terms of Use are governed by the laws of the State of New Jersey, without regard to conflict-of-law principles.
+                            These Terms of Use are governed by the laws of the State of New Jersey, without regard to conflict-of-law principles. Before initiating formal legal action, you agree to contact us in writing and attempt in good faith to resolve any dispute for at least fifteen (15) days. Any unresolved dispute shall be brought exclusively in the state or federal courts located in New Jersey (except that either party may bring a qualifying claim in New Jersey small claims court), and both parties consent to personal jurisdiction and venue in those courts. To the fullest extent permitted by law, both parties waive any right to a jury trial.
                         </p>
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk" id="terms-contact">8. Changes &amp; Contact</h2>
+                        <h2 class="font-serif text-3xl text-dusk" id="terms-contact">8. Changes, General Terms &amp; Contact</h2>
+                        <p class="mt-3">
+                            If any provision of these Terms is held invalid or unenforceable, the remaining provisions will remain in full force and effect. Our failure to enforce any right or provision does not waive our right to enforce it later.
+                        </p>
                         <p class="mt-3">
                             We may update these Terms of Use periodically by posting a revised version on this page. Questions can be directed to:
                         </p>
