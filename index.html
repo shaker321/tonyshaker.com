@@ -13,11 +13,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tonyshaker.com/">
     <meta property="og:title" content="Tony Shaker | Career Coaching">
-    <meta property="og:description" content="Take control of your career. Practical career coaching backed by over a decade at Meta, Bloomberg, and startups.">
+    <meta property="og:description" content="Do work worth doing. Practical career coaching backed by over a decade at Meta, Bloomberg, and startups.">
     <meta property="og:image" content="https://tonyshaker.com/me.JPG">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tony Shaker | Career Coaching">
-    <meta name="twitter:description" content="Take control of your career. Practical career coaching backed by over a decade at Meta, Bloomberg, and startups.">
+    <meta name="twitter:description" content="Do work worth doing. Practical career coaching backed by over a decade at Meta, Bloomberg, and startups.">
     <meta name="twitter:image" content="https://tonyshaker.com/me.JPG">
 
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
@@ -507,48 +507,14 @@
                         </p>
                     </div>
 
-                    <div class="overflow-hidden rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 shadow-warm flex h-full flex-col">
-                        <div id="quote-slider" aria-live="polite" class="relative min-h-[320px] flex-1 p-8 md:p-10">
-                            <div class="quote-slide active block">
-                                <p class="text-xl italic leading-relaxed text-dusk/85 md:text-2xl">"Tony helped me find the courage to have the hard conversations I was terrified of. He challenged my blind spots, but supported me the entire way. My day-to-day stress has plummeted."</p>
-                                <div class="mt-8 flex items-center gap-3">
-                                    <div aria-hidden="true" class="flex h-12 w-12 items-center justify-center rounded-full bg-pine text-sm font-semibold text-white">SM</div>
-                                    <div>
-                                        <p class="font-semibold text-dusk">Steven M.</p>
-                                        <p class="text-[10px] uppercase tracking-[0.22em] text-olive">Engineering Manager</p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="overflow-hidden rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 shadow-warm flex h-full flex-col justify-between">
+                        <!-- Dynamic testimonial slide renders here -->
+                        <div id="quote-slider" aria-live="polite" class="relative flex flex-1 flex-col justify-between p-8 md:p-10"></div>
 
-                            <div class="quote-slide hidden">
-                                <p class="text-xl italic leading-relaxed text-dusk/85 md:text-2xl">"I was paralyzed by the logistics of taking a sabbatical. Tony helped me figure out what I actually wanted, planned the exit, and taught me how to frame my story for when I returned."</p>
-                                <div class="mt-8 flex items-center gap-3">
-                                    <div aria-hidden="true" class="flex h-12 w-12 items-center justify-center rounded-full bg-pine text-sm font-semibold text-white">VP</div>
-                                    <div>
-                                        <p class="font-semibold text-dusk">Viresh P.</p>
-                                        <p class="text-[10px] uppercase tracking-[0.22em] text-olive">Staff Engineer</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="quote-slide hidden">
-                                <p class="text-xl italic leading-relaxed text-dusk/85 md:text-2xl">"Tony doesn't just review your resume; he helps you market your true value. He gave me the confidence to negotiate my offer and actually evaluate it for lifestyle fit, not just the title."</p>
-                                <div class="mt-8 flex items-center gap-3">
-                                    <div aria-hidden="true" class="flex h-12 w-12 items-center justify-center rounded-full bg-[#c44f0a] text-sm font-bold text-white">SJ</div>
-                                    <div>
-                                        <p class="font-semibold text-dusk">Sarah J.</p>
-                                        <p class="text-[10px] uppercase tracking-[0.22em] text-olive">Senior Product Manager</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
+                        <div class="flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
                             <div class="flex items-center gap-2">
-                                <span id="quote-status" class="mr-2 text-xs font-semibold text-dusk/70">1 / 3</span>
-                                <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/60 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="0" aria-label="View testimonial 1" aria-pressed="true"></button>
-                                <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="1" aria-label="View testimonial 2" aria-pressed="false"></button>
-                                <button type="button" class="quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2" data-slide="2" aria-label="View testimonial 3" aria-pressed="false"></button>
+                                <span id="quote-status" class="mr-2 text-xs font-semibold text-dusk/70">1 / 7</span>
+                                <div id="quote-dots" class="flex items-center gap-2"></div>
                             </div>
 
                             <div class="flex items-center gap-2">
@@ -626,6 +592,22 @@
         </div>
     </footer>
 
+    <!-- Full Testimonial Modal -->
+    <div id="testimonial-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-dusk/75 p-4 backdrop-blur-sm md:p-6">
+        <div id="testimonial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-author" tabindex="-1" class="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-[#d8c4a7] bg-[#f9f2e8] text-dusk shadow-warm focus:outline-none">
+            <div class="flex items-center justify-between border-b border-[#e5dccd] px-6 py-4 md:px-8">
+                <span class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Full Review</span>
+                <button type="button" id="close-testimonial-modal" class="btn-icon-light" aria-label="Close full review">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div id="testimonial-modal-body" class="space-y-4 overflow-y-auto px-6 py-6 text-base leading-relaxed text-dusk/85 md:px-8 md:py-7 md:text-lg"></div>
+
+            <div id="testimonial-modal-footer" class="border-t border-[#e5dccd] bg-[#f5efe6] px-6 py-4 md:px-8"></div>
+        </div>
+    </div>
+
     <script>
         // Unified event helper (sends to Umami & Clarity)
         const isAnalyticsDebug = new URLSearchParams(window.location.search).has('debug_analytics');
@@ -642,21 +624,228 @@
             }
         }
 
-        // Testimonial slider
-        const quoteSlides = document.querySelectorAll('.quote-slide');
-        const quoteDots = document.querySelectorAll('.quote-dot');
+        // Testimonials data (swap avatar: "" for headshot URLs later, e.g. "/headshots/sahil.jpg")
+        const TESTIMONIALS = [
+            {
+                name: 'Sahil K.',
+                title: 'Agent Engineer (Ex-FAANG)',
+                initials: 'SK',
+                avatar: '/headshots/sahil.jpeg',
+                badgeBg: 'bg-pine',
+                excerpt: [
+                    `Working with Tony completely changed how I approach my career. <strong class="font-semibold not-italic text-dusk">He helped me set realistic expectations at work without carrying the pressure, and taught me how to prioritise what really matters.</strong> He also showed me how to approach risk in a calmer, more manageable way, so a setback no longer feels like the end of the world. <strong class="font-semibold not-italic text-dusk">The stress went down, and I became more productive and effective than ever. Best of all, my life feels properly balanced now. I can't recommend Tony highly enough.</strong>`
+                ],
+                full: null
+            },
+            {
+                name: 'Kameron G.',
+                title: 'Senior Manager, Accounting (Ex-Big 4)',
+                initials: 'KG',
+                avatar: '/headshots/kameron.jpeg',
+                badgeBg: 'bg-[#c44f0a]',
+                excerpt: [
+                    `What stood out about Tony is how much time he spent understanding who I am and what I want out of my career. He put the same effort into understanding the people I work with. Most career advice assumes everyone should operate the same way. Tony didn't.`,
+                    `<strong class="font-semibold not-italic text-dusk">Everything he suggested was practical and built around my personality and skill level. None of it required me to become someone else.</strong>`
+                ],
+                full: [
+                    `I've built my career on doing the work well, but at a certain point business development and relationships matter just as much.`,
+                    `What stood out about Tony is how much time he spent understanding who I am and what I want out of my career. He put the same effort into understanding the people I work with. Most career advice assumes everyone should operate the same way. Tony didn't.`,
+                    `<strong class="font-semibold text-dusk">Everything he suggested was practical and built around my personality and skill level. None of it required me to become someone else.</strong>`,
+                    `If you're good at the work and you're at the point where the next step depends on more than the work, talk to Tony. He'll take the time to understand you and the people around you, then help you weigh each move before you make it. <strong class="font-semibold not-italic text-dusk">I'd send a colleague to him without thinking twice.</strong>`
+                ]
+            },
+            {
+                name: 'Steven K.',
+                title: 'Senior Accountant (Ex-Big 4)',
+                initials: 'SK',
+                avatar: '/headshots/steven.jpeg',
+                badgeBg: 'bg-pine',
+                excerpt: [
+                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold not-italic text-dusk">I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong> `
+                ],
+                full: [
+                    `Throughout my professional career, spanning public accounting and corporate accounting in the investment management industry, Tony has consistently been someone I have turned to for objective, thoughtful, and constructive advice. From helping me understand the importance of networking and building lasting professional relationships to providing detailed feedback on my resume, refining how I communicate my professional experience, and preparing me for interviews, his guidance has been instrumental in helping me navigate an increasingly competitive job market.`,
+                    `His approach to interview preparation, in particular, extends far beyond rehearsing answers to conventional interview questions. He has helped me navigate multiple stages of interview processes, understand how to approach conversations with individuals at different levels of an organization, articulate my experience and professional accomplishments more effectively, and evaluate opportunities to determine whether they align with my broader career aspirations. His ability to offer a different perspective, identify areas of improvement, and challenge me to think more strategically has been incredibly valuable.`,
+                    `Tony has also played an important role in helping me navigate dynamic work environments. Throughout my career, he helped me recognize the importance of establishing reasonable professional boundaries and become more comfortable respectfully standing up for myself when workloads and expectations became tough to balance. This extended to requesting and taking time off without feeling guilty or feeling the need to continually justify doing so. He helped me understand that being a dedicated, hardworking, and dependable professional does not mean having to compromise my personal wellbeing or consistently sacrifice my time outside of work. Learning how to stand up for myself, communicate my concerns effectively, and maintain my professionalism in the workplace is something that has benefited me tremendously and will continue to serve me throughout my career.`,
+                    `More recently, his guidance has extended into areas that I had little to no prior experience navigating, particularly compensation and employment negotiations.`,
+                    `Earlier this year, he helped me navigate salary negotiations for a prospective employment opportunity, something I had never previously undertaken. Beyond helping me understand how to approach the negotiation itself, he encouraged me to recognize the value of my professional experience, become more comfortable advocating for myself, and communicate my expectations in a confident and professional manner. He helped me understand that negotiating compensation is a reasonable and important part of the employment process and that I should not be reluctant to have those conversations out of fear of jeopardizing an opportunity.`,
+                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold text-dusk"> I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong> At a time when the uncertainty and emotions associated with an unexpected career transition could have easily influenced my decision making, Tony helped me remain composed and focused on protecting my interests. He gave me the confidence to question the terms being presented to me, communicate my concerns, and pursue more reasonable terms rather than feeling obligated to accept what was initially offered.`,
+                    `What made his support particularly meaningful was the amount of time, patience, and genuine care he demonstrated throughout the process. He understood the significance of the decisions I was facing and was willing to work through the details with me, challenge my thinking where necessary, and help me consider perspectives that I may not have otherwise considered. Ultimately, he respected that the decisions were mine to make and wanted to ensure that I was comfortable and well-informed when making them.`,
+                    `<strong class="font-semibold not-italic text-dusk">These experiences speak to what I believe distinguishes Tony as a mentor and career coach. He understands that career development encompasses much more than securing a job, earning a promotion, or negotiating a higher salary. Some of the most important lessons in one’s career come from navigating difficult circumstances, learning to advocate for oneself, and recognizing when a professional situation no longer aligns with one’s personal or long-term goals. His guidance has helped me develop skills and a greater sense of confidence that extend well beyond any individual employment opportunity.</strong>`,
+                    `One of the qualities I respect most about Tony is his willingness to tell you what you need to hear rather than simply what you want to hear. He is not afraid to challenge your perspective, question your reasoning, or point out areas where he believes you could improve. At the same time, he takes the time to understand your individual circumstances, concerns, professional objectives, and long-term aspirations before offering his advice. I have always appreciated his honesty and the fact that his feedback comes from a genuine desire to see me succeed.`,
+                    `Equally important is his commitment to the success of others. Over the years, I have consistently witnessed his integrity, intellectual curiosity, attention to detail, generosity with his time, and willingness to invest in the personal and professional growth of those around him. These are qualities that have long been intrinsic to who he is as an individual and not just skills he developed for the purpose of launching a coaching platform.`,
+                    `Whether you are entering the workforce, looking to advance within your current organization, exploring a career transition, preparing for interviews, negotiating compensation, establishing healthier workplace boundaries, or navigating a difficult employment situation, I genuinely believe that Tony has the ability to provide meaningful and impactful guidance.`,
+                    `I consider myself incredibly fortunate to have benefited from his mentorship over the years, and I have every confidence that the individuals who work with him will experience the same level of dedication, thoughtfulness, professionalism, and genuine care that I have experienced firsthand.`,
+                    `I cannot recommend him highly enough, and I am incredibly excited to see him formalize something that he has naturally been doing for years: empowering others to approach their careers with greater clarity, confidence, and intention.`
+                ]
+            },
+            {
+                name: 'Nick H.',
+                title: 'Senior Systems Engineer',
+                initials: 'NH',
+                avatar: '/headshots/nick.jpeg',
+                badgeBg: 'bg-olive',
+                excerpt: [
+                    `I met Tony during an uncertain period in my life, when I was trying to break into a field I had no business being in. I was still finding my footing professionally, yet Tony always treated me as a peer and went out of his way to help me without expecting anything in return.`,
+                    `<strong class="font-semibold not-italic text-dusk">His guidance, industry experience, and wisdom have played a meaningful role in shaping my career.</strong> Even years later, Tony continues to check in, take an interest in my progress, and offer his perspective. I think that speaks volumes about his character and how genuinely he cares about the people he mentors. <strong class="font-semibold not-italic text-dusk">I couldn't recommend Tony enough.</strong>`
+                ],
+                full: null
+            },
+            {
+                name: 'Joseph K.',
+                title: 'Urologic Surgery Resident',
+                initials: 'JK',
+                avatar: '/headshots/joseph.jpeg',
+                badgeBg: 'bg-pine',
+                excerpt: [
+                    `Choosing to become a surgeon was one of the most daunting yet rewarding decisions I’ve made in my life. <strong class="font-semibold not-italic text-dusk">Tony was an invaluable sounding board through the process, providing unique insight into my career outside of my medical tunnel vision.</strong> Now I’m very happy with the direction of my career and ever grateful to Tony.`
+                ],
+                full: null
+            },
+            {
+                name: 'Sherry S.',
+                title: 'Healthcare Professor',
+                initials: 'SS',
+                avatar: '/headshots/sherry.jpeg',
+                badgeBg: 'bg-[#c44f0a]',
+                excerpt: [
+                    `Tony is observant and committed to helping others navigate complex decisions. <strong class="font-semibold not-italic text-dusk">He has a great way of breaking down overwhelming situations into manageable steps</strong>, making him a strong resource for anyone looking to take the next step in their professional life.`
+                ],
+                full: null
+            },
+            {
+                name: 'Pete S.',
+                title: 'Corporate Attorney/Filmmaker',
+                initials: 'PS',
+                avatar: '/headshots/pete.jpeg',
+                badgeBg: 'bg-olive',
+                excerpt: [
+                    `When Tony and I made our feature film <em>Killer Christmas</em>, he quit his job and went all-in—pulling 15-hour overnight shoots in a freezing abandoned hotel on a shoestring budget to make magic happen in nine days. Watching him hustle non-stop with zero complaints showed me what he’s really made of. <strong class="font-semibold not-italic text-dusk">There's nobody better in your corner.</strong>`
+                ],
+                full: null
+            }
+        ];
+
+        // Testimonial slider & modal logic
+        const quoteSlider = document.getElementById('quote-slider');
+        const quoteDotsContainer = document.getElementById('quote-dots');
+        const quoteStatus = document.getElementById('quote-status');
         const prevQuote = document.getElementById('prev-quote');
         const nextQuote = document.getElementById('next-quote');
+
+        const testimonialModal = document.getElementById('testimonial-modal');
+        const testimonialModalDialog = document.getElementById('testimonial-modal-dialog');
+        const testimonialModalBody = document.getElementById('testimonial-modal-body');
+        const testimonialModalFooter = document.getElementById('testimonial-modal-footer');
+        const closeTestimonialModalBtn = document.getElementById('close-testimonial-modal');
+
         let currentQuote = 0;
+        let lastFocusedTrigger = null;
+
+        function renderAvatarHtml(item) {
+            if (item.avatar) {
+                return `<img src="${item.avatar}" alt="${item.name}" class="h-12 w-12 shrink-0 rounded-full border border-[#d8c4a7] object-cover">`;
+            }
+            return `<div aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${item.badgeBg} text-sm font-semibold text-white">${item.initials}</div>`;
+        }
+
+        function renderAuthorHtml(item, isModal = false) {
+            const nameIdAttr = isModal ? ' id="testimonial-modal-author"' : '';
+            return `
+                <div class="flex items-center gap-3.5">
+                    ${renderAvatarHtml(item)}
+                    <div>
+                        <p${nameIdAttr} class="font-semibold text-dusk">${item.name}</p>
+                        <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-olive">${item.title}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openTestimonialModal(index, triggerEl) {
+            const item = TESTIMONIALS[index];
+            if (!item || !Array.isArray(item.full)) return;
+
+            lastFocusedTrigger = triggerEl || document.activeElement;
+            testimonialModalBody.innerHTML = item.full.map((p) => `<p>${p}</p>`).join('');
+            testimonialModalFooter.innerHTML = renderAuthorHtml(item, true);
+
+            testimonialModal.classList.remove('hidden');
+            testimonialModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            testimonialModalDialog.scrollTop = 0;
+            testimonialModalDialog.focus();
+
+            trackEvent('testimonial_modal_open', { author: item.name });
+        }
+
+        function closeTestimonialModal() {
+            if (testimonialModal.classList.contains('hidden')) return;
+            testimonialModal.classList.add('hidden');
+            testimonialModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+        }
+
+        // Build pagination dots dynamically from TESTIMONIALS
+        TESTIMONIALS.forEach((item, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';
+            dot.dataset.slide = String(idx);
+            dot.setAttribute('aria-label', `View testimonial ${idx + 1} from ${item.name}`);
+            dot.setAttribute('aria-pressed', 'false');
+            dot.addEventListener('click', () => {
+                showQuote(idx);
+                trackEvent('testimonial_nav', { action: 'dot', slide: idx + 1 });
+            });
+            quoteDotsContainer.appendChild(dot);
+        });
 
         function showQuote(index) {
-            currentQuote = (index + quoteSlides.length) % quoteSlides.length;
+            currentQuote = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
+            const item = TESTIMONIALS[currentQuote];
+            const hasFullModal = Array.isArray(item.full) && item.full.length > 0;
 
-            quoteSlides.forEach((slide, idx) => {
-                slide.classList.toggle('hidden', idx !== currentQuote);
-                slide.classList.toggle('block', idx === currentQuote);
-            });
+            const paragraphsHtml = item.excerpt
+                .map((p, idx) => {
+                    const text = idx === 0 ? `&ldquo;${p}` : p;
+                    const closing = idx === item.excerpt.length - 1 ? `&rdquo;` : '';
+                    return `<p>${text}${closing}</p>`;
+                })
+                .join('');
 
+            const readMoreHtml = hasFullModal
+                ? `
+                    <button type="button" id="open-full-review-btn" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#c44f0a] transition hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                        <span>Read full review</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                    </button>
+                `
+                : '';
+
+            quoteSlider.innerHTML = `
+                <div>
+                    <div id="quote-copy-block" class="space-y-4 text-lg italic leading-relaxed text-dusk/85 md:text-xl ${hasFullModal ? 'cursor-pointer' : ''}">
+                        ${paragraphsHtml}
+                    </div>
+                    ${readMoreHtml}
+                </div>
+                <div class="mt-8">
+                    ${renderAuthorHtml(item, false)}
+                </div>
+            `;
+
+            if (hasFullModal) {
+                const openBtn = document.getElementById('open-full-review-btn');
+                const copyBlock = document.getElementById('quote-copy-block');
+                openBtn?.addEventListener('click', () => openTestimonialModal(currentQuote, openBtn));
+                copyBlock?.addEventListener('click', () => openTestimonialModal(currentQuote, openBtn));
+            }
+
+            const quoteDots = quoteDotsContainer.querySelectorAll('.quote-dot');
             quoteDots.forEach((dot, idx) => {
                 const isActive = idx === currentQuote;
                 dot.classList.toggle('bg-dusk/60', isActive);
@@ -664,9 +853,9 @@
                 dot.setAttribute('aria-pressed', String(isActive));
             });
 
-            // Update quote status text
-            const quoteStatus = document.getElementById('quote-status');
-            if (quoteStatus) quoteStatus.textContent = `${currentQuote + 1} / ${quoteSlides.length}`;
+            if (quoteStatus) {
+                quoteStatus.textContent = `${currentQuote + 1} / ${TESTIMONIALS.length}`;
+            }
         }
 
         prevQuote.addEventListener('click', () => {
@@ -677,11 +866,15 @@
             showQuote(currentQuote + 1);
             trackEvent('testimonial_nav', { action: 'next', slide: currentQuote + 1 });
         });
-        quoteDots.forEach((dot) => {
-            dot.addEventListener('click', () => {
-                showQuote(Number(dot.dataset.slide));
-                trackEvent('testimonial_nav', { action: 'dot', slide: currentQuote + 1 });
-            });
+
+        closeTestimonialModalBtn.addEventListener('click', closeTestimonialModal);
+        testimonialModal.addEventListener('click', (e) => {
+            if (e.target === testimonialModal) closeTestimonialModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !testimonialModal.classList.contains('hidden')) {
+                closeTestimonialModal();
+            }
         });
 
         showQuote(0);
