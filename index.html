@@ -52,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -94,11 +94,20 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            background-color: #375e47;
         }
 
         body {
-            background: #2b2a27;
+            background: var(--warm-bg);
             color: #2b2a27;
+        }
+
+        @media (max-width: 767px) {
+            #main-header {
+                background-color: #375e47;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
         }
 
         .dog-photo {
@@ -223,6 +232,11 @@
             transform: translateY(-1px);
         }
 
+        .btn-icon-light:focus-visible {
+            outline: 2px solid #375e47;
+            outline-offset: 2px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
             *, *::before, *::after {
@@ -243,7 +257,7 @@
         <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
             <a href="#top" class="flex items-center gap-2 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                 <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-[#faf5ee] shadow-md ring-1 ring-white/30">
-                    <img src="/favicon.png" alt="" class="h-full w-full object-cover">
+                    <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="flex flex-col items-start justify-center leading-none text-left text-white">
                     <p class="font-serif text-2xl md:text-3xl leading-[0.9] tracking-[-0.04em] [text-shadow:_0_2px_4px_rgb(0_0_0_/_0.8)]">Tony Shaker</p>
@@ -270,13 +284,13 @@
         </nav>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm backdrop-blur-md md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm md:hidden">
             <div class="flex flex-col space-y-1">
-                <a href="#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
-                <a href="#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Services</a>
-                <a href="#testimonials" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Testimonials</a>
-                <a href="/companies" data-track="companies_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">For Companies</a>
-                <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Pricing &amp; FAQ</a>
+                <a href="#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">About</a>
+                <a href="#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">Services</a>
+                <a href="#testimonials" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">Testimonials</a>
+                <a href="/companies" data-track="companies_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">For Companies</a>
+                <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">Pricing &amp; FAQ</a>
             </div>
 
             <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
@@ -285,11 +299,11 @@
                     <span>Book a free 25-minute consult</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
@@ -519,7 +533,9 @@
 
                     <div class="overflow-hidden rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 shadow-warm flex h-full flex-col justify-between">
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" aria-live="polite" class="relative flex min-h-[360px] flex-1 flex-col p-8 sm:min-h-[300px] md:p-10 lg:min-h-0 lg:justify-between"></div>
+                        <!-- All testimonial slides stack in one grid cell so card height never jumps -->
+                        <div id="quote-slider" class="relative grid flex-1 p-8 md:p-10"></div>
+                        <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
                         <div class="flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
                             <div class="flex items-center gap-2">
@@ -811,11 +827,13 @@
             }
         }
 
+        const quoteLiveRegion = document.getElementById('quote-live-region');
+
         // Build pagination dots dynamically from TESTIMONIALS
         TESTIMONIALS.forEach((item, idx) => {
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.className = 'quote-dot group h-6 w-6 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';            
+            dot.className = 'quote-dot group h-6 w-6 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';
             dot.innerHTML = '<span aria-hidden="true" class="quote-dot-inner h-2.5 w-2.5 rounded-full bg-dusk/20 transition group-hover:bg-[#c44f0a]"></span>';
             dot.dataset.slide = String(idx);
             dot.setAttribute('aria-label', `View testimonial ${idx + 1} from ${item.name}`);
@@ -827,31 +845,32 @@
             quoteDotsContainer.appendChild(dot);
         });
 
-        function showQuote(index) {
-            currentQuote = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
-            const item = TESTIMONIALS[currentQuote];
+        // Render all slides once into the same grid cell so the tallest slide locks card height across all screen sizes
+        const quoteSlides = TESTIMONIALS.map((item, idx) => {
             const hasFullModal = Array.isArray(item.full) && item.full.length > 0;
 
             const paragraphsHtml = item.excerpt
-                .map((p, idx) => {
-                    const text = idx === 0 ? `&ldquo;${p}` : p;
-                    const closing = idx === item.excerpt.length - 1 ? `&rdquo;` : '';
+                .map((p, pIdx) => {
+                    const text = pIdx === 0 ? `&ldquo;${p}` : p;
+                    const closing = pIdx === item.excerpt.length - 1 ? `&rdquo;` : '';
                     return `<p>${text}${closing}</p>`;
                 })
                 .join('');
 
             const readMoreHtml = hasFullModal
                 ? `
-                    <button type="button" id="open-full-review-btn" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#c44f0a] transition hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" class="quote-read-more-btn mt-5 inline-flex items-center gap-2 rounded text-sm font-bold text-[#c44f0a] transition hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Read full review</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     </button>
                 `
                 : '';
 
-            quoteSlider.innerHTML = `
+            const slide = document.createElement('div');
+            slide.className = 'quote-slide col-start-1 row-start-1 flex flex-col justify-start lg:justify-between transition-opacity duration-200';
+            slide.innerHTML = `
                 <div>
-                    <div id="quote-copy-block" class="space-y-4 text-lg italic leading-relaxed text-dusk/85 md:text-xl ${hasFullModal ? 'cursor-pointer' : ''}">
+                    <div class="quote-copy-block space-y-4 text-lg italic leading-relaxed text-dusk/85 md:text-xl ${hasFullModal ? 'cursor-pointer' : ''}">
                         ${paragraphsHtml}
                     </div>
                     ${readMoreHtml}
@@ -862,11 +881,30 @@
             `;
 
             if (hasFullModal) {
-                const openBtn = document.getElementById('open-full-review-btn');
-                const copyBlock = document.getElementById('quote-copy-block');
-                openBtn?.addEventListener('click', () => openTestimonialModal(currentQuote, openBtn));
-                copyBlock?.addEventListener('click', () => openTestimonialModal(currentQuote, openBtn));
+                const openBtn = slide.querySelector('.quote-read-more-btn');
+                const copyBlock = slide.querySelector('.quote-copy-block');
+                openBtn?.addEventListener('click', () => openTestimonialModal(idx, openBtn));
+                copyBlock?.addEventListener('click', () => openTestimonialModal(idx, openBtn));
             }
+
+            quoteSlider.appendChild(slide);
+            return slide;
+        });
+
+        function showQuote(index, announce = true) {
+            currentQuote = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
+            const item = TESTIMONIALS[currentQuote];
+
+            quoteSlides.forEach((slide, idx) => {
+                const isActive = idx === currentQuote;
+                slide.classList.toggle('opacity-100', isActive);
+                slide.classList.toggle('visible', isActive);
+                slide.classList.toggle('opacity-0', !isActive);
+                slide.classList.toggle('invisible', !isActive);
+                slide.classList.toggle('pointer-events-none', !isActive);
+                slide.setAttribute('aria-hidden', String(!isActive));
+                slide.inert = !isActive;
+            });
 
             const quoteDots = quoteDotsContainer.querySelectorAll('.quote-dot');
             quoteDots.forEach((dot, idx) => {
@@ -879,6 +917,10 @@
 
             if (quoteStatus) {
                 quoteStatus.textContent = `${currentQuote + 1} / ${TESTIMONIALS.length}`;
+            }
+
+            if (announce && quoteLiveRegion) {
+                quoteLiveRegion.textContent = `Showing testimonial ${currentQuote + 1} of ${TESTIMONIALS.length}, from ${item.name}.`;
             }
         }
 
@@ -922,7 +964,7 @@
             }
         });
 
-        showQuote(0);
+        showQuote(0, false);
 
         // Sticky header transition & mobile hamburger menu
         const header = document.getElementById('main-header');
@@ -934,9 +976,8 @@
 
         function updateHeaderBg() {
             if (!header || header.dataset.transparent !== 'true') return;
-            const shouldBeSolid = window.scrollY > 50 || isMenuOpen;
+            const shouldBeSolid = window.innerWidth < 768 || window.scrollY > 50 || isMenuOpen;
             header.classList.toggle('bg-pine', shouldBeSolid);
-            header.classList.toggle('backdrop-blur-md', shouldBeSolid);
             header.classList.toggle('border-b', shouldBeSolid);
             header.classList.toggle('border-white/10', shouldBeSolid);
         }
@@ -964,12 +1005,17 @@
                 link.addEventListener('click', () => setMobileMenu(false));
             });
 
+            document.addEventListener('click', (e) => {
+                if (isMenuOpen && !header?.contains(e.target)) setMobileMenu(false);
+            });
+
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
             });
         }
 
-        window.addEventListener('scroll', updateHeaderBg);
+        window.addEventListener('scroll', updateHeaderBg, { passive: true });
+        window.addEventListener('resize', updateHeaderBg);
         updateHeaderBg();
 
         // Persist incoming UTM parameters across pages and forward to all Cal.com CTAs
@@ -1040,7 +1086,12 @@
         }
 
         document.querySelectorAll('a[target="_blank"]').forEach((link) => {
-            if (!link.querySelector('.sr-only')) {
+            const ariaLabel = link.getAttribute('aria-label');
+            if (ariaLabel) {
+                if (!ariaLabel.includes('opens in a new tab')) {
+                    link.setAttribute('aria-label', `${ariaLabel} (opens in a new tab)`);
+                }
+            } else if (!link.querySelector('.sr-only')) {
                 const hint = document.createElement('span');
                 hint.className = 'sr-only';
                 hint.textContent = ' (opens in a new tab)';

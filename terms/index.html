@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -81,9 +81,19 @@
             --warm-bg: #efe1d1;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            background-color: #375e47;
+        }
+
         body {
             background: var(--warm-bg);
             color: #2b2a27;
+        }
+
+        #main-header {
+            background-color: #375e47;
         }
 
         .warm-bg {
@@ -105,6 +115,12 @@
         .btn-icon { min-height: 40px; width: 40px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; border-radius: 12px; }
         .btn-icon:hover { border-color: rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.18); }
 
+        #mobile-menu .mobile-nav-link:focus-visible,
+        #mobile-menu .btn-glass:focus-visible {
+            outline: 2px solid #f2c15d;
+            outline-offset: 0;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
             *, *::before, *::after {
@@ -121,11 +137,11 @@
         Skip to main content
     </a>
 
-    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine backdrop-blur-md">
+    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine">
         <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
             <a href="/" class="flex items-center gap-2 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                 <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-[#faf5ee] shadow-md ring-1 ring-white/30">
-                    <img src="/favicon.png" alt="" class="h-full w-full object-cover">
+                    <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="flex flex-col items-start justify-center leading-none text-left text-white">
                     <p class="font-serif text-2xl md:text-3xl leading-[0.9] tracking-[-0.04em]">Tony Shaker</p>
@@ -152,7 +168,7 @@
         </nav>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm backdrop-blur-md md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm md:hidden">
             <div class="flex flex-col space-y-1">
                 <a href="/" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Home</a>
                 <a href="/#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
@@ -181,9 +197,9 @@
         </div>
     </header>
 
-    <main id="top" class="px-5 pb-20 pt-28 md:px-8 md:pt-36 lg:px-12">
+    <main id="top" class="px-5 pb-20 pt-40 md:px-8 md:pt-48 lg:px-12">
         <div class="mx-auto max-w-4xl">
-            <a href="/" class="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a]">
+            <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#efe1d1]">
                 <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
                 <span>Back to home</span>
             </a>
@@ -387,6 +403,11 @@
         }
 
         if (mobileMenuBtn && mobileMenu) {
+            const header = document.getElementById('main-header');
+            document.addEventListener('click', (e) => {
+                if (isMenuOpen && !header?.contains(e.target)) setMobileMenu(false);
+            });
+
             mobileMenuBtn.addEventListener('click', () => {
                 setMobileMenu(!isMenuOpen);
                 if (isMenuOpen) trackEvent('mobile_menu_open');
@@ -402,7 +423,12 @@
         }
 
         document.querySelectorAll('a[target="_blank"]').forEach((link) => {
-            if (!link.querySelector('.sr-only')) {
+            const ariaLabel = link.getAttribute('aria-label');
+            if (ariaLabel) {
+                if (!ariaLabel.includes('opens in a new tab')) {
+                    link.setAttribute('aria-label', `${ariaLabel} (opens in a new tab)`);
+                }
+            } else if (!link.querySelector('.sr-only')) {
                 const hint = document.createElement('span');
                 hint.className = 'sr-only';
                 hint.textContent = ' (opens in a new tab)';
