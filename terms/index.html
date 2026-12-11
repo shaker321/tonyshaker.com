@@ -103,6 +103,15 @@
         .btn-nav:hover { background: #f7ede4; color: #9e3e06; box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20); }
         .btn-icon { min-height: 40px; width: 40px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; border-radius: 12px; }
         .btn-icon:hover { border-color: rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -365,6 +374,7 @@
         let isMenuOpen = false;
 
         function setMobileMenu(open) {
+            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -372,6 +382,7 @@
             mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
             menuIconOpen?.classList.toggle('hidden', open);
             menuIconClose?.classList.toggle('hidden', !open);
+            if (wasInsideMenu) mobileMenuBtn.focus();
         }
 
         if (mobileMenuBtn && mobileMenu) {
@@ -388,6 +399,15 @@
                 if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
             });
         }
+
+        document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+            if (!link.querySelector('.sr-only')) {
+                const hint = document.createElement('span');
+                hint.className = 'sr-only';
+                hint.textContent = ' (opens in a new tab)';
+                link.appendChild(hint);
+            }
+        });
     </script>
 </body>
 </html>

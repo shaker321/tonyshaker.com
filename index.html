@@ -221,6 +221,15 @@
             box-shadow: 0 8px 18px rgba(43, 42, 39, 0.12);
             transform: translateY(-1px);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -513,8 +522,8 @@
 
                         <div class="flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
                             <div class="flex items-center gap-2">
-                                <span id="quote-status" class="mr-2 text-xs font-semibold text-dusk/70">1 / 7</span>
-                                <div id="quote-dots" class="flex items-center gap-2"></div>
+                                <span id="quote-status" class="mr-1.5 text-xs font-semibold text-dusk/70">1 / 7</span>
+                                <div id="quote-dots" class="flex items-center gap-0"></div>
                             </div>
 
                             <div class="flex items-center gap-2">
@@ -774,7 +783,13 @@
             testimonialModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
             testimonialModalDialog.scrollTop = 0;
-            testimonialModalDialog.focus();
+            ['main-header', 'top'].forEach((id) => {
+                const element = document.getElementById(id);
+                if (element) element.inert = true;
+            });
+            const footer = testimonialModal.closest('body')?.querySelector('footer');
+            if (footer) footer.inert = true;
+            closeTestimonialModalBtn.focus();
 
             trackEvent('testimonial_modal_open', { author: item.name });
         }
@@ -784,6 +799,12 @@
             testimonialModal.classList.add('hidden');
             testimonialModal.classList.remove('flex');
             document.body.style.overflow = '';
+            ['main-header', 'top'].forEach((id) => {
+                const element = document.getElementById(id);
+                if (element) element.inert = false;
+            });
+            const footer = testimonialModal.closest('body')?.querySelector('footer');
+            if (footer) footer.inert = false;
             if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
                 lastFocusedTrigger.focus();
             }
@@ -793,7 +814,8 @@
         TESTIMONIALS.forEach((item, idx) => {
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.className = 'quote-dot h-2.5 w-2.5 rounded-full bg-dusk/20 transition hover:bg-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';
+            dot.className = 'quote-dot group h-6 w-6 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';            
+            dot.innerHTML = '<span aria-hidden="true" class="quote-dot-inner h-2.5 w-2.5 rounded-full bg-dusk/20 transition group-hover:bg-[#c44f0a]"></span>';
             dot.dataset.slide = String(idx);
             dot.setAttribute('aria-label', `View testimonial ${idx + 1} from ${item.name}`);
             dot.setAttribute('aria-pressed', 'false');
@@ -848,8 +870,9 @@
             const quoteDots = quoteDotsContainer.querySelectorAll('.quote-dot');
             quoteDots.forEach((dot, idx) => {
                 const isActive = idx === currentQuote;
-                dot.classList.toggle('bg-dusk/60', isActive);
-                dot.classList.toggle('bg-dusk/20', !isActive);
+                const inner = dot.querySelector('.quote-dot-inner');
+                inner?.classList.toggle('bg-dusk/60', isActive);
+                inner?.classList.toggle('bg-dusk/20', !isActive);
                 dot.setAttribute('aria-pressed', String(isActive));
             });
 
@@ -877,6 +900,27 @@
             }
         });
 
+        // Trap Tab and Shift+Tab inside the testimonial dialog
+        testimonialModal.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+
+            const focusable = testimonialModalDialog.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+
         showQuote(0);
 
         // Sticky header transition & mobile hamburger menu
@@ -897,6 +941,7 @@
         }
 
         function setMobileMenu(open) {
+            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -905,6 +950,7 @@
             menuIconOpen?.classList.toggle('hidden', open);
             menuIconClose?.classList.toggle('hidden', !open);
             updateHeaderBg();
+            if (wasInsideMenu) mobileMenuBtn.focus();
         }
 
         if (mobileMenuBtn && mobileMenu) {
@@ -991,6 +1037,15 @@
                 sectionObserver.observe(section);
             });
         }
+
+        document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+            if (!link.querySelector('.sr-only')) {
+                const hint = document.createElement('span');
+                hint.className = 'sr-only';
+                hint.textContent = ' (opens in a new tab)';
+                link.appendChild(hint);
+            }
+        });
     </script>
 </body>
 </html>
