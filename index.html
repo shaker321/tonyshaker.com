@@ -269,7 +269,7 @@
         </nav>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine/95 px-5 pb-6 pt-4 shadow-warm backdrop-blur-md md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm backdrop-blur-md md:hidden">
             <div class="flex flex-col space-y-1">
                 <a href="#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
                 <a href="#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Services</a>
@@ -518,7 +518,7 @@
 
                     <div class="overflow-hidden rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 shadow-warm flex h-full flex-col justify-between">
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" aria-live="polite" class="relative flex flex-1 flex-col justify-between p-8 md:p-10"></div>
+                        <div id="quote-slider" aria-live="polite" class="relative flex min-h-[360px] flex-1 flex-col p-8 sm:min-h-[300px] md:p-10 lg:min-h-0 lg:justify-between"></div>
 
                         <div class="flex items-center justify-between border-t border-[#e5dccd] px-6 pb-6 pt-4 md:px-8 md:pb-8">
                             <div class="flex items-center gap-2">
@@ -934,7 +934,7 @@
         function updateHeaderBg() {
             if (!header || header.dataset.transparent !== 'true') return;
             const shouldBeSolid = window.scrollY > 50 || isMenuOpen;
-            header.classList.toggle('bg-pine/95', shouldBeSolid);
+            header.classList.toggle('bg-pine', shouldBeSolid);
             header.classList.toggle('backdrop-blur-md', shouldBeSolid);
             header.classList.toggle('border-b', shouldBeSolid);
             header.classList.toggle('border-white/10', shouldBeSolid);
