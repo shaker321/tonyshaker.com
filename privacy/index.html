@@ -40,7 +40,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
@@ -48,6 +48,7 @@
                 extend: {
                     colors: {
                         pine: '#375e47',
+                        forest: '#1d352d',
                         moss: '#768d63',
                         sage: '#a7b88f',
                         amber: '#e0a84a',
@@ -63,14 +64,16 @@
                         dusk: '#2b2a27',
                         olive: '#586e4a',
                         coral: '#ef7a5a',
-                        forest: '#1d352d'
+                        ember: '#c44f0a',
+                        'ember-dark': '#9e3e06'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Cormorant Garamond', 'serif']
                     },
                     boxShadow: {
-                        warm: '0 16px 32px rgba(43,42,39,0.12)'
+                        warm: '0 20px 44px -12px rgba(43, 42, 39, 0.14)',
+                        card: '0 10px 28px -10px rgba(43, 42, 39, 0.10)'
                     }
                 }
             }
@@ -78,7 +81,7 @@
     </script>
     <style>
         :root {
-            --warm-bg: #e3d2bd;
+            --warm-bg: #f0e6d8;
         }
 
         html {
@@ -90,10 +93,8 @@
         body {
             background: var(--warm-bg);
             color: #2b2a27;
-        }
-
-        #main-header {
-            background-color: #375e47;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .warm-bg {
@@ -101,19 +102,92 @@
         }
 
         /* Modern button system */
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
-        .btn:hover { transform: translateY(-1px); }
-        .btn:active { transform: translateY(0); }
-        .btn-primary { background: #c44f0a; color: #fff; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18); }
-        .btn-primary:hover { background: #9e3e06; box-shadow: 0 12px 28px rgba(43, 42, 39, 0.24); }
-        .btn-secondary { border: 1px solid rgba(55, 94, 71, 0.28); background: #faf5ee; color: #375e47; }
-        .btn-secondary:hover { border-color: #375e47; background: #375e47; color: #fff; }
-        .btn-glass { border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; }
-        .btn-glass:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.16); }
-        .btn-nav { min-height: 42px; border-radius: 12px; background: #fff; color: #c44f0a; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.14); }
-        .btn-nav:hover { background: #f7ede4; color: #9e3e06; box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20); }
-        .btn-icon { min-height: 40px; width: 40px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; border-radius: 12px; }
-        .btn-icon:hover { border-color: rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.18); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            min-height: 48px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #c44f0a;
+            color: #fff;
+            box-shadow: 0 10px 24px -6px rgba(26, 20, 14, 0.34);
+        }
+
+        .btn-primary:hover {
+            background: #9e3e06;
+            box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(55, 94, 71, 0.28);
+            background: #faf5ee;
+            color: #375e47;
+        }
+
+        .btn-secondary:hover {
+            border-color: #375e47;
+            background: #375e47;
+            color: #fff;
+        }
+
+        .btn-glass {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .btn-glass:hover {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-nav {
+            min-height: 42px;
+            border-radius: 12px;
+            background: #fff;
+            color: #c44f0a;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
+        }
+
+        .btn-nav:hover {
+            background: #f7ede4;
+            color: #9e3e06;
+            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            width: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-radius: 12px;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+
+        .btn-icon:hover {
+            border-color: rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.20);
+        }
 
         #mobile-menu .mobile-nav-link:focus-visible,
         #mobile-menu .btn-glass:focus-visible {
@@ -121,8 +195,30 @@
             outline-offset: 0;
         }
 
+        /* Lightweight native scroll reveal animations */
+        .js-enabled [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .js-enabled [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .js-enabled [data-reveal][data-delay="1"] { transition-delay: 80ms; }
+        .js-enabled [data-reveal][data-delay="2"] { transition-delay: 160ms; }
+        .js-enabled [data-reveal][data-delay="3"] { transition-delay: 240ms; }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
+            .js-enabled [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -130,22 +226,25 @@
             }
         }
     </style>
+    <script>
+        document.documentElement.classList.add('js-enabled');
+    </script>
 </head>
-<body>
+<body class="selection:bg-pine/20 selection:text-dusk">
 
     <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
         Skip to main content
     </a>
 
-    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine">
+    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine/95 backdrop-blur-md shadow-[0_6px_24px_rgba(20,34,26,0.18)]">
         <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
-            <a href="/" class="flex items-center gap-2 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-[#faf5ee] shadow-md ring-1 ring-white/30">
+            <a href="/" class="group flex items-center gap-2.5 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
                     <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="flex flex-col items-start justify-center leading-none text-left text-white">
-                    <p class="font-serif text-2xl md:text-3xl leading-[0.9] tracking-[-0.04em]">Tony Shaker</p>
-                    <p class="mt-2 md:mt-3 text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-white/90">Career coaching</p>
+                    <p class="font-serif text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
+                    <p class="mt-1.5 md:mt-2 text-[9px] md:text-[10px] font-medium uppercase tracking-[0.26em] text-white/95">Career coaching</p>
                 </div>
             </a>
 
@@ -199,17 +298,17 @@
 
     <main id="top" class="px-5 pb-20 pt-40 md:px-8 md:pt-48 lg:px-12">
         <div class="mx-auto max-w-4xl">
-            <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#e3d2bd]">
+            <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0e6d8]">
                 <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
                 <span>Back to home</span>
             </a>
 
-            <article class="rounded-2xl border border-[#d8c4a7] bg-[#f8f2e9] p-6 shadow-sm md:p-12">
+            <article data-reveal class="rounded-[26px] border border-dusk/10 bg-[#faf4eb] p-6 shadow-warm md:p-12">
                 <p class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Legal</p>
-                <h1 class="mt-2 font-serif text-4xl leading-none text-dusk md:text-6xl">Privacy Policy</h1>
+                <h1 class="mt-2 font-serif text-4xl font-semibold leading-none text-dusk md:text-6xl">Privacy Policy</h1>
                 <p class="mt-4 text-sm text-dusk/70">Last updated: December 8, 2026</p>
 
-                <div class="mt-6 rounded-2xl border border-pine/20 bg-[#edf0e8] p-5">
+                <div class="mt-6 rounded-2xl border border-pine/20 bg-[#e6ede0] p-5">
                     <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> This page explains what is collected, how the site uses analytics, what you can opt out of, and how to ask for a copy or deletion of information.</p>
                     <nav aria-label="Privacy policy sections" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-pine">
                         <a class="underline underline-offset-4" href="#privacy-information">Information</a>
@@ -227,7 +326,7 @@
                     </section>
 
                     <section>
-                        <h2 id="privacy-information" class="font-serif text-3xl text-dusk">1. Information You Provide Directly</h2>
+                        <h2 id="privacy-information" class="font-serif text-3xl font-semibold text-dusk">1. Information You Provide Directly</h2>
                         <p class="mt-3">
                             We collect personal information only when you choose to share it with us, for example when you book a consultation through Cal.com, send an email to <strong>hello@tonyshaker.com</strong> or <strong>tony@tonyshaker.com</strong>, or enroll as a coaching client. This may include:
                         </p>
@@ -242,7 +341,7 @@
                     </section>
 
                     <section>
-                        <h2 id="privacy-analytics" class="font-serif text-3xl text-dusk">2. Website Analytics &amp; Session Replay</h2>
+                        <h2 id="privacy-analytics" class="font-serif text-3xl font-semibold text-dusk">2. Website Analytics &amp; Session Replay</h2>
                         <p class="mt-3">
                             We use two analytics tools to understand how visitors interact with this site and improve its clarity and usability:
                         </p>
@@ -260,7 +359,7 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk">3. How We Use Your Information</h2>
+                        <h2 class="font-serif text-3xl font-semibold text-dusk">3. How We Use Your Information</h2>
                         <p class="mt-3">We use the information we collect to:</p>
                         <ul class="mt-3 list-disc space-y-2 pl-5">
                             <li>Schedule, confirm, and send reminders for consultations and coaching sessions</li>
@@ -274,7 +373,7 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk">4. Third-Party Services</h2>
+                        <h2 class="font-serif text-3xl font-semibold text-dusk">4. Third-Party Services</h2>
                         <p class="mt-3">
                             To run this site and deliver coaching smoothly, we rely on trusted third-party service providers that handle data under their own privacy policies, including:
                         </p>
@@ -292,7 +391,7 @@
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk">5. Data Retention, Security &amp; Confidentiality</h2>
+                        <h2 class="font-serif text-3xl font-semibold text-dusk">5. Data Retention, Security &amp; Confidentiality</h2>
                         <p class="mt-3">
                             We keep your contact and scheduling information only as long as needed to communicate with you, deliver coaching services, or satisfy legal and accounting obligations. Confidentiality of paid coaching sessions is further governed by your signed Client Coaching Agreement.
                         </p>
@@ -302,21 +401,21 @@
                     </section>
 
                     <section>
-                        <h2 id="privacy-choices" class="font-serif text-3xl text-dusk">6. Your Choices &amp; Privacy Rights</h2>
+                        <h2 id="privacy-choices" class="font-serif text-3xl font-semibold text-dusk">6. Your Choices &amp; Privacy Rights</h2>
                         <p class="mt-3">
                             You can disable cookies through your browser settings, enable a browser <strong>Global Privacy Control (GPC)</strong> signal (which this site automatically honors by disabling analytics and session replay scripts), or opt out directly by visiting <a href="/?no_track=1" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">tonyshaker.com/?no_track=1</a> (which sets a local opt-out preference in your browser). Depending on where you live, you may also have the right to request access to, correction of, or deletion of personal information we hold about you. To make a request, email <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>.
                         </p>
                     </section>
 
                     <section>
-                        <h2 class="font-serif text-3xl text-dusk">7. Children's Privacy</h2>
+                        <h2 class="font-serif text-3xl font-semibold text-dusk">7. Children's Privacy</h2>
                         <p class="mt-3">
                             This website and our coaching services are intended for working adults and are not directed to individuals under 18 years of age. We do not knowingly collect personal information from children.
                         </p>
                     </section>
 
                     <section>
-                        <h2 id="privacy-contact" class="font-serif text-3xl text-dusk">8. Changes to This Privacy Policy</h2>
+                        <h2 id="privacy-contact" class="font-serif text-3xl font-semibold text-dusk">8. Changes to This Privacy Policy</h2>
                         <p class="mt-3">
                             We may update this Privacy Policy from time to time; the "Last updated" date at the top reflects the latest version. Questions about this policy can be sent to:
                         </p>
@@ -330,21 +429,21 @@
         </div>
     </main>
 
-    <footer class="bg-pine px-5 py-8 md:px-8 lg:px-12">
+    <footer class="bg-[#264634] px-5 py-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-white/80 md:flex-row">
             <p>© 2026 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
-                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine" aria-label="LinkedIn">
+                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
-                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
-                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
-                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
-                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
-                <a href="/privacy" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Privacy</a>
-                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Terms</a>
+                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
+                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
+                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
+                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
+                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
+                <a href="/privacy" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
+                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
             </div>
         </div>
     </footer>
@@ -464,6 +563,23 @@
                 link.appendChild(hint);
             }
         });
+    
+        // Lightweight native scroll reveals
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
     </script>
 </body>
 </html>

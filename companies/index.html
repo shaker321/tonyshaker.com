@@ -51,7 +51,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
@@ -59,6 +59,7 @@
                 extend: {
                     colors: {
                         pine: '#375e47',
+                        forest: '#1d352d',
                         moss: '#768d63',
                         sage: '#a7b88f',
                         amber: '#e0a84a',
@@ -74,14 +75,16 @@
                         dusk: '#2b2a27',
                         olive: '#586e4a',
                         coral: '#ef7a5a',
-                        forest: '#1d352d'
+                        ember: '#c44f0a',
+                        'ember-dark': '#9e3e06'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Cormorant Garamond', 'serif']
                     },
                     boxShadow: {
-                        warm: '0 16px 32px rgba(43,42,39,0.12)'
+                        warm: '0 20px 44px -12px rgba(43, 42, 39, 0.14)',
+                        card: '0 10px 28px -10px rgba(43, 42, 39, 0.10)'
                     }
                 }
             }
@@ -89,7 +92,7 @@
     </script>
     <style>
         :root {
-            --warm-bg: #e3d2bd;
+            --warm-bg: #f0e6d8;
         }
 
         html {
@@ -101,10 +104,8 @@
         body {
             background: var(--warm-bg);
             color: #2b2a27;
-        }
-
-        #main-header {
-            background-color: #375e47;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .warm-bg {
@@ -112,19 +113,92 @@
         }
 
         /* Modern button system */
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; border-radius: 14px; font-weight: 700; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
-        .btn:hover { transform: translateY(-1px); }
-        .btn:active { transform: translateY(0); }
-        .btn-primary { background: #c44f0a; color: #fff; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18); }
-        .btn-primary:hover { background: #9e3e06; box-shadow: 0 12px 28px rgba(43, 42, 39, 0.24); }
-        .btn-secondary { border: 1px solid rgba(55, 94, 71, 0.28); background: #faf5ee; color: #375e47; }
-        .btn-secondary:hover { border-color: #375e47; background: #375e47; color: #fff; }
-        .btn-glass { border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; }
-        .btn-glass:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.16); }
-        .btn-nav { min-height: 42px; border-radius: 12px; background: #fff; color: #c44f0a; box-shadow: 0 8px 20px rgba(43, 42, 39, 0.14); }
-        .btn-nav:hover { background: #f7ede4; color: #9e3e06; box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20); }
-        .btn-icon { min-height: 40px; width: 40px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.10); color: #fff; border-radius: 12px; }
-        .btn-icon:hover { border-color: rgba(255, 255, 255, 0.48); background: rgba(255, 255, 255, 0.18); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            min-height: 48px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #c44f0a;
+            color: #fff;
+            box-shadow: 0 10px 24px -6px rgba(26, 20, 14, 0.34);
+        }
+
+        .btn-primary:hover {
+            background: #9e3e06;
+            box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(55, 94, 71, 0.28);
+            background: #faf5ee;
+            color: #375e47;
+        }
+
+        .btn-secondary:hover {
+            border-color: #375e47;
+            background: #375e47;
+            color: #fff;
+        }
+
+        .btn-glass {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .btn-glass:hover {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-nav {
+            min-height: 42px;
+            border-radius: 12px;
+            background: #fff;
+            color: #c44f0a;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
+        }
+
+        .btn-nav:hover {
+            background: #f7ede4;
+            color: #9e3e06;
+            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            width: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-radius: 12px;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+
+        .btn-icon:hover {
+            border-color: rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.20);
+        }
 
         #mobile-menu .mobile-nav-link:focus-visible,
         #mobile-menu .btn-glass:focus-visible {
@@ -132,8 +206,30 @@
             outline-offset: 0;
         }
 
+        /* Lightweight native scroll reveal animations */
+        .js-enabled [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .js-enabled [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .js-enabled [data-reveal][data-delay="1"] { transition-delay: 80ms; }
+        .js-enabled [data-reveal][data-delay="2"] { transition-delay: 160ms; }
+        .js-enabled [data-reveal][data-delay="3"] { transition-delay: 240ms; }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
+            .js-enabled [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -141,22 +237,25 @@
             }
         }
     </style>
+    <script>
+        document.documentElement.classList.add('js-enabled');
+    </script>
 </head>
-<body>
+<body class="selection:bg-pine/20 selection:text-dusk">
 
     <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
         Skip to main content
     </a>
 
-    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine">
+    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine/95 backdrop-blur-md shadow-[0_6px_24px_rgba(20,34,26,0.18)]">
         <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
-            <a href="/" class="flex items-center gap-2 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-[#faf5ee] shadow-md ring-1 ring-white/30">
+            <a href="/" class="group flex items-center gap-2.5 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
                     <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="flex flex-col items-start justify-center leading-none text-left text-white">
-                    <p class="font-serif text-2xl md:text-3xl leading-[0.9] tracking-[-0.04em]">Tony Shaker</p>
-                    <p class="mt-2 md:mt-3 text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-white/90">Career coaching</p>
+                    <p class="font-serif text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
+                    <p class="mt-1.5 md:mt-2 text-[9px] md:text-[10px] font-medium uppercase tracking-[0.26em] text-white/95">Career coaching</p>
                 </div>
             </a>
 
@@ -213,14 +312,14 @@
         <!-- HERO / INTRO -->
         <section class="warm-bg px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-12 lg:px-12">
             <div class="mx-auto max-w-7xl">
-                <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#e3d2bd]">
+                <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0e6d8]">
                     <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
                     <span>Back to home</span>
                 </a>
 
-                <div class="max-w-4xl">
+                <div data-reveal class="max-w-3xl">
                     <p class="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-pine">For Companies &amp; Teams</p>
-                    <h1 class="font-serif text-5xl leading-[0.95] text-dusk md:text-6xl">
+                    <h1 class="font-serif text-5xl font-semibold leading-[0.98] text-dusk md:text-6xl">
                         1-on-1 coaching for your leaders.
                     </h1>
                     <p class="mt-5 max-w-3xl text-lg leading-relaxed text-dusk/85">
@@ -234,9 +333,9 @@
         <section class="warm-bg px-5 pb-16 pt-2 md:px-8 lg:px-12 lg:pb-24">
             <div class="mx-auto max-w-7xl flex flex-col space-y-8">
                 <!-- Where Coaching Helps Most -->
-                <div class="rounded-[30px] border border-[#d8c4a7] bg-[#f8f2e9] p-8 shadow-warm md:p-10">
+                <div data-reveal class="rounded-[26px] border border-pine/20 bg-[#f7efe3] p-8 shadow-warm md:p-10">
                     <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Who It Helps Most</p>
-                    <h2 class="mt-2 font-serif text-3xl text-dusk md:text-4xl">Leaders who never stop growing</h2>
+                    <h2 class="mt-2 font-serif text-3xl font-semibold text-dusk md:text-4xl">Leaders who never stop growing</h2>
                     <div class="mt-6 grid gap-5 sm:grid-cols-2">
                         <div class="flex items-start gap-3">
                             <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-pine"></span>
@@ -259,31 +358,31 @@
 
                 <!-- 3 Pillars: Big Picture, Scouting Report, Sponsor Alignment -->
                 <div class="grid gap-6 md:grid-cols-3">
-                    <article class="rounded-[28px] border border-[#e7dfd6] bg-[#edf0e8] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-pine text-lg text-white">
+                    <article data-reveal data-delay="1" class="rounded-[24px] border border-pine/15 bg-[#f7f2e8] p-8 shadow-card">
+                        <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-pine text-xl text-white shadow-sm">
                             <i class="fa-solid fa-compass" aria-hidden="true"></i>
                         </div>
-                        <h3 class="font-serif text-3xl text-dusk">1-on-1 Leadership Coaching</h3>
+                        <h3 class="font-serif text-3xl font-semibold text-dusk">1-on-1 Leadership Coaching</h3>
                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
                             Private, tailored engagements focused on clarifying values, priorities, strengths, and blind spots so leaders operate with clear judgment and sustainable habits.
                         </p>
                     </article>
 
-                    <article class="rounded-[28px] border border-[#e7dfd6] bg-[#f8f2e9] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#dd9c69] text-lg text-white">
+                    <article data-reveal data-delay="2" class="rounded-[24px] border border-terracotta/20 bg-[#faf1e6] p-8 shadow-card">
+                        <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#cc683d] text-xl text-white shadow-sm">
                             <i class="fa-solid fa-binoculars" aria-hidden="true"></i>
                         </div>
-                        <h3 class="font-serif text-3xl text-dusk">The Scouting Report</h3>
+                        <h3 class="font-serif text-3xl font-semibold text-dusk">The Scouting Report</h3>
                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
                             An optional external calibration: I conduct confidential interviews with key peers, direct reports, and stakeholders to surface how a leader's work actually lands and provide actionable feedback for growth.
                         </p>
                     </article>
 
-                    <article class="rounded-[28px] border border-[#e7dfd6] bg-[#f7f0df] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#c7ad71] text-lg text-white">
+                    <article data-reveal data-delay="3" class="rounded-[24px] border border-[#b5842a]/20 bg-[#f8f0df] p-8 shadow-card">
+                        <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#b5842a] text-xl text-white shadow-sm">
                             <i class="fa-solid fa-handshake" aria-hidden="true"></i>
                         </div>
-                        <h3 class="font-serif text-3xl text-dusk">Sponsor Alignment</h3>
+                        <h3 class="font-serif text-3xl font-semibold text-dusk">Sponsor Alignment</h3>
                         <p class="mt-3 text-sm leading-relaxed text-dusk/85 md:text-base">
                             A brief kickoff and midpoint check-in with the sponsoring manager or HR partner so coaching supports organizational goals while keeping individual session content strictly confidential.
                         </p>
@@ -291,7 +390,7 @@
                 </div>
 
                 <!-- L&D stipend cross-link -->
-                <div class="mx-auto w-full max-w-7xl rounded-[24px] border border-pine/20 bg-[#faf5ee] px-6 py-5 text-center text-sm leading-relaxed text-dusk/85 md:text-base">
+                <div data-reveal class="mx-auto w-full max-w-7xl rounded-[22px] border border-dusk/10 bg-[#faf4eb] px-6 py-5 text-center text-sm leading-relaxed text-dusk/85 shadow-card md:text-base">
                     Looking to use a personal L&amp;D stipend instead?
                     <a href="/pricing" data-track="companies_ld_stipend_click" class="ml-1 rounded font-semibold text-pine underline decoration-pine/40 underline-offset-4 transition hover:text-[#c44f0a] hover:decoration-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf5ee]">View pricing &amp; FAQ</a>
                 </div>
@@ -299,52 +398,54 @@
         </section>
 
         <!-- CTA SECTION -->
-        <section id="contact" class="bg-gradient-to-b from-pine to-[#2b4d39] px-5 py-16 text-white md:px-8 lg:px-12 lg:py-20">
+        <section id="contact" class="bg-gradient-to-b from-pine to-[#264634] px-5 py-20 text-white md:px-8 lg:px-12 lg:py-24">
             <div class="mx-auto max-w-7xl">
                 <div class="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-12">
                     <div>
                         <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#f3d39f]">Start the conversation</p>
-                        <h2 class="font-serif text-4xl leading-none text-white md:text-5xl">Let's discuss what your leaders need.</h2>
+                        <h2 class="font-serif text-4xl font-semibold leading-none text-white md:text-5xl">Let's discuss what your leaders need.</h2>
                         <p class="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                             Every leader is dealing with real decisions, real pressure, and real tradeoffs. We'll use a free 25-minute intro call to talk about the situation, the people involved, and whether coaching would be useful.
                         </p>
                     </div>
 
-                    <div class="flex w-full flex-col gap-3">
-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=companies_bottom_cta" data-cta="companies_bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-20 px-6 py-5 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-solid fa-calendar-check text-xl text-white" aria-hidden="true"></i>
-                            <span class="text-xl font-bold">Book a free 25-minute intro call</span>
+                    <div data-reveal data-delay="1" class="flex w-full flex-col gap-3 rounded-[26px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm md:p-8">
+                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=companies_bottom_cta" data-cta="companies_bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-[64px] px-6 py-4 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                            <i class="fa-solid fa-calendar-check text-lg text-white" aria-hidden="true"></i>
+                            <span class="font-bold">Book a free 25-minute intro call</span>
                         </a>
-                        <p class="text-balance text-center text-sm text-white/90">Zero pressure, just an honest conversation about what makes sense next.</p>
-                        <a href="mailto:hello@tonyshaker.com?subject=Company%20Coaching%20Inquiry" data-track="companies_email_click" class="btn btn-glass mt-2 h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-solid fa-envelope text-sm text-white/90" aria-hidden="true"></i>
-                            <span class="text-sm font-medium text-white">hello@tonyshaker.com</span>
-                        </a>
-                        <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="companies_linkedin_click" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-brands fa-linkedin text-base text-white/90" aria-hidden="true"></i>
-                            <span class="text-sm font-medium text-white">Connect on LinkedIn</span>
-                        </a>
+                        <p class="text-balance text-center text-sm text-white/85">Zero pressure, just an honest conversation about what makes sense next.</p>
+                        <div class="mt-2 grid gap-2.5 sm:grid-cols-2">
+                            <a href="mailto:hello@tonyshaker.com?subject=Company%20Coaching%20Inquiry" data-track="companies_email_click" class="btn btn-glass !min-h-[46px] px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                                <i class="fa-solid fa-envelope text-xs text-white/90" aria-hidden="true"></i>
+                                <span class="font-medium text-white">hello@tonyshaker.com</span>
+                            </a>
+                            <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="companies_linkedin_click" class="btn btn-glass !min-h-[46px] px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                                <i class="fa-brands fa-linkedin text-sm text-white/90" aria-hidden="true"></i>
+                                <span class="font-medium text-white">Connect on LinkedIn</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-[#2b4d39] px-5 pb-8 md:px-8 lg:px-12">
+    <footer class="bg-[#264634] px-5 pb-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/80 md:flex-row">
             <p>© 2026 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
-                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]" aria-label="LinkedIn">
+                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">About</a>
-                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Testimonials</a>
-                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Services</a>
-                <a href="/companies" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">For Companies</a>
-                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Pricing &amp; FAQ</a>
-                <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Privacy</a>
-                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Terms</a>
+                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
+                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
+                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
+                <a href="/companies" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
+                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
+                <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
+                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
             </div>
         </div>
     </footer>
@@ -467,6 +568,23 @@
                 link.appendChild(hint);
             }
         });
+    
+        // Lightweight native scroll reveals
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
     </script>
 </body>
 </html>
