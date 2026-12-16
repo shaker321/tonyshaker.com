@@ -51,14 +51,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        pine: '#375e47', /* Brightened from #2f4f3f */
+                        pine: '#375e47',
+                        forest: '#1d352d',
                         moss: '#768d63',
                         sage: '#a7b88f',
                         amber: '#e0a84a',
@@ -74,14 +75,16 @@
                         dusk: '#2b2a27',
                         olive: '#586e4a',
                         coral: '#ef7a5a',
-                        forest: '#1d352d'
+                        ember: '#c44f0a',
+                        'ember-dark': '#9e3e06'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Cormorant Garamond', 'serif']
                     },
                     boxShadow: {
-                        warm: '0 16px 32px rgba(43,42,39,0.12)'
+                        warm: '0 20px 44px -12px rgba(43, 42, 39, 0.14)',
+                        card: '0 10px 28px -10px rgba(43, 42, 39, 0.10)'
                     }
                 }
             }
@@ -89,45 +92,67 @@
     </script>
     <style>
         :root {
-            --warm-bg: #e3d2bd;
+            --warm-bg: #f0e6d8;
         }
 
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 5.5rem;
             background-color: #375e47;
-            
         }
 
         body {
             background: var(--warm-bg);
             color: #2b2a27;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         @media (max-width: 767px) {
             #main-header {
-                background-color: #375e47;
+                background-color: rgba(55, 94, 71, 0.96);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             }
-        }
-
-        .dog-photo {
-            background-image: url('/me.JPG');
-            background-size: cover;
-            background-position: center;
         }
 
         .warm-bg {
             background-color: var(--warm-bg);
         }
 
-        .photo-scrim {
-            background: rgba(21, 17, 14, 0.56);
+        /* Light, optimistic scrims with subtle legibility protection */
+        .hero-scrim {
+            background:
+                linear-gradient(180deg, rgba(18, 26, 21, 0.36) 0%, rgba(18, 26, 21, 0.10) 24%, rgba(18, 26, 21, 0.28) 100%),
+                rgba(21, 17, 14, 0.34);
         }
+
         @media (min-width: 768px) {
-            .photo-scrim {
-                background: linear-gradient(90deg, rgba(21, 17, 14, 0.58) 0%, rgba(21, 17, 14, 0.22) 55%, rgba(21, 17, 14, 0.05) 100%);
+            .hero-scrim {
+                background:
+                    linear-gradient(180deg, rgba(18, 27, 22, 0.38) 0%, rgba(18, 27, 22, 0) 22%),
+                    linear-gradient(90deg, rgba(21, 17, 14, 0.52) 0%, rgba(21, 17, 14, 0.20) 52%, rgba(21, 17, 14, 0.03) 100%);
             }
+        }
+
+        .lake-scrim {
+            background: rgba(20, 34, 26, 0.54);
+        }
+
+        @media (min-width: 1024px) {
+            .lake-scrim {
+                background: linear-gradient(95deg, rgba(20, 34, 26, 0.62) 0%, rgba(20, 34, 26, 0.34) 46%, rgba(20, 34, 26, 0.08) 100%);
+            }
+        }
+
+        /* Crisp nav legibility over bright sky, soft ambient shadow for large hero/photo copy */
+        .nav-text-shadow {
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78), 0 1px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .photo-copy-shadow {
+            text-shadow: 0 2px 18px rgba(15, 22, 18, 0.38);
         }
 
         /* Modern button system */
@@ -135,16 +160,16 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.65rem;
+            gap: 0.625rem;
             min-height: 48px;
-            border-radius: 14px;
+            border-radius: 12px;
             font-weight: 700;
             text-decoration: none;
-            transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
         }
 
         .btn:hover {
-            transform: translateY(-1px);
+            transform: translateY(-1.5px);
         }
 
         .btn:active {
@@ -154,12 +179,12 @@
         .btn-primary {
             background: #c44f0a;
             color: #fff;
-            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
+            box-shadow: 0 10px 24px -6px rgba(26, 20, 14, 0.34);
         }
 
         .btn-primary:hover {
             background: #9e3e06;
-            box-shadow: 0 12px 28px rgba(43, 42, 39, 0.24);
+            box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
         }
 
         .btn-secondary {
@@ -175,8 +200,8 @@
         }
 
         .btn-glass {
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
             color: #fff;
         }
 
@@ -190,27 +215,32 @@
             border-radius: 12px;
             background: #fff;
             color: #c44f0a;
-            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.14);
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
         }
 
         .btn-nav:hover {
             background: #f7ede4;
             color: #9e3e06;
-            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.20);
+            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
         }
 
         .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             min-height: 40px;
             width: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
             color: #fff;
             border-radius: 12px;
+            transition: border-color 180ms ease, background-color 180ms ease;
         }
 
         .btn-icon:hover {
-            border-color: rgba(255, 255, 255, 0.48);
-            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.20);
         }
 
         .btn-icon-light {
@@ -219,17 +249,17 @@
             width: 40px;
             align-items: center;
             justify-content: center;
-            border: 1px solid #e5dccd;
-            border-radius: 12px;
+            border: 1px solid rgba(43, 42, 39, 0.14);
+            border-radius: 9999px;
             background: #fff;
             color: #2b2a27;
-            transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+            transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
         }
 
         .btn-icon-light:hover {
             border-color: #375e47;
-            color: #375e47;
-            box-shadow: 0 8px 18px rgba(43, 42, 39, 0.12);
+            background: #375e47;
+            color: #fff;
             transform: translateY(-1px);
         }
 
@@ -238,8 +268,30 @@
             outline-offset: 2px;
         }
 
+        /* Lightweight native scroll reveal animations */
+        .js-enabled [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .js-enabled [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .js-enabled [data-reveal][data-delay="1"] { transition-delay: 80ms; }
+        .js-enabled [data-reveal][data-delay="2"] { transition-delay: 160ms; }
+        .js-enabled [data-reveal][data-delay="3"] { transition-delay: 240ms; }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
+            .js-enabled [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -247,32 +299,36 @@
             }
         }
     </style>
+    <script>
+        document.documentElement.classList.add('js-enabled');
+    </script>
 </head>
-<body>
+<body class="selection:bg-pine/20 selection:text-dusk">
 
-    <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
+    <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ember">
         Skip to main content
     </a>
 
-    <header id="main-header" data-transparent="true" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
-        <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
-            <a href="#top" class="flex items-center gap-2 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-[#faf5ee] shadow-md ring-1 ring-white/30">
+    <!-- HEADER -->
+    <header id="main-header" data-transparent="true" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+        <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 md:px-8 md:py-5">
+            <a href="#top" class="group flex items-center gap-2.5 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
                     <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
-                <div class="flex flex-col items-start justify-center leading-none text-left text-white">
-                    <p class="font-serif text-2xl md:text-3xl leading-[0.9] tracking-[-0.04em] [text-shadow:_0_2px_4px_rgb(0_0_0_/_0.8)]">Tony Shaker</p>
-                    <p class="mt-2 md:mt-3 text-[9px] md:text-[10px] uppercase tracking-[0.28em] text-white/90 [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)]">Career coaching</p>
+                <div class="flex flex-col items-start justify-center leading-none text-left text-white nav-text-shadow">
+                    <p class="font-serif text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
+                    <p class="mt-1.5 md:mt-2 text-[9px] md:text-[10px] font-medium uppercase tracking-[0.26em] text-white/95">Career coaching</p>
                 </div>
             </a>
 
             <div class="flex items-center gap-2.5 md:gap-8">
-                <div class="hidden md:flex items-center gap-7">
-                    <a href="#about" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
-                    <a href="#testimonials" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
-                    <a href="#services" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
-                    <a href="/companies" data-track="companies_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
-                    <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower [text-shadow:_0_1px_4px_rgb(0_0_0_/_0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
+                <div class="hidden md:flex items-center gap-7 nav-text-shadow">
+                    <a href="#about" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
+                    <a href="#testimonials" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
+                    <a href="#services" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
+                    <a href="/companies" data-track="companies_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
+                    <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
                 </div>
 
                 <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=navbar" data-cta="navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a free call</a>
@@ -294,17 +350,17 @@
                 <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">Pricing &amp; FAQ</a>
             </div>
 
-            <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
+            <div class="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4">
                 <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=mobile_menu" data-cta="mobile_menu" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
                     <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
                     <span>Book a free 25-minute intro call</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass !min-h-[42px] px-3 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass !min-h-[42px] px-3 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
@@ -314,250 +370,285 @@
     </header>
 
     <main id="top">
-        
-        <!-- HERO SECTION -->
-        <section class="relative flex min-h-[640px] items-center bg-dusk px-5 pb-20 pt-40 md:min-h-[660px] md:px-8 md:pb-24 md:pt-36 lg:min-h-[720px] lg:max-h-[800px] lg:px-12 overflow-hidden">
+
+        <!-- HERO SECTION (Bright, Optimistic Mountain Backdrop) -->
+        <section class="relative flex min-h-[640px] items-center overflow-hidden bg-forest px-5 pb-20 pt-36 md:min-h-[680px] md:px-8 md:pb-24 md:pt-40 lg:min-h-[740px] lg:max-h-[840px] lg:px-12">
             <div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=75&fm=webp')] bg-cover bg-center"></div>
-            
-            <div class="photo-scrim absolute inset-0 z-0"></div>
-            
+            <div class="hero-scrim absolute inset-0 z-0"></div>
+
             <div class="relative z-10 mx-auto w-full max-w-7xl">
-                <div class="w-full max-w-[980px]">
-                    <h1 class="font-serif text-5xl leading-[0.92] text-white md:text-6xl lg:text-7xl drop-shadow-md">
+                <div class="w-full max-w-[820px]">
+                    <h1 data-reveal class="font-serif text-5xl font-semibold leading-[0.94] tracking-[-0.015em] text-white sm:text-6xl lg:text-[78px] photo-copy-shadow">
                         Do work worth doing
                     </h1>
 
-                    <p class="mt-6 max-w-[820px] text-lg leading-relaxed text-white/95 md:text-xl drop-shadow-md">
+                    <p data-reveal data-delay="1" class="mt-6 max-w-[680px] text-lg leading-relaxed text-white/95 md:text-xl photo-copy-shadow">
                         Whether it's starting a new role, considering a pivot, growing into leadership, or finding harmony in what you're doing, I help you find joy and fulfillment in a career that's authentic to you.
                     </p>
 
-                    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-7 py-3.5 text-[19px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dusk">Book a free intro call</a>
+                    <div data-reveal data-delay="2" class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=hero" data-cta="hero" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-7 py-3.5 text-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-forest">
+                            <span>Book a free intro call</span>
+                            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </a>
                         <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-                            <a href="#testimonials" data-track="hero_testimonials_click" class="group inline-flex min-h-11 items-center text-base font-semibold text-white underline decoration-white/60 decoration-1 underline-offset-8 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-dusk">
-                                <span>Hear from others</span>
+                            <a href="#testimonials" data-track="hero_testimonials_click" class="group inline-flex min-h-11 items-center text-base font-semibold text-white transition hover:text-sunflower photo-copy-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-forest">
+                                <span class="border-b border-white/60 pb-0.5 transition group-hover:border-sunflower">Hear from others</span>
                             </a>
                         </div>
                     </div>
 
-                    <p class="mt-3 text-sm font-medium text-white/95 drop-shadow-md">
+                    <p data-reveal data-delay="3" class="mt-4 text-sm font-medium text-white/95 photo-copy-shadow">
                         Free 25-minute intro call. Zero pressure, just an honest conversation about what makes sense next.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- ABOUT SECTION -->
-        <section id="about" class="warm-bg px-5 py-20 md:px-8 lg:px-12 lg:py-20">
+        <!-- ABOUT SECTION (Warm, Personal, Linear Vertical Flow) -->
+        <section id="about" class="warm-bg px-5 py-20 md:px-8 lg:px-12 lg:py-24">
             <div class="mx-auto max-w-7xl">
-                <div class="mb-12 max-w-3xl">
-                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-pine">About Tony</p>
-                    <h2 class="font-serif text-5xl leading-none text-dusk md:text-6xl">
+                <div data-reveal class="mb-12 max-w-3xl">
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-pine">About Tony</p>
+                    <h2 class="font-serif text-5xl font-semibold leading-[1.02] text-dusk md:text-6xl">
                         Career coaching backed by experience.
                     </h2>
                 </div>
 
-                <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-                    <div aria-hidden="true" class="dog-photo h-[420px] overflow-hidden rounded-[30px] border border-[#d8c4a7] shadow-warm lg:sticky lg:top-28 lg:h-[680px]"></div>
+                <div class="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-10">
+                    <!-- Sticky Personal Portrait (viewport-aware height so it never clips on laptops) -->
+                    <div data-reveal class="h-[420px] sm:h-[480px] overflow-hidden rounded-[26px] border border-dusk/10 bg-sand shadow-warm lg:sticky lg:top-28 lg:h-[min(740px,calc(100vh-8.5rem))]">
+                        <img src="/me.JPG" alt="Tony Shaker" class="h-full w-full object-cover object-center">
+                    </div>
 
-                    <div class="rounded-[30px] border border-[#d8c4a7] bg-[#f7efe5] p-7 shadow-warm md:p-10">
-                        <p class="text-lg leading-relaxed text-dusk/90 md:text-xl">
-                            Hi! I'm Tony. I'm an Ivy League dropout, occasional film director, and former professional wanderer who spent over a decade in tech at <strong>Meta, Bloomberg, and early-stage startups</strong>, plus teaching roles.
+                    <!-- Clean Single-Column Narrative -->
+                    <div data-reveal data-delay="1" class="rounded-[26px] border border-dusk/10 bg-[#faf4eb] p-7 shadow-warm md:p-11">
+                        <p class="text-lg leading-relaxed text-dusk/90 md:text-[21px] md:leading-relaxed">
+                            Hi! I'm Tony. I'm an Ivy League dropout, occasional film director, and former professional wanderer who spent over a decade in tech at <strong class="font-semibold text-dusk">Meta, Bloomberg, and early-stage startups</strong>, plus teaching roles.
                         </p>
 
-                        <div aria-hidden="true" class="mx-auto my-6 w-1/2 border-t border-[#e5dccd]"></div>
+                        <div aria-hidden="true" class="my-8 border-t border-dusk/10"></div>
 
-                        <div class="mt-7 space-y-7 text-base leading-relaxed text-dusk/85 md:text-[17px]">
+                        <div class="space-y-9 text-base leading-relaxed text-dusk/85 md:text-[17px]">
+                            <!-- Engineering Career -->
                             <div>
-                                <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-pine">The Engineering Career</h3>
+                                <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-pine">The Engineering Career</h3>
                                 <p>
-                                    I left the <strong>University of Pennsylvania</strong> because, despite excelling academically, I wasn't happy. After trying a bunch of different things, I enrolled in a coding bootcamp and spent the next decade in tech. Along the way, I:
+                                    I left the <strong class="font-semibold text-dusk">University of Pennsylvania</strong> because, despite excelling academically, I wasn't happy. After trying a bunch of different things, I enrolled in a coding bootcamp and spent the next decade in tech. Along the way, I:
                                 </p>
-                                <ul class="mt-3 space-y-2.5">
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Built trading software at Bloomberg</strong> for ~14,000 professionals across 90+ countries and 850 client firms</span>
+                                <ul class="mt-4 space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Built trading software at Bloomberg</strong> for ~14,000 professionals across 90+ countries and 850 client firms</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Ran the first-ever EV charge</strong> on a 5G network as the only engineer at a startup while laying their technological and hiring foundation</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Ran the first-ever EV charge</strong> on a 5G network as the only engineer at a startup while laying their technological and hiring foundation</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Taught Amazon warehouse associates</strong> to become professional software developers</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Taught Amazon warehouse associates</strong> to become professional software developers</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Advised pre-seed and early-stage startups</strong> on technical roadmaps and product strategy</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Advised pre-seed and early-stage startups</strong> on technical roadmaps and product strategy</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Worked on Machine Learning Infrastructure at Meta</strong>, improving Instagram for 3&nbsp;billion+ users and building bleeding-edge electromyography wristbands</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Worked on Machine Learning Infrastructure at Meta</strong>, improving Instagram for 3&nbsp;billion+ users and building bleeding-edge electromyography wristbands</span>
                                     </li>
                                 </ul>
                             </div>
 
+                            <div aria-hidden="true" class="border-t border-dusk/[0.08]"></div>
+
+                            <!-- Non-Engineering Career -->
                             <div>
-                                <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-pine">The Non-Engineering Career</h3>
+                                <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-pine">The Non-Engineering Career</h3>
                                 <p>In between all of the above, I:</p>
-                                <ul class="mt-3 space-y-2.5">
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Directed and produced a feature film</strong> in a 6-story abandoned hotel where squatters were actively living and setting boobytraps for us</span>
+                                <ul class="mt-4 space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Directed and produced a feature film</strong> in a 6-story abandoned hotel where squatters were actively living and setting boobytraps for us</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Coached colleagues and friends</strong> across engineering, accounting, consulting, medicine, the arts, and more</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Coached colleagues and friends</strong> across engineering, accounting, consulting, medicine, the arts, and more</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Associate produced a SAG-AFTRA short film</strong> complete with a stuntman rappelling down the side of a West Village brownstone</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Associate produced a SAG-AFTRA short film</strong> complete with a stuntman rappelling down the side of a West Village brownstone</span>
                                     </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
-                                        <span><strong>Spent over a year driving 62,169 miles</strong> across the lower 48 states in my Subaru, camping out on patches of desert and mountain tops, getting intentionally lost, and turning strangers into friends</span>
+                                    <li class="flex items-start gap-3">
+                                        <span aria-hidden="true" class="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span>
+                                        <span><strong class="font-semibold text-dusk">Spent over a year driving 62,169 miles</strong> across the lower 48 states in my Subaru, camping out on patches of desert and mountain tops, getting intentionally lost, and turning strangers into friends</span>
                                     </li>
                                 </ul>
                             </div>
+
+                            <div aria-hidden="true" class="border-t border-dusk/[0.08]"></div>
+
+                            <!-- How I Actually Did It -->
                             <div>
-                                <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-pine">How I Actually Did It</h3>
+                                <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-pine">How I Actually Did It</h3>
                                 <p>
                                     At this point you may be wondering: how does someone without a college degree build a successful career in tech while making life an adventure worth living?
                                 </p>
                                 <p class="mt-4">
-                                    By <strong>giving myself permission to take control of my own career</strong> through learning how to market myself, communicating effectively, navigating office politics, setting boundaries, and taking calculated risks.
+                                    By <strong class="font-semibold text-dusk">giving myself permission to take control of my own career</strong> through learning how to market myself, communicating effectively, navigating office politics, setting boundaries, and taking calculated risks.
                                 </p>
 
-                                <div aria-hidden="true" class="mx-auto my-6 w-1/2 border-t border-[#e5dccd]"></div>
-                                    <p class="text-lg font-bold text-dusk">
+                                <!-- Open Editorial Sign-Off -->
+                                <div class="mt-9">
+                                    <div aria-hidden="true" class="mb-5 h-[2px] w-12 rounded-full bg-pine"></div>
+                                    <p class="font-serif text-[28px] font-semibold leading-[1.18] text-dusk md:text-[32px]">
                                         I know my life is short. I don't want to waste it living someone else's dream.
                                     </p>
-                                    <p class="mt-3 text-lg font-bold text-dusk underline underline-offset-4">
+                                    <p class="mt-3.5 text-xl font-bold tracking-[-0.01em] text-ember md:text-[22px]">
                                         It's time to help you do the same.
                                     </p>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- TESTIMONIALS SECTION -->
-        <section id="testimonials" class="relative bg-dusk overflow-hidden px-5 py-20 md:px-8 lg:px-12 lg:py-20">
+        <!-- TESTIMONIALS SECTION (Brighter Lake Backdrop + Unboxed Approach) -->
+        <section id="testimonials" class="relative overflow-hidden bg-forest px-5 py-20 text-white md:px-8 lg:px-12 lg:py-28">
             <div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=75&fm=webp')] bg-cover bg-center"></div>
-            <div class="photo-scrim absolute inset-0 z-0"></div>
+            <div class="lake-scrim absolute inset-0 z-0"></div>
+
             <div class="relative z-10 mx-auto max-w-7xl">
-                <div class="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:h-[620px]">
-                    <div class="rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 p-7 shadow-warm text-dusk flex h-full flex-col justify-center lg:p-10">
-                        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-pine">My approach</p>
-                        <h2 class="font-serif text-5xl leading-none text-dusk md:text-6xl">
+                <div class="grid items-center gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-14">
+                    <!-- Unboxed Editorial Approach on Left -->
+                    <div data-reveal class="max-w-xl photo-copy-shadow">
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sunflower">My approach</p>
+                        <h2 class="font-serif text-5xl font-semibold leading-[1.02] text-white md:text-6xl">
                             Bringing out the best in you.
                         </h2>
-                        <p class="mt-6 max-w-xl text-lg leading-relaxed text-dusk/85">
-                            I'm not here to change you, I'm here to bring out the best in you. I help you realize the potential that abounds in you already and build the career that you want and deserve by encouraging you when you need confidence, challenging you when you're playing small, and helping you build a healthy relationship with work. 
+                        <p class="mt-6 text-lg leading-relaxed text-white/95">
+                            I'm not here to change you, I'm here to bring out the best in you. I help you realize the potential that abounds in you already and build the career that you want and deserve by encouraging you when you need confidence, challenging you when you're playing small, and helping you build a healthy relationship with work.
                         </p>
-
-                        <p class="mt-6 max-w-xl text-lg leading-relaxed text-dusk/85">
+                        <p class="mt-5 text-lg font-semibold leading-relaxed text-white">
                             Together, we build a career that augments every other part of your life.
                         </p>
                     </div>
 
-                    <div class="overflow-hidden rounded-[28px] border border-white/20 bg-[#f9f2e8]/95 shadow-warm flex h-[580px] sm:h-[480px] lg:h-full flex-col">
-                        <div class="flex items-center justify-between border-b border-[#e5dccd] px-6 py-4 md:px-8">
-                            <div class="flex items-center gap-2">
-                                <span id="quote-status" class="mr-1.5 text-xs font-semibold text-dusk/70">1 / 10</span>
-                                <div id="quote-dots" class="hidden sm:flex items-center gap-0"></div>
+                    <!-- Elevated Warm Cream Testimonial Card (sized so testimonials fit cleanly without scrolling) -->
+                    <div data-reveal data-delay="1" class="flex min-h-[540px] sm:h-[580px] lg:h-[600px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
+                        <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
+                            <div class="flex items-center gap-3">
+                                <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/65">1 / 10</span>
+                                <div id="quote-dots" class="hidden sm:flex items-center gap-1"></div>
                             </div>
 
                             <div class="flex items-center gap-2">
                                 <button type="button" id="prev-quote" class="btn-icon-light" aria-label="Previous quote">
-                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
                                 </button>
                                 <button type="button" id="next-quote" class="btn-icon-light" aria-label="Next quote">
-                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" class="relative flex flex-1 flex-col justify-between overflow-y-auto p-8 md:p-10"></div>
+                        <div id="quote-slider" class="relative flex flex-1 flex-col justify-between overflow-y-auto px-6 py-6 md:px-9 md:py-7"></div>
                         <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
                     </div>
                 </div>
             </div>
         </section>
 
-
-        <!-- SERVICES SECTION -->
+        <!-- SERVICES SECTION (Richer Warm Cards + Crisp Solid Icon Tiles) -->
         <section id="services" class="warm-bg px-5 py-20 md:px-8 lg:px-12 lg:py-24">
             <div class="mx-auto max-w-7xl">
-                <div class="mb-12 max-w-3xl">
-                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-pine">Services</p>
-                    <h2 class="font-serif text-5xl leading-none text-dusk md:text-6xl">
+                <div data-reveal class="mb-12 max-w-3xl">
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-pine">Services</p>
+                    <h2 class="font-serif text-5xl font-semibold leading-[1.02] text-dusk md:text-6xl">
                         Build the career you actually want.
                     </h2>
                 </div>
 
-                <div class="grid gap-8 lg:grid-cols-3">
-                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#f8f2e9] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#dd9c69] text-2xl text-white"><i class="fa-solid fa-compass" aria-hidden="true"></i></div>
-                        <h3 class="font-serif text-3xl text-dusk">Mastering Your Role</h3>
-                        <p class="mt-4 text-base leading-relaxed text-dusk/80">We'll tackle the friction right in front of you. Learn how to navigate office politics, manage up, and have the hard conversations you've been avoiding.</p>
-                        <ul class="mt-6 space-y-3 text-sm text-dusk/85">
-                            <li><span aria-hidden="true" class="mr-2 text-[#c96d4d]">•</span>Setting boundaries &amp; finding work-life balance</li>
-                            <li><span aria-hidden="true" class="mr-2 text-[#c96d4d]">•</span>Internal marketing &amp; promotion strategy</li>
-                            <li><span aria-hidden="true" class="mr-2 text-[#c96d4d]">•</span>Uncovering blind spots &amp; building confidence</li>
+                <div class="grid gap-6 lg:grid-cols-3">
+                    <article data-reveal data-delay="1" class="flex flex-col justify-between rounded-[24px] border border-dusk/10 bg-[#faf4eb] p-8 shadow-card">
+                        <div>
+                            <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#cc683d] text-xl text-white shadow-sm">
+                                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-3xl font-semibold text-dusk">Mastering Your Role</h3>
+                            <p class="mt-3 text-base leading-relaxed text-dusk/80">
+                                We'll tackle the friction right in front of you. Learn how to navigate office politics, manage up, and have the hard conversations you've been avoiding.
+                            </p>
+                        </div>
+                        <ul class="mt-6 space-y-2.5 text-sm text-dusk/85">
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#cc683d]"></span><span>Setting boundaries &amp; finding work-life balance</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#cc683d]"></span><span>Internal marketing &amp; promotion strategy</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#cc683d]"></span><span>Uncovering blind spots &amp; building confidence</span></li>
                         </ul>
                     </article>
 
-                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#edf0e8] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#b8c5a1] text-2xl text-pine"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
-                        <h3 class="font-serif text-3xl text-dusk">Clarity &amp; The Sabbatical</h3>
-                        <p class="mt-4 text-base leading-relaxed text-dusk/80">For when you know something needs to change, but you aren't sure what. We'll figure out what you actually want to do and how to get there.</p>
-                        <ul class="mt-6 space-y-3 text-sm text-dusk/85">
-                            <li><span aria-hidden="true" class="mr-2 text-pine">•</span>Evaluating &amp; planning a structured sabbatical</li>
-                            <li><span aria-hidden="true" class="mr-2 text-pine">•</span>Identifying true strengths &amp; areas for growth</li>
-                            <li><span aria-hidden="true" class="mr-2 text-pine">•</span>Deciding if it's the right time to leave</li>
+                    <article data-reveal data-delay="2" class="flex flex-col justify-between rounded-[24px] border border-dusk/10 bg-[#faf4eb] p-8 shadow-card">
+                        <div>
+                            <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-pine text-xl text-white shadow-sm">
+                                <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-3xl font-semibold text-dusk">Clarity &amp; The Sabbatical</h3>
+                            <p class="mt-3 text-base leading-relaxed text-dusk/80">
+                                For when you know something needs to change, but you aren't sure what. We'll figure out what you actually want to do and how to get there.
+                            </p>
+                        </div>
+                        <ul class="mt-6 space-y-2.5 text-sm text-dusk/85">
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span><span>Evaluating &amp; planning a structured sabbatical</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span><span>Identifying true strengths &amp; areas for growth</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pine"></span><span>Deciding if it's the right time to leave</span></li>
                         </ul>
                     </article>
 
-                    <article class="rounded-2xl border border-[#e7dfd6] bg-[#f7f0df] p-7 shadow-sm">
-                        <div aria-hidden="true" class="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#c7ad71] text-2xl text-white"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i></div>
-                        <h3 class="font-serif text-3xl text-dusk">Execution &amp; Transition</h3>
-                        <p class="mt-4 text-base leading-relaxed text-dusk/80">If it's time to move on, I'll help you leave on your own terms and land a role that actually fits.</p>
-                        <ul class="mt-6 space-y-3 text-sm text-dusk/85">
-                            <li><span aria-hidden="true" class="mr-2 text-[#9d7f46]">•</span>Resume review &amp; framing your story</li>
-                            <li><span aria-hidden="true" class="mr-2 text-[#9d7f46]">•</span>Storytelling for interviews &amp; networking</li>
-                            <li><span aria-hidden="true" class="mr-2 text-[#9d7f46]">•</span>Negotiating offers &amp; evaluating lifestyle fit</li>
+                    <article data-reveal data-delay="3" class="flex flex-col justify-between rounded-[24px] border border-dusk/10 bg-[#faf4eb] p-8 shadow-card">
+                        <div>
+                            <div aria-hidden="true" class="mb-5 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-[#b5842a] text-xl text-white shadow-sm">
+                                <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-3xl font-semibold text-dusk">Execution &amp; Transition</h3>
+                            <p class="mt-3 text-base leading-relaxed text-dusk/80">
+                                If it's time to move on, I'll help you leave on your own terms and land a role that actually fits.
+                            </p>
+                        </div>
+                        <ul class="mt-6 space-y-2.5 text-sm text-dusk/85">
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5842a]"></span><span>Resume review &amp; framing your story</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5842a]"></span><span>Storytelling for interviews &amp; networking</span></li>
+                            <li class="flex items-start gap-2.5"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b5842a]"></span><span>Negotiating offers &amp; evaluating lifestyle fit</span></li>
                         </ul>
                     </article>
                 </div>
 
-                <!-- The Big Picture & Optional Scouting Report -->
-                <div class="mt-8">
-                    <div class="rounded-[28px] border border-[#d8c4a7] bg-[#edf0e8] p-7 shadow-sm md:p-8">
-                        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Optional Add-On</p>
-                        <h3 class="mt-1.5 font-serif text-3xl text-dusk">The Scouting Report</h3>
-                        <p class="mt-3 text-base leading-relaxed text-dusk/85">
+                <!-- Optional Add-On: The Scouting Report -->
+                <div data-reveal class="mt-6 rounded-[26px] border border-pine/20 bg-[#e6ede0] p-7 shadow-card md:p-9">
+                    <div class="grid gap-5 md:grid-cols-[0.36fr_0.64fr] md:items-center">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pine">Optional Add-On</p>
+                            <h3 class="mt-1.5 font-serif text-3xl font-semibold text-dusk md:text-4xl">The Scouting Report</h3>
+                        </div>
+                        <p class="text-base leading-relaxed text-dusk/85">
                             It's hard to be both the measuring stick and the person being measured. Alongside our sessions, I can speak privately with people who know your work (colleagues, mentors, or close friends) and compare what they see with how you see yourself to surface blind spots and real strengths you may not catch on your own.
                         </p>
                     </div>
                 </div>
 
                 <!-- Employer Coverage & Pricing Discoverability Note -->
-                <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-[#d8c4a7] bg-[#f7efe5] px-6 py-5 shadow-sm sm:flex-row sm:items-center md:px-8">
+                <div data-reveal class="mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] border border-dusk/10 bg-[#faf4eb] px-6 py-5 shadow-card sm:flex-row sm:items-center md:px-8">
                     <div class="flex items-start gap-3.5 sm:items-center">
-                        <div aria-hidden="true" class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pine/10 text-pine sm:mt-0">
-                            <i class="fa-solid fa-briefcase text-base" aria-hidden="true"></i>
+                        <div aria-hidden="true" class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine text-white shadow-sm sm:mt-0">
+                            <i class="fa-solid fa-briefcase text-sm" aria-hidden="true"></i>
                         </div>
                         <p class="text-sm leading-relaxed text-dusk/85 md:text-base">
-                            <strong class="text-dusk">Your company may cover coaching.</strong> Many clients expense sessions through their employer's L&amp;D stipend or professional development budget.
+                            <strong class="font-semibold text-dusk">Your company may cover coaching.</strong> Many clients expense sessions through their employer's L&amp;D stipend or professional development budget.
                         </p>
                     </div>
-                    <a href="/pricing" data-track="pricing_services_click" class="btn btn-secondary shrink-0 px-5 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <a href="/pricing" data-track="pricing_services_click" class="btn btn-secondary !min-h-[42px] shrink-0 px-5 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Pricing &amp; FAQ</span>
                         <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
@@ -566,71 +657,74 @@
         </section>
 
         <!-- CTA SECTION -->
-        <section id="contact" class="bg-gradient-to-b from-pine to-[#2b4d39] px-5 py-16 text-white md:px-8 lg:px-12 lg:py-20">
+        <section id="contact" class="bg-gradient-to-b from-pine to-[#264634] px-5 py-20 text-white md:px-8 lg:px-12 lg:py-24">
             <div class="mx-auto max-w-7xl">
-                <div class="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-12">
-                    <div>
-                        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#f3d39f]">Let’s talk</p>
-                        <h2 class="font-serif text-5xl leading-none text-white md:text-6xl">
+                <div class="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-12">
+                    <div data-reveal>
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#f3d39f]">Let’s talk</p>
+                        <h2 class="font-serif text-5xl font-semibold leading-none text-white md:text-6xl">
                             Do it for you.
                         </h2>
                         <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
                             Stop letting burnout and accidental managers dictate your life. Book a free intro call and let's talk about where you are, where you want to go, and how we get you there.
                         </p>
-                        <p class="mt-5 max-w-xl text-lg font-bold text-white underline underline-offset-4">
+                        <p class="mt-7 max-w-xl border-l-[3px] border-sunflower pl-4 text-xl font-bold tracking-[-0.01em] text-white md:text-2xl">
                             Invest in yourself.
                         </p>
                     </div>
 
                     <!-- Consultation actions -->
-                    <div class="flex w-full flex-col gap-3">
-                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=bottom_cta" data-cta="bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-20 px-6 py-5 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-solid fa-calendar-check text-xl text-white" aria-hidden="true"></i>
-                            <span class="text-xl font-bold">Book a free 25-minute intro call</span>
+                    <div data-reveal data-delay="1" class="flex w-full flex-col gap-3 rounded-[26px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm md:p-8">
+                        <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=bottom_cta" data-cta="bottom_cta" target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-[64px] px-6 py-4 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                            <i class="fa-solid fa-calendar-check text-lg text-white" aria-hidden="true"></i>
+                            <span class="font-bold">Book a free 25-minute intro call</span>
                         </a>
-                        <p class="text-balance text-center text-sm text-white/90">
+                        <p class="text-balance text-center text-sm text-white/85">
                             Zero pressure, just an honest conversation about what makes sense next.
                         </p>
 
-                        <a href="mailto:hello@tonyshaker.com" data-track="email_click" class="btn btn-glass mt-2 h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-solid fa-envelope text-sm text-white/90" aria-hidden="true"></i>
-                            <span class="text-sm font-medium text-white">hello@tonyshaker.com</span>
-                        </a>
+                        <div class="mt-2 grid gap-2.5 sm:grid-cols-2">
+                            <a href="mailto:hello@tonyshaker.com" data-track="email_click" class="btn btn-glass !min-h-[46px] px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                                <i class="fa-solid fa-envelope text-xs text-white/90" aria-hidden="true"></i>
+                                <span class="font-medium text-white">hello@tonyshaker.com</span>
+                            </a>
 
-                        <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_contact_click" class="btn btn-glass h-12 px-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                            <i class="fa-brands fa-linkedin text-base text-white/90" aria-hidden="true"></i>
-                            <span class="text-sm font-medium text-white">Not ready to book? Connect on LinkedIn</span>
-                        </a>
+                            <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_contact_click" class="btn btn-glass !min-h-[46px] px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                                <i class="fa-brands fa-linkedin text-sm text-white/90" aria-hidden="true"></i>
+                                <span class="font-medium text-white">Connect on LinkedIn</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-[#2b4d39] px-5 pb-8 md:px-8 lg:px-12">
+    <!-- FOOTER -->
+    <footer class="bg-[#264634] px-5 pb-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/80 md:flex-row">
             <p>© 2026 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
-                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]" aria-label="LinkedIn">
+                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">About</a>
-                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Testimonials</a>
-                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Services</a>
-                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">For Companies</a>
-                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Pricing &amp; FAQ</a>
-                <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Privacy</a>
-                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b4d39]">Terms</a>
+                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
+                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
+                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
+                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
+                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
+                <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
+                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
             </div>
         </div>
     </footer>
 
     <!-- Full Testimonial Modal -->
     <div id="testimonial-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-dusk/75 p-4 backdrop-blur-sm md:p-6">
-        <div id="testimonial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-author" tabindex="-1" class="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-[#d8c4a7] bg-[#f9f2e8] text-dusk shadow-warm focus:outline-none">
-            <div class="flex items-center justify-between border-b border-[#e5dccd] px-6 py-4 md:px-8">
-                <span class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Full Review</span>
+        <div id="testimonial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-author" tabindex="-1" class="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-dusk/15 bg-[#faf4eb] text-dusk shadow-warm focus:outline-none">
+            <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
+                <span id="testimonial-modal-heading" class="text-xs font-semibold uppercase tracking-[0.26em] text-pine">Full Review</span>
                 <button type="button" id="close-testimonial-modal" class="btn-icon-light" aria-label="Close full review">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
@@ -638,7 +732,7 @@
 
             <div id="testimonial-modal-body" class="space-y-4 overflow-y-auto px-6 py-6 text-base leading-relaxed text-dusk/85 md:px-8 md:py-7 md:text-lg"></div>
 
-            <div id="testimonial-modal-footer" class="border-t border-[#e5dccd] bg-[#f5efe6] px-6 py-4 md:px-8"></div>
+            <div id="testimonial-modal-footer" class="border-t border-dusk/10 bg-sand px-6 py-4 md:px-8"></div>
         </div>
     </div>
 
@@ -682,7 +776,7 @@
                 title: 'Senior Manager, Accounting (Ex-Big 4)',
                 initials: 'KG',
                 avatar: '/headshots/kameron.jpeg',
-                badgeBg: 'bg-[#c44f0a]',
+                badgeBg: 'bg-ember',
                 excerpt: [
                     `What stood out about Tony is how much time he spent understanding who I am and what I want out of my career. He put the same effort into understanding the people I work with. Most career advice assumes everyone should operate the same way. Tony didn't.`,
                     `<strong class="font-semibold not-italic text-dusk">Everything he suggested was practical and built around my personality and skill level. None of it required me to become someone else.</strong>`
@@ -699,13 +793,14 @@
                 title: 'Software Engineer at CNBC',
                 initials: 'RD',
                 avatar: '/headshots/ray.jpeg',
-                badgeBg: 'bg-[#c44f0a]',
+                badgeBg: 'bg-ember',
                 excerpt: [
                     `When I think back to where I was before I met Tony, it’s remarkable how much my professional life has changed. I went from <strong class="font-semibold not-italic text-dusk">feeling stuck to building an entire career in a brand new field</strong>.`,
                     `What distinguishes Tony is that he doesn’t just give you advice, he doesn’t just tell you what you should do. <strong class="font-semibold not-italic text-dusk">He invests in your success.</strong> He identifies opportunities and then gives you the tools and the resources to pursue those opportunities.`
                 ],
                 full: null,
-                youtubeUrl: 'https://www.youtube.com/watch?v=bD7t4KwC6E4'
+                youtubeUrl: 'https://www.youtube.com/watch?v=bD7t4KwC6E4',
+                videoAspect: 'aspect-[4/3]'
             },
             {
                 name: 'Steven K.',
@@ -714,7 +809,7 @@
                 avatar: '/headshots/steven.jpeg',
                 badgeBg: 'bg-pine',
                 excerpt: [
-                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold not-italic text-dusk">I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong> `
+                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold not-italic text-dusk">I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong>`
                 ],
                 full: [
                     `Throughout my professional career, spanning public accounting and corporate accounting in the investment management industry, Tony has consistently been someone I have turned to for objective, thoughtful, and constructive advice. From helping me understand the importance of networking and building lasting professional relationships to providing detailed feedback on my resume, refining how I communicate my professional experience, and preparing me for interviews, his guidance has been instrumental in helping me navigate an increasingly competitive job market.`,
@@ -722,7 +817,7 @@
                     `Tony has also played an important role in helping me navigate dynamic work environments. Throughout my career, he helped me recognize the importance of establishing reasonable professional boundaries and become more comfortable respectfully standing up for myself when workloads and expectations became tough to balance. This extended to requesting and taking time off without feeling guilty or feeling the need to continually justify doing so. He helped me understand that being a dedicated, hardworking, and dependable professional does not mean having to compromise my personal wellbeing or consistently sacrifice my time outside of work. Learning how to stand up for myself, communicate my concerns effectively, and maintain my professionalism in the workplace is something that has benefited me tremendously and will continue to serve me throughout my career.`,
                     `More recently, his guidance has extended into areas that I had little to no prior experience navigating, particularly compensation and employment negotiations.`,
                     `Earlier this year, he helped me navigate salary negotiations for a prospective employment opportunity, something I had never previously undertaken. Beyond helping me understand how to approach the negotiation itself, he encouraged me to recognize the value of my professional experience, become more comfortable advocating for myself, and communicate my expectations in a confident and professional manner. He helped me understand that negotiating compensation is a reasonable and important part of the employment process and that I should not be reluctant to have those conversations out of fear of jeopardizing an opportunity.`,
-                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold text-dusk"> I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong> At a time when the uncertainty and emotions associated with an unexpected career transition could have easily influenced my decision making, Tony helped me remain composed and focused on protecting my interests. He gave me the confidence to question the terms being presented to me, communicate my concerns, and pursue more reasonable terms rather than feeling obligated to accept what was initially offered.`,
+                    `Perhaps the most meaningful example of his guidance, however, came during a particularly challenging period of my career when <strong class="font-semibold text-dusk">I was faced with navigating a separation and severance agreement following a layoff. Having never been in such a situation before, Tony served as an invaluable sounding board. He helped me assess the situation objectively, identify areas of concern, consider the implications of the proposed terms, and formulate a professional and reasoned approach to negotiating on my behalf.</strong> At a time when the uncertainty and emotions associated with an unexpected career transition could have easily influenced my decision making, Tony helped me remain composed and focused on protecting my interests. He gave me the confidence to question the terms being presented to me, communicate my concerns, and pursue more reasonable terms rather than feeling obligated to accept what was initially offered.`,
                     `What made his support particularly meaningful was the amount of time, patience, and genuine care he demonstrated throughout the process. He understood the significance of the decisions I was facing and was willing to work through the details with me, challenge my thinking where necessary, and help me consider perspectives that I may not have otherwise considered. Ultimately, he respected that the decisions were mine to make and wanted to ensure that I was comfortable and well-informed when making them.`,
                     `<strong class="font-semibold not-italic text-dusk">These experiences speak to what I believe distinguishes Tony as a mentor and career coach. He understands that career development encompasses much more than securing a job, earning a promotion, or negotiating a higher salary. Some of the most important lessons in one’s career come from navigating difficult circumstances, learning to advocate for oneself, and recognizing when a professional situation no longer aligns with one’s personal or long-term goals. His guidance has helped me develop skills and a greater sense of confidence that extend well beyond any individual employment opportunity.</strong>`,
                     `One of the qualities I respect most about Tony is his willingness to tell you what you need to hear rather than simply what you want to hear. He is not afraid to challenge your perspective, question your reasoning, or point out areas where he believes you could improve. At the same time, he takes the time to understand your individual circumstances, concerns, professional objectives, and long-term aspirations before offering his advice. I have always appreciated his honesty and the fact that his feedback comes from a genuine desire to see me succeed.`,
@@ -771,7 +866,7 @@
                 title: 'Healthcare Professor',
                 initials: 'SS',
                 avatar: '/headshots/sherry.jpeg',
-                badgeBg: 'bg-[#c44f0a]',
+                badgeBg: 'bg-ember',
                 excerpt: [
                     `Tony is observant and committed to helping others navigate complex decisions. <strong class="font-semibold not-italic text-dusk">He has a great way of breaking down overwhelming situations into manageable steps</strong>, making him a strong resource for anyone looking to take the next step in their professional life.`
                 ],
@@ -807,6 +902,7 @@
         const quoteStatus = document.getElementById('quote-status');
         const prevQuote = document.getElementById('prev-quote');
         const nextQuote = document.getElementById('next-quote');
+        const quoteLiveRegion = document.getElementById('quote-live-region');
 
         const testimonialModal = document.getElementById('testimonial-modal');
         const testimonialModalDialog = document.getElementById('testimonial-modal-dialog');
@@ -817,6 +913,7 @@
 
         let currentQuote = 0;
         let lastFocusedTrigger = null;
+        let quoteTransitionTimer = null;
 
         function extractYouTubeId(input) {
             if (!input) return '';
@@ -838,7 +935,7 @@
 
         function renderAvatarHtml(item) {
             if (item.avatar) {
-                return `<img src="${item.avatar}" alt="${item.name}" class="h-12 w-12 shrink-0 rounded-full border border-[#d8c4a7] object-cover">`;
+                return `<img src="${item.avatar}" alt="${item.name}" class="h-12 w-12 shrink-0 rounded-full border border-dusk/15 object-cover">`;
             }
             return `<div aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${item.badgeBg} text-sm font-semibold text-white">${item.initials}</div>`;
         }
@@ -850,7 +947,7 @@
                     ${renderAvatarHtml(item)}
                     <div>
                         <p${nameIdAttr} class="font-semibold text-dusk">${item.name}</p>
-                        <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-olive">${item.title}</p>
+                        <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-olive">${item.title}</p>
                     </div>
                 </div>
             `;
@@ -867,10 +964,11 @@
             lastFocusedTrigger = triggerEl || document.activeElement;
 
             if (videoId) {
+                const aspectClass = item.videoAspect || 'aspect-video';
                 if (testimonialModalHeading) testimonialModalHeading.textContent = 'Video Testimonial';
                 closeTestimonialModalBtn.setAttribute('aria-label', 'Close video testimonial');
                 testimonialModalBody.innerHTML = `
-                    <div class="aspect-video w-full overflow-hidden rounded-2xl bg-dusk shadow-sm">
+                    <div class="${aspectClass} mx-auto w-full max-w-xl overflow-hidden rounded-2xl bg-dusk shadow-sm">
                         <iframe
                             class="h-full w-full"
                             src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
@@ -921,14 +1019,12 @@
             }
         }
 
-        const quoteLiveRegion = document.getElementById('quote-live-region');
-
         // Build pagination dots dynamically from TESTIMONIALS
         TESTIMONIALS.forEach((item, idx) => {
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.className = 'quote-dot group h-6 w-6 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2';
-            dot.innerHTML = '<span aria-hidden="true" class="quote-dot-inner h-2.5 w-2.5 rounded-full bg-dusk/20 transition group-hover:bg-[#c44f0a]"></span>';
+            dot.className = 'quote-dot group inline-flex h-6 items-center justify-center rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-1';
+            dot.innerHTML = '<span aria-hidden="true" class="quote-dot-inner h-2 w-2 rounded-full bg-dusk/20 transition-all duration-300 group-hover:bg-ember"></span>';
             dot.dataset.slide = String(idx);
             dot.setAttribute('aria-label', `View testimonial ${idx + 1} from ${item.name}`);
             dot.setAttribute('aria-pressed', 'false');
@@ -939,9 +1035,7 @@
             quoteDotsContainer.appendChild(dot);
         });
 
-        function showQuote(index, announce = true) {
-            currentQuote = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
-            const item = TESTIMONIALS[currentQuote];
+        function renderQuoteSlide(item, announce) {
             const hasVideoModal = Boolean(item.youtubeUrl);
             const hasFullModal = Array.isArray(item.full) && item.full.length > 0;
             const isInteractive = hasVideoModal || hasFullModal;
@@ -957,14 +1051,14 @@
             let actionHtml = '';
             if (hasVideoModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-5 inline-flex items-center gap-2 rounded text-sm font-bold text-[#c44f0a] transition hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-ember transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <i class="fa-solid fa-circle-play text-base" aria-hidden="true"></i>
                         <span>Watch the full testimonial</span>
                     </button>
                 `;
             } else if (hasFullModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-5 inline-flex items-center gap-2 rounded text-sm font-bold text-[#c44f0a] transition hover:text-[#9e3e06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-ember transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Read full review</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     </button>
@@ -973,15 +1067,16 @@
 
             quoteSlider.innerHTML = `
                 <div>
-                    <div id="quote-copy-block" class="space-y-4 text-lg italic leading-relaxed text-dusk/85 md:text-xl ${isInteractive ? 'cursor-pointer' : ''}">
+                    <div id="quote-copy-block" class="space-y-3.5 text-[16px] italic leading-[1.65] text-dusk/85 md:text-[17.5px] ${isInteractive ? 'cursor-pointer' : ''}">
                         ${paragraphsHtml}
                     </div>
                     ${actionHtml}
                 </div>
-                <div class="mt-8">
+                <div class="mt-6 border-t border-dusk/10 pt-4">
                     ${renderAuthorHtml(item, false)}
                 </div>
             `;
+            quoteSlider.scrollTop = 0;
 
             if (isInteractive) {
                 const openBtn = document.getElementById('open-full-review-btn');
@@ -994,7 +1089,9 @@
             quoteDots.forEach((dot, idx) => {
                 const isActive = idx === currentQuote;
                 const inner = dot.querySelector('.quote-dot-inner');
-                inner?.classList.toggle('bg-dusk/60', isActive);
+                inner?.classList.toggle('w-5', isActive);
+                inner?.classList.toggle('w-2', !isActive);
+                inner?.classList.toggle('bg-pine', isActive);
                 inner?.classList.toggle('bg-dusk/20', !isActive);
                 dot.setAttribute('aria-pressed', String(isActive));
             });
@@ -1008,6 +1105,34 @@
             }
         }
 
+        function showQuote(index, announce = true, animate = true) {
+            const nextIndex = (index + TESTIMONIALS.length) % TESTIMONIALS.length;
+            const direction = index < currentQuote ? -1 : 1;
+            currentQuote = nextIndex;
+            const item = TESTIMONIALS[currentQuote];
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!animate || prefersReduced) {
+                renderQuoteSlide(item, announce);
+                return;
+            }
+
+            clearTimeout(quoteTransitionTimer);
+            quoteSlider.style.transition = 'opacity 140ms ease, transform 140ms ease';
+            quoteSlider.style.opacity = '0';
+            quoteSlider.style.transform = `translateX(${direction > 0 ? '-10px' : '10px'})`;
+
+            quoteTransitionTimer = setTimeout(() => {
+                renderQuoteSlide(item, announce);
+                quoteSlider.style.transition = 'none';
+                quoteSlider.style.transform = `translateX(${direction > 0 ? '10px' : '-10px'})`;
+                void quoteSlider.offsetWidth;
+                quoteSlider.style.transition = 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+                quoteSlider.style.opacity = '1';
+                quoteSlider.style.transform = 'translateX(0)';
+            }, 140);
+        }
+
         prevQuote.addEventListener('click', () => {
             showQuote(currentQuote - 1);
             trackEvent('testimonial_nav', { action: 'prev', slide: currentQuote + 1 });
@@ -1016,6 +1141,28 @@
             showQuote(currentQuote + 1);
             trackEvent('testimonial_nav', { action: 'next', slide: currentQuote + 1 });
         });
+
+        // Subtle touch swipe support on mobile for testimonials
+        let touchStartX = 0;
+        let touchStartY = 0;
+        quoteSlider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        quoteSlider.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx < 0) {
+                    showQuote(currentQuote + 1);
+                    trackEvent('testimonial_nav', { action: 'swipe_next', slide: currentQuote + 1 });
+                } else {
+                    showQuote(currentQuote - 1);
+                    trackEvent('testimonial_nav', { action: 'swipe_prev', slide: currentQuote + 1 });
+                }
+            }
+        }, { passive: true });
 
         closeTestimonialModalBtn.addEventListener('click', closeTestimonialModal);
         testimonialModal.addEventListener('click', (e) => {
@@ -1048,10 +1195,9 @@
             }
         });
 
-        showQuote(0, false);
+        showQuote(0, false, false);
 
-
-        // Sticky header transition & mobile hamburger menu
+        // Sticky pine header transition & mobile hamburger menu
         const header = document.getElementById('main-header');
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -1062,12 +1208,14 @@
 
         function updateHeaderBg() {
             if (!header || header.dataset.transparent !== 'true') return;
-            const shouldBeSolid = window.innerWidth < 768 || window.scrollY > 50 || isMenuOpen;
+            const shouldBeSolid = window.innerWidth < 768 || window.scrollY > 40 || isMenuOpen;
             if (shouldBeSolid === lastHeaderSolid) return;
             lastHeaderSolid = shouldBeSolid;
-            header.classList.toggle('bg-pine', shouldBeSolid);
+            header.classList.toggle('bg-pine/95', shouldBeSolid);
+            header.classList.toggle('backdrop-blur-md', shouldBeSolid);
             header.classList.toggle('border-b', shouldBeSolid);
             header.classList.toggle('border-white/10', shouldBeSolid);
+            header.classList.toggle('shadow-[0_6px_24px_rgba(20,34,26,0.18)]', shouldBeSolid);
         }
 
         function setMobileMenu(open) {
@@ -1105,6 +1253,23 @@
         window.addEventListener('scroll', updateHeaderBg, { passive: true });
         window.addEventListener('resize', updateHeaderBg);
         updateHeaderBg();
+
+        // Lightweight native scroll reveals
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
+
+            revealEls.forEach((el) => revealObserver.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
 
         // Persist incoming UTM parameters across pages and forward to all Cal.com CTAs
         const incomingParams = new URLSearchParams(window.location.search);
