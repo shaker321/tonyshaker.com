@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#375e47">
     <title>Privacy Policy | Tony Shaker Career Coaching</title>
     <meta name="description" content="Privacy Policy for Tony Shaker LLC (tonyshaker.com), covering website analytics, session replay, booking tools, and client communications.">
-    <link rel="canonical" href="https://tonyshaker.com/privacy">
+    <link rel="canonical" href="https://tonyshaker.com/privacy/">
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
     <link rel="icon" href="/google-icon-192.png" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="/favicon.png?v=2" sizes="180x180">
+    <link rel="apple-touch-icon" href="/google-icon-192.png" sizes="180x180">
 
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
     <script>
@@ -212,6 +212,20 @@
             outline-offset: 0;
         }
 
+        #mobile-menu {
+            max-height: calc(100vh - 4.5rem);
+            max-height: calc(100dvh - 4.5rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        @media (min-width: 768px) {
+            #mobile-menu {
+                max-height: calc(100vh - 5.25rem);
+                max-height: calc(100dvh - 5.25rem);
+            }
+        }
+
         /* Lightweight native scroll reveal animations */
         .js-enabled [data-reveal] {
             opacity: 0;
@@ -249,34 +263,34 @@
 </head>
 <body class="selection:bg-pine/20 selection:text-dusk">
 
-    <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
+    <a id="skip-link" href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
         Skip to main content
     </a>
 
     <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine/95 backdrop-blur-md shadow-[0_6px_24px_rgba(20,34,26,0.18)]">
-        <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
-            <a href="/" class="group flex items-center gap-2.5 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
-                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
+        <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-3.5 py-3.5 sm:px-4 md:px-8 md:py-5">
+            <a href="/" class="group flex items-center gap-2 rounded-lg sm:gap-2.5 md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                <div aria-hidden="true" class="flex h-8 w-8 shrink-0 sm:h-9 sm:w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
                     <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="flex flex-col items-start justify-center leading-none text-left text-white">
-                    <p class="font-serif text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
-                    <p class="mt-1.5 md:mt-2 text-[9px] md:text-[10px] font-medium uppercase tracking-[0.26em] text-white/95">Career coaching</p>
+                    <p class="whitespace-nowrap font-serif text-xl sm:text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
+                    <p class="mt-1 sm:mt-1.5 md:mt-2 whitespace-nowrap text-[8.5px] sm:text-[9px] md:text-[10px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.26em] text-white/95">Career coaching</p>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2.5 md:gap-8">
-                <div class="hidden md:flex items-center gap-7">
+            <div class="flex items-center gap-2 sm:gap-2.5 lg:gap-8">
+                <div class="hidden lg:flex items-center gap-7">
                     <a href="/#about" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
                     <a href="/#testimonials" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
                     <a href="/#services" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
-                    <a href="/companies" data-track="companies_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
-                    <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
+                    <a href="/companies/" data-track="companies_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
+                    <a href="/pricing/" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
                 </div>
 
-                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=privacy_navbar" data-cta="privacy_navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a free call</a>
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=privacy_navbar" data-cta="privacy_navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-2.5 sm:px-3.5 py-2 md:px-5 md:py-2.5 text-[11px] sm:text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a free call</a>
 
-                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="btn-icon md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="btn-icon lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
                     <span id="menu-icon-open"><i class="fa-solid fa-bars text-base" aria-hidden="true"></i></span>
                     <span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></span>
                 </button>
@@ -284,14 +298,14 @@
         </nav>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm lg:hidden">
             <div class="flex flex-col space-y-1">
                 <a href="/" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Home</a>
                 <a href="/#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
                 <a href="/#testimonials" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Testimonials</a>
                 <a href="/#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Services</a>
-                <a href="/companies" data-track="companies_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">For Companies</a>
-                <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Pricing &amp; FAQ</a>
+                <a href="/companies/" data-track="companies_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">For Companies</a>
+                <a href="/pricing/" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Pricing &amp; FAQ</a>
             </div>
 
             <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
@@ -300,11 +314,11 @@
                     <span>Book a free 25-minute intro call</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass !min-h-[42px] px-3 py-2 text-xs">
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         <span>Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass !min-h-[42px] px-3 py-2 text-xs">
                         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         <span>LinkedIn</span>
                     </a>
@@ -457,11 +471,11 @@
                 <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
                 <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
                 <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
-                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
-                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
-                <a href="/privacy" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
-                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
-                <a href="/accessibility" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
+                <a href="/companies/" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
+                <a href="/pricing/" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
+                <a href="/privacy/" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
+                <a href="/terms/" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
+                <a href="/accessibility/" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
             </div>
         </div>
     </footer>
@@ -567,6 +581,10 @@
 
             window.addEventListener('pageshow', () => {
                 if (isMenuOpen) setMobileMenu(false);
+            });
+
+            window.addEventListener('resize', () => {
+                if (isMenuOpen && window.innerWidth >= 1024) setMobileMenu(false);
             });
 
             header?.addEventListener('focusout', (e) => {
