@@ -55,6 +55,9 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
     <script>
         tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true
+            },
             theme: {
                 extend: {
                     colors: {
@@ -168,8 +171,10 @@
             transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
         }
 
-        .btn:hover {
-            transform: translateY(-1.5px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn:hover {
+                transform: translateY(-1.5px);
+            }
         }
 
         .btn:active {
@@ -182,9 +187,11 @@
             box-shadow: 0 10px 24px -6px rgba(26, 20, 14, 0.34);
         }
 
-        .btn-primary:hover {
-            background: #9e3e06;
-            box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary:hover {
+                background: #9e3e06;
+                box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
+            }
         }
 
         .btn-secondary {
@@ -193,10 +200,12 @@
             color: #375e47;
         }
 
-        .btn-secondary:hover {
-            border-color: #375e47;
-            background: #375e47;
-            color: #fff;
+        @media (hover: hover) and (pointer: fine) {
+            .btn-secondary:hover {
+                border-color: #375e47;
+                background: #375e47;
+                color: #fff;
+            }
         }
 
         .btn-glass {
@@ -205,9 +214,11 @@
             color: #fff;
         }
 
-        .btn-glass:hover {
-            border-color: rgba(255, 255, 255, 0.42);
-            background: rgba(255, 255, 255, 0.16);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-glass:hover {
+                border-color: rgba(255, 255, 255, 0.42);
+                background: rgba(255, 255, 255, 0.16);
+            }
         }
 
         .btn-nav {
@@ -219,10 +230,12 @@
             box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
         }
 
-        .btn-nav:hover {
-            background: #f7ede4;
-            color: #9e3e06;
-            box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav:hover {
+                background: #f7ede4;
+                color: #9e3e06;
+                box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
+            }
         }
 
         .btn-icon {
@@ -238,9 +251,11 @@
             transition: border-color 180ms ease, background-color 180ms ease;
         }
 
-        .btn-icon:hover {
-            border-color: rgba(255, 255, 255, 0.52);
-            background: rgba(255, 255, 255, 0.20);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-icon:hover {
+                border-color: rgba(255, 255, 255, 0.52);
+                background: rgba(255, 255, 255, 0.20);
+            }
         }
 
         .btn-icon-light {
@@ -256,11 +271,13 @@
             transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
         }
 
-        .btn-icon-light:hover {
-            border-color: #375e47;
-            background: #375e47;
-            color: #fff;
-            transform: translateY(-1px);
+        @media (hover: hover) and (pointer: fine) {
+            .btn-icon-light:hover {
+                border-color: #375e47;
+                background: #375e47;
+                color: #fff;
+                transform: translateY(-1px);
+            }
         }
 
         .btn-icon-light:focus-visible {
@@ -537,7 +554,7 @@
                     </div>
 
                     <!-- Elevated Warm Cream Testimonial Card (sized so testimonials fit cleanly without scrolling) -->
-                    <div data-reveal data-delay="1" class="flex min-h-[540px] sm:h-[580px] lg:h-[600px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
+                    <div data-reveal data-delay="1" class="flex h-[580px] lg:h-[600px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
                         <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
                             <div class="flex items-center gap-3">
                                 <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/65">1 / 10</span>
@@ -555,7 +572,7 @@
                         </div>
 
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" class="relative flex flex-1 flex-col justify-between overflow-y-auto px-6 py-6 md:px-9 md:py-7"></div>
+                        <div id="quote-slider" class="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-6 py-6 md:px-9 md:py-7"></div>
                         <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
                     </div>
                 </div>
@@ -1237,8 +1254,14 @@
                 if (isMenuOpen) trackEvent('mobile_menu_open');
             });
 
-            mobileMenu.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => setMobileMenu(false));
+            header?.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) setMobileMenu(false);
+                });
+            });
+
+            window.addEventListener('pageshow', () => {
+                if (isMenuOpen) setMobileMenu(false);
             });
 
             document.addEventListener('click', (e) => {
@@ -1256,6 +1279,11 @@
 
         // Lightweight native scroll reveals
         const revealEls = document.querySelectorAll('[data-reveal]');
+        const isInInitialView = (el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        };
+
         if ('IntersectionObserver' in window) {
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
@@ -1264,9 +1292,15 @@
                         revealObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
+            }, { threshold: 0, rootMargin: '0px' });
 
-            revealEls.forEach((el) => revealObserver.observe(el));
+            revealEls.forEach((el) => {
+                if (isInInitialView(el)) {
+                    el.classList.add('is-visible');
+                } else {
+                    revealObserver.observe(el);
+                }
+            });
         } else {
             revealEls.forEach((el) => el.classList.add('is-visible'));
         }
@@ -1335,6 +1369,15 @@
 
             document.querySelectorAll('section[id]').forEach((section) => {
                 sectionObserver.observe(section);
+            });
+        }
+
+        // On mobile/touch devices, remove target="_blank" from LinkedIn links so Universal Links
+        // hand off cleanly without leaving an empty about:blank tab in the browser
+        const isMobileDevice = window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobileDevice) {
+            document.querySelectorAll('a[href*="linkedin.com"]').forEach((link) => {
+                link.removeAttribute('target');
             });
         }
 
