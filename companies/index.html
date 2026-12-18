@@ -281,7 +281,7 @@
                     <a href="/#about" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
                     <a href="/#testimonials" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
                     <a href="/#services" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
-                    <a href="/companies" aria-current="page" class="rounded text-sm font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
+                    <a href="/companies" aria-current="page" class="rounded text-sm font-semibold text-[#fad46b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
                     <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
                 </div>
 
@@ -301,7 +301,7 @@
                 <a href="/#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
                 <a href="/#testimonials" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Testimonials</a>
                 <a href="/#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Services</a>
-                <a href="/companies" aria-current="page" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-semibold text-sunflower transition hover:bg-white/10">For Companies</a>
+                <a href="/companies" aria-current="page" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-semibold text-[#f4c55d] transition hover:bg-white/10">For Companies</a>
                 <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Pricing &amp; FAQ</a>
             </div>
 
@@ -324,7 +324,7 @@
         </div>
     </header>
 
-    <main id="top" class="pt-32 md:pt-36">
+    <main id="top" tabindex="-1" class="focus:outline-none pt-32 md:pt-36">
 
         <!-- HERO / INTRO -->
         <section class="warm-bg px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-12 lg:px-12">
@@ -463,6 +463,7 @@
                 <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
                 <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
                 <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
+                <a href="/accessibility" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
             </div>
         </div>
     </footer>
@@ -571,6 +572,12 @@
 
             window.addEventListener('pageshow', () => {
                 if (isMenuOpen) setMobileMenu(false);
+            });
+
+            header?.addEventListener('focusout', (e) => {
+                if (isMenuOpen && e.relatedTarget && !header.contains(e.relatedTarget)) {
+                    setMobileMenu(false);
+                }
             });
 
             document.addEventListener('keydown', (e) => {

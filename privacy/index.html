@@ -313,7 +313,7 @@
         </div>
     </header>
 
-    <main id="top" class="px-5 pb-20 pt-40 md:px-8 md:pt-48 lg:px-12">
+    <main id="top" tabindex="-1" class="focus:outline-none px-5 pb-20 pt-40 md:px-8 md:pt-48 lg:px-12">
         <div class="mx-auto max-w-4xl">
             <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0e6d8]">
                 <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
@@ -461,6 +461,7 @@
                 <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
                 <a href="/privacy" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
                 <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
+                <a href="/accessibility" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
             </div>
         </div>
     </footer>
@@ -566,6 +567,12 @@
 
             window.addEventListener('pageshow', () => {
                 if (isMenuOpen) setMobileMenu(false);
+            });
+
+            header?.addEventListener('focusout', (e) => {
+                if (isMenuOpen && e.relatedTarget && !header.contains(e.relatedTarget)) {
+                    setMobileMenu(false);
+                }
             });
 
             document.addEventListener('keydown', (e) => {

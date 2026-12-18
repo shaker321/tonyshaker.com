@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#375e47">
+    <title>Accessibility Statement | Tony Shaker Career Coaching</title>
+    <meta name="description" content="Accessibility Statement for Tony Shaker LLC (tonyshaker.com), outlining our commitment to WCAG 2.1 Level AA accessibility and how to request accommodations.">
+    <link rel="canonical" href="https://tonyshaker.com/accessibility">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+    <link rel="icon" href="/google-icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" sizes="180x180">
+
+    <!-- Analytics: Umami Cloud & Microsoft Clarity -->
+    <script>
+        (function () {
+            let disabled = Boolean(navigator.globalPrivacyControl);
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('no_track') === '1') localStorage.setItem('umami.disabled', '1');
+                if (params.get('no_track') === '0') localStorage.removeItem('umami.disabled');
+                if (localStorage.getItem('umami.disabled')) disabled = true;
+            } catch (e) {}
+
+            if (!disabled) {
+                (function(c,l,a,r,i,t,y){
+                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                })(window, document, "clarity", "script", "zfrlwonevc");
+
+                const umamiScript = document.createElement('script');
+                umamiScript.defer = true;
+                umamiScript.src = 'https://cloud.umami.is/script.js';
+                umamiScript.dataset.websiteId = '79251998-618c-4935-9eed-0d55dd04cfc5';
+                document.head.appendChild(umamiScript);
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script>
+        tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true
+            },
+            theme: {
+                extend: {
+                    colors: {
+                        pine: '#375e47',
+                        forest: '#1d352d',
+                        moss: '#768d63',
+                        sage: '#a7b88f',
+                        amber: '#e0a84a',
+                        terracotta: '#c86f4d',
+                        clay: '#b95d46',
+                        rust: '#a64b3a',
+                        sunflower: '#f2c15d',
+                        sky: '#9fc5d8',
+                        lilac: '#bda7d9',
+                        berry: '#8d4c5f',
+                        sand: '#f5efe6',
+                        cream: '#faf5ee',
+                        dusk: '#2b2a27',
+                        olive: '#586e4a',
+                        coral: '#ef7a5a',
+                        ember: '#c44f0a',
+                        'ember-dark': '#9e3e06'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif']
+                    },
+                    boxShadow: {
+                        warm: '0 20px 44px -12px rgba(43, 42, 39, 0.14)',
+                        card: '0 10px 28px -10px rgba(43, 42, 39, 0.10)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --warm-bg: #f0e6d8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+            background-color: #375e47;
+        }
+
+        body {
+            background: var(--warm-bg);
+            color: #2b2a27;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .warm-bg {
+            background-color: var(--warm-bg);
+        }
+
+        /* Modern button system */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            min-height: 48px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn:hover {
+                transform: translateY(-1.5px);
+            }
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: #c44f0a;
+            color: #fff;
+            box-shadow: 0 10px 24px -6px rgba(26, 20, 14, 0.34);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary:hover {
+                background: #9e3e06;
+                box-shadow: 0 14px 28px -6px rgba(26, 20, 14, 0.42);
+            }
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(55, 94, 71, 0.28);
+            background: #faf5ee;
+            color: #375e47;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-secondary:hover {
+                border-color: #375e47;
+                background: #375e47;
+                color: #fff;
+            }
+        }
+
+        .btn-glass {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-glass:hover {
+                border-color: rgba(255, 255, 255, 0.42);
+                background: rgba(255, 255, 255, 0.16);
+            }
+        }
+
+        .btn-nav {
+            min-height: 42px;
+            border-radius: 12px;
+            background: #fff;
+            color: #c44f0a;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(43, 42, 39, 0.18);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-nav:hover {
+                background: #f7ede4;
+                color: #9e3e06;
+                box-shadow: 0 10px 24px rgba(43, 42, 39, 0.24);
+            }
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            width: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-radius: 12px;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-icon:hover {
+                border-color: rgba(255, 255, 255, 0.52);
+                background: rgba(255, 255, 255, 0.20);
+            }
+        }
+
+        #mobile-menu .mobile-nav-link:focus-visible,
+        #mobile-menu .btn-glass:focus-visible {
+            outline: 2px solid #f2c15d;
+            outline-offset: 0;
+        }
+
+        /* Lightweight native scroll reveal animations */
+        .js-enabled [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .js-enabled [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .js-enabled [data-reveal][data-delay="1"] { transition-delay: 80ms; }
+        .js-enabled [data-reveal][data-delay="2"] { transition-delay: 160ms; }
+        .js-enabled [data-reveal][data-delay="3"] { transition-delay: 240ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            .js-enabled [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('js-enabled');
+    </script>
+</head>
+<body class="selection:bg-pine/20 selection:text-dusk">
+
+    <a href="#top" class="sr-only bg-white text-pine focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-pine focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#c44f0a]">
+        Skip to main content
+    </a>
+
+    <header id="main-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-pine/95 backdrop-blur-md shadow-[0_6px_24px_rgba(20,34,26,0.18)]">
+        <nav aria-label="Primary navigation" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
+            <a href="/" class="group flex items-center gap-2.5 rounded-lg md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                <div aria-hidden="true" class="flex h-9 w-9 md:h-11 md:w-11 items-center justify-center overflow-hidden rounded-full bg-cream shadow-md ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105">
+                    <img src="/favicon.png?v=2" alt="" class="h-full w-full object-cover">
+                </div>
+                <div class="flex flex-col items-start justify-center leading-none text-left text-white">
+                    <p class="font-serif text-2xl md:text-3xl font-semibold leading-[0.9] tracking-[-0.03em]">Tony Shaker</p>
+                    <p class="mt-1.5 md:mt-2 text-[9px] md:text-[10px] font-medium uppercase tracking-[0.26em] text-white/95">Career coaching</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5 md:gap-8">
+                <div class="hidden md:flex items-center gap-7">
+                    <a href="/#about" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">About</a>
+                    <a href="/#testimonials" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Testimonials</a>
+                    <a href="/#services" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Services</a>
+                    <a href="/companies" data-track="companies_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">For Companies</a>
+                    <a href="/pricing" data-track="pricing_nav_click" class="rounded text-sm font-medium text-white transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Pricing &amp; FAQ</a>
+                </div>
+
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=accessibility_navbar" data-cta="accessibility_navbar" target="_blank" rel="noopener noreferrer" class="btn btn-nav whitespace-nowrap px-3.5 py-2 md:px-5 md:py-2.5 text-xs md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-pine">Book a free call</a>
+
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="btn-icon md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower">
+                    <span id="menu-icon-open"><i class="fa-solid fa-bars text-base" aria-hidden="true"></i></span>
+                    <span id="menu-icon-close" class="hidden"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden border-t border-white/15 bg-pine px-5 pb-6 pt-4 shadow-warm md:hidden">
+            <div class="flex flex-col space-y-1">
+                <a href="/" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Home</a>
+                <a href="/#about" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">About</a>
+                <a href="/#testimonials" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Testimonials</a>
+                <a href="/#services" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Services</a>
+                <a href="/companies" data-track="companies_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">For Companies</a>
+                <a href="/pricing" data-track="pricing_mobile_nav_click" class="mobile-nav-link rounded-xl px-3 py-3 text-base font-medium text-white transition hover:bg-white/10">Pricing &amp; FAQ</a>
+            </div>
+
+            <div class="mt-4 border-t border-white/15 pt-4 flex flex-col gap-3">
+                <a href="https://cal.com/tonyshaker/free-25min-career-consult?utm_source=website&utm_content=accessibility_mobile_menu" data-cta="accessibility_mobile_menu" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pine">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <span>Book a free 25-minute intro call</span>
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="mailto:hello@tonyshaker.com" data-track="mobile_email_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="mobile_linkedin_click" class="btn btn-glass px-3 py-2.5 text-xs">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" tabindex="-1" class="focus:outline-none px-5 pb-20 pt-40 md:px-8 md:pt-48 lg:px-12">
+        <div class="mx-auto max-w-4xl">
+            <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0e6d8]">
+                <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
+                <span>Back to home</span>
+            </a>
+
+            <article class="rounded-[26px] border border-dusk/10 bg-[#faf4eb] p-6 shadow-warm md:p-12">
+                <p class="text-xs font-semibold uppercase tracking-[0.28em] text-pine">Accessibility</p>
+                <h1 class="mt-2 font-serif text-4xl font-semibold leading-none text-dusk md:text-6xl">Accessibility Statement</h1>
+                <p class="mt-4 text-sm text-dusk/70">Last updated: December 18, 2026</p>
+
+                <div class="mt-6 rounded-2xl border border-pine/20 bg-[#e6ede0] p-5">
+                    <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> We want tonyshaker.com to work smoothly for everyone—whether you use a keyboard, screen reader, zoom, or touch. If anything gets in your way, email us directly and we will help you right away and fix the issue.</p>
+                    <nav aria-label="Accessibility statement sections" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-pine">
+                        <a class="underline underline-offset-4 hover:text-[#c44f0a]" href="#accessibility-commitment">Commitment</a>
+                        <a class="underline underline-offset-4 hover:text-[#c44f0a]" href="#accessibility-measures">Measures</a>
+                        <a class="underline underline-offset-4 hover:text-[#c44f0a]" href="#accessibility-limitations">Third-Party Tools</a>
+                        <a class="underline underline-offset-4 hover:text-[#c44f0a]" href="#accessibility-feedback">Feedback</a>
+                    </nav>
+                </div>
+
+                <div class="mt-8 space-y-8 text-base leading-relaxed text-dusk/85">
+                    <section>
+                        <p>
+                            Tony Shaker LLC ("we," "us," or "our") is committed to making <strong>tonyshaker.com</strong> accessible to people with disabilities. We aim to provide a clear, usable experience for all visitors and treat accessibility as an ongoing responsibility rather than a one-time checkbox.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 id="accessibility-commitment" class="font-serif text-3xl font-semibold text-dusk">1. Conformance Target &amp; Assessment</h2>
+                        <p class="mt-3">
+                            We work toward conformance with the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong>, while incorporating practical improvements from WCAG 2.2 Level AA where applicable. We evaluate this website through internal code reviews, automated accessibility checks, and manual keyboard navigation testing whenever we make meaningful updates.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 id="accessibility-measures" class="font-serif text-3xl font-semibold text-dusk">2. Measures We Take to Support Accessibility</h2>
+                        <p class="mt-3">To support assistive technologies and diverse browsing preferences across desktop and mobile devices, this site includes:</p>
+                        <ul class="mt-3 list-disc space-y-2 pl-5">
+                            <li><strong>Semantic structure &amp; landmarks:</strong> Clear HTML landmarks, descriptive page titles, and logical heading hierarchies across every page.</li>
+                            <li><strong>Keyboard navigation:</strong> A skip-to-main-content link, visible keyboard focus indicators, Escape-key dismissal for menus and dialogs, and focus management inside modals.</li>
+                            <li><strong>Screen-reader support:</strong> Meaningful text alternatives for images, ARIA live announcements for rotating testimonials, and clear labels on icon buttons and links that open in a new tab.</li>
+                            <li><strong>Color &amp; motion sensitivity:</strong> Text and interactive control contrast reviewed against WCAG 2.1 AA ratios, plus respect for system <code>prefers-reduced-motion</code> settings.</li>
+                            <li><strong>Media accessibility:</strong> Synchronized closed captions on our video testimonial.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 id="accessibility-limitations" class="font-serif text-3xl font-semibold text-dusk">3. Known Limitations &amp; Third-Party Tools</h2>
+                        <p class="mt-3">
+                            While we control the code on <strong>tonyshaker.com</strong>, a few linked or embedded tools are operated by third-party platforms outside our direct control—including <strong>Cal.com</strong> (for online intro-call scheduling), <strong>YouTube</strong> (for embedded video playback), and <strong>LinkedIn</strong>.
+                        </p>
+                        <p class="mt-3">
+                            If any third-party tool or part of this site creates a barrier for you—for example, if you have trouble booking a free 25-minute intro call through Cal.com—you can always email us directly at <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a> and we will happily schedule your call or share information in the format that works best for you.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 id="accessibility-feedback" class="font-serif text-3xl font-semibold text-dusk">4. Feedback, Accommodations &amp; Contact</h2>
+                        <p class="mt-3">
+                            We welcome your feedback on the accessibility of <strong>tonyshaker.com</strong>. If you encounter an accessibility barrier, notice an issue, or need an accommodation for a consultation or coaching session, please reach out:
+                        </p>
+                        <p class="mt-3">
+                            <strong>Tony Shaker LLC</strong><br>
+                            Email: <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>
+                        </p>
+                        <p class="mt-3">
+                            If you are reporting a website issue, letting us know the page URL and the browser or assistive technology you were using helps us fix it faster. We aim to respond to accessibility inquiries within 2 business days.
+                        </p>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="bg-[#264634] px-5 py-8 md:px-8 lg:px-12">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-white/80 md:flex-row">
+            <p>© 2026 Tony Shaker LLC</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
+                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
+                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
+                <a href="/companies" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
+                <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
+                <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
+                <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
+                <a href="/accessibility" aria-current="page" class="rounded font-semibold text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Unified event helper (sends to Umami & Clarity)
+        const isAnalyticsDebug = new URLSearchParams(window.location.search).has('debug_analytics');
+
+        function trackEvent(name, props = {}) {
+            if (typeof window.umami?.track === 'function') {
+                window.umami.track(name, props);
+            }
+            if (typeof window.clarity === 'function') {
+                window.clarity('event', name);
+            }
+            if (isAnalyticsDebug) {
+                console.log('[Analytics]', name, props);
+            }
+        }
+
+        // Persist incoming UTM parameters across pages and forward to all Cal.com CTAs
+        const incomingParams = new URLSearchParams(window.location.search);
+        const allUtmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        let storedUtms = {};
+
+        try {
+            storedUtms = JSON.parse(sessionStorage.getItem('ts_utm') || '{}');
+            let updated = false;
+            allUtmKeys.forEach((key) => {
+                const val = incomingParams.get(key);
+                if (val) {
+                    storedUtms[key] = val;
+                    updated = true;
+                }
+            });
+            if (updated) sessionStorage.setItem('ts_utm', JSON.stringify(storedUtms));
+        } catch (e) {}
+
+        document.querySelectorAll('a[data-cta]').forEach((link) => {
+            const placement = link.dataset.cta;
+            const url = new URL(link.href);
+
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach((key) => {
+                if (storedUtms[key]) url.searchParams.set(key, storedUtms[key]);
+            });
+
+            if (storedUtms.utm_content) {
+                url.searchParams.set('utm_content', `${storedUtms.utm_content}_${placement}`);
+            }
+
+            link.href = url.toString();
+
+            link.addEventListener('click', () => {
+                trackEvent('cta_click', {
+                    placement,
+                    source: url.searchParams.get('utm_source') || 'website'
+                });
+            });
+        });
+
+        // Secondary link tracking
+        document.querySelectorAll('a[data-track]').forEach((link) => {
+            link.addEventListener('click', () => {
+                trackEvent(link.dataset.track);
+            });
+        });
+
+        // Mobile hamburger menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        let isMenuOpen = false;
+
+        function setMobileMenu(open) {
+            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+            isMenuOpen = open;
+            if (!mobileMenu || !mobileMenuBtn) return;
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+            menuIconOpen?.classList.toggle('hidden', open);
+            menuIconClose?.classList.toggle('hidden', !open);
+            if (wasInsideMenu) mobileMenuBtn.focus();
+        }
+
+        if (mobileMenuBtn && mobileMenu) {
+            const header = document.getElementById('main-header');
+            document.addEventListener('click', (e) => {
+                if (isMenuOpen && !header?.contains(e.target)) setMobileMenu(false);
+            });
+
+            mobileMenuBtn.addEventListener('click', () => {
+                setMobileMenu(!isMenuOpen);
+                if (isMenuOpen) trackEvent('mobile_menu_open');
+            });
+
+            header?.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) setMobileMenu(false);
+                });
+            });
+
+            window.addEventListener('pageshow', () => {
+                if (isMenuOpen) setMobileMenu(false);
+            });
+
+            header?.addEventListener('focusout', (e) => {
+                if (isMenuOpen && e.relatedTarget && !header.contains(e.relatedTarget)) {
+                    setMobileMenu(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+            });
+        }
+
+        // On mobile/touch devices, remove target="_blank" from LinkedIn links so Universal Links
+        // hand off cleanly without leaving an empty about:blank tab in the browser
+        const isMobileDevice = window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobileDevice) {
+            document.querySelectorAll('a[href*="linkedin.com"]').forEach((link) => {
+                link.removeAttribute('target');
+            });
+        }
+
+        document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+            const ariaLabel = link.getAttribute('aria-label');
+            if (ariaLabel) {
+                if (!ariaLabel.includes('opens in a new tab')) {
+                    link.setAttribute('aria-label', `${ariaLabel} (opens in a new tab)`);
+                }
+            } else if (!link.querySelector('.sr-only')) {
+                const hint = document.createElement('span');
+                hint.className = 'sr-only';
+                hint.textContent = ' (opens in a new tab)';
+                link.appendChild(hint);
+            }
+        });
+    
+        // Lightweight native scroll reveals
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        const isInInitialView = (el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        };
+
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0, rootMargin: '0px' });
+
+            revealEls.forEach((el) => {
+                if (isInInitialView(el)) {
+                    el.classList.add('is-visible');
+                } else {
+                    revealObserver.observe(el);
+                }
+            });
+        } else {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+    </script>
+</body>
+</html>

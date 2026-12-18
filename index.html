@@ -388,7 +388,7 @@
         </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1" class="focus:outline-none">
 
         <!-- HERO SECTION (Bright, Optimistic Mountain Backdrop) -->
         <section class="relative flex min-h-[640px] items-center overflow-hidden bg-forest px-5 pb-20 pt-36 md:min-h-[680px] md:px-8 md:pb-24 md:pt-40 lg:min-h-[740px] lg:max-h-[840px] lg:px-12">
@@ -559,7 +559,7 @@
                     <div data-reveal data-delay="1" class="flex h-[580px] lg:h-[600px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
                         <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
                             <div class="flex items-center gap-3">
-                                <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/65">1 / 10</span>
+                                <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/75">1 / 10</span>
                                 <div id="quote-dots" class="hidden sm:flex items-center gap-1"></div>
                             </div>
 
@@ -574,7 +574,7 @@
                         </div>
 
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" class="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-6 py-6 md:px-9 md:py-7"></div>
+                        <div id="quote-slider" tabindex="0" role="region" aria-label="Client testimonial" class="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-6 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine md:px-9 md:py-7"></div>
                         <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
                     </div>
                 </div>
@@ -735,13 +735,14 @@
                 <a href="/pricing" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
                 <a href="/privacy" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
                 <a href="/terms" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Terms</a>
+                <a href="/accessibility" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Accessibility</a>
             </div>
         </div>
     </footer>
 
     <!-- Full Testimonial Modal -->
     <div id="testimonial-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-dusk/75 p-4 backdrop-blur-sm md:p-6">
-        <div id="testimonial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-author" tabindex="-1" class="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-dusk/15 bg-[#faf4eb] text-dusk shadow-warm focus:outline-none">
+        <div id="testimonial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-heading testimonial-modal-author" tabindex="-1" class="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-dusk/15 bg-[#faf4eb] text-dusk shadow-warm focus:outline-none">
             <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
                 <span id="testimonial-modal-heading" class="text-xs font-semibold uppercase tracking-[0.26em] text-pine">Full Review</span>
                 <button type="button" id="close-testimonial-modal" class="btn-icon-light" aria-label="Close full review">
@@ -749,7 +750,7 @@
                 </button>
             </div>
 
-            <div id="testimonial-modal-body" class="space-y-4 overflow-y-auto px-6 py-6 text-base leading-relaxed text-dusk/85 md:px-8 md:py-7 md:text-lg"></div>
+            <div id="testimonial-modal-body" tabindex="0" role="region" aria-label="Full testimonial content" class="space-y-4 overflow-y-auto px-6 py-6 text-base leading-relaxed text-dusk/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine md:px-8 md:py-7 md:text-lg"></div>
 
             <div id="testimonial-modal-footer" class="border-t border-dusk/10 bg-sand px-6 py-4 md:px-8"></div>
         </div>
@@ -1070,14 +1071,14 @@
             let actionHtml = '';
             if (hasVideoModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-ember transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <i class="fa-solid fa-circle-play text-base" aria-hidden="true"></i>
                         <span>Watch the full testimonial</span>
                     </button>
                 `;
             } else if (hasFullModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-ember transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Read full review</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     </button>
@@ -1198,7 +1199,7 @@
             if (e.key !== 'Tab') return;
 
             const focusable = testimonialModalDialog.querySelectorAll(
-                'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
             );
             if (!focusable.length) return;
 
@@ -1268,6 +1269,12 @@
 
             document.addEventListener('click', (e) => {
                 if (isMenuOpen && !header?.contains(e.target)) setMobileMenu(false);
+            });
+
+            header?.addEventListener('focusout', (e) => {
+                if (isMenuOpen && e.relatedTarget && !header.contains(e.relatedTarget)) {
+                    setMobileMenu(false);
+                }
             });
 
             document.addEventListener('keydown', (e) => {
