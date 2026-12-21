@@ -254,6 +254,24 @@
         .js-enabled [data-reveal][data-delay="2"] { transition-delay: 160ms; }
         .js-enabled [data-reveal][data-delay="3"] { transition-delay: 240ms; }
 
+
+        /* Quiet editorial client-company logo strip */
+        .client-logo-img {
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            filter: brightness(0);
+            opacity: 0.66;
+            transition: opacity 200ms ease;
+            user-select: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .client-logo-img:hover {
+                opacity: 0.92;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
             .js-enabled [data-reveal] {
@@ -341,7 +359,7 @@
     <main id="top" tabindex="-1" class="focus:outline-none pt-32 md:pt-36">
 
         <!-- HERO / INTRO -->
-        <section class="warm-bg px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-12 lg:px-12">
+        <section class="warm-bg px-5 pb-8 pt-8 md:px-8 md:pb-10 md:pt-12 lg:px-12">
             <div class="mx-auto max-w-7xl">
                 <a href="/" class="mb-6 inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-[0.22em] text-pine transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#f0e6d8]">
                     <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
@@ -357,6 +375,42 @@
                         The managers, directors, and senior ICs you rely on most are often carrying difficult decisions, competing priorities, and expanding scope without a candid sounding board. I provide private, practical 1-on-1 coaching built around each leader's real-world challenges, backed by over a decade of engineering and startup experience at Meta, Bloomberg, and early-stage teams.
                     </p>
                 </div>
+            </div>
+        </section>
+
+        <!-- TRUSTED BY LOGO STRIP -->
+        <section aria-labelledby="trusted-by-heading" class="warm-bg px-5 pb-10 md:px-8 md:pb-12 lg:px-12">
+            <div data-reveal class="mx-auto max-w-7xl border-t border-dusk/10 pt-8 md:pt-9">
+                <p id="trusted-by-heading" class="mb-6 text-left text-[11px] font-semibold uppercase tracking-[0.24em] text-pine sm:text-xs md:mb-7">
+                    Trusted by people from
+                </p>
+
+                <ul aria-label="Companies where coaching clients and mentees have worked" class="grid grid-cols-2 items-center justify-items-start gap-x-8 gap-y-6 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-7 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-x-6">
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/amazon.svg" alt="Amazon" decoding="async" class="client-logo-img h-[22px] md:h-[25px] translate-y-[3px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/bloomberg.svg" alt="Bloomberg" decoding="async" class="client-logo-img h-[18px] md:h-[21px] translate-y-[2px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/google.svg" alt="Google" decoding="async" class="client-logo-img h-[21px] md:h-[24px] translate-y-[2px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/pwc.svg" alt="PwC" decoding="async" class="client-logo-img h-[24px] md:h-[28px] -translate-y-[1px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/meta.svg" alt="Meta" decoding="async" class="client-logo-img h-[18px] md:h-[20px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/square.svg" alt="Square" decoding="async" class="client-logo-img h-[19px] md:h-[22px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/deloitte.svg" alt="Deloitte" decoding="async" class="client-logo-img h-[17px] md:h-[19px]">
+                    </li>
+                    <li class="flex items-center justify-start lg:justify-center">
+                        <img src="/logos/cnbc.svg" alt="CNBC" decoding="async" class="client-logo-img h-[35px] md:h-[40px] -translate-y-[2px]">
+                    </li>
+                </ul>
             </div>
         </section>
 
