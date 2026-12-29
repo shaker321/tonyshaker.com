@@ -669,7 +669,7 @@
                     </div>
 
                     <!-- Elevated Warm Cream Testimonial Card (sized so testimonials fit cleanly without scrolling) -->
-                    <div data-reveal data-delay="1" class="flex h-[580px] lg:h-[600px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
+                    <div data-reveal data-delay="1" class="flex h-[580px] md:h-[520px] lg:h-[600px] xl:h-[520px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
                         <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
                             <div class="flex items-center gap-3">
                                 <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/75">1 / 11</span>
@@ -687,7 +687,7 @@
                         </div>
 
                         <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" tabindex="0" role="region" aria-label="Client testimonial" class="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-6 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine md:px-9 md:py-7"></div>
+                        <div id="quote-slider" tabindex="0" role="region" aria-label="Client testimonial" class="relative flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine md:px-9 md:py-7"></div>
                         <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
                     </div>
                 </div>
@@ -1213,13 +1213,13 @@
             }
 
             quoteSlider.innerHTML = `
-                <div>
+                <div class="my-auto">
                     <div id="quote-copy-block" class="space-y-3.5 text-[16px] italic leading-[1.65] text-dusk/85 md:text-[17.5px] ${isInteractive ? 'cursor-pointer' : ''}">
                         ${paragraphsHtml}
                     </div>
                     ${actionHtml}
                 </div>
-                <div class="mt-6 border-t border-dusk/10 pt-4">
+                <div class="mt-6 shrink-0 border-t border-dusk/10 pt-4">
                     ${renderAuthorHtml(item, false)}
                 </div>
             `;
