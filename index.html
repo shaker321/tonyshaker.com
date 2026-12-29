@@ -668,9 +668,9 @@
                         </p>
                     </div>
 
-                    <!-- Elevated Warm Cream Testimonial Card (sized so testimonials fit cleanly without scrolling) -->
-                    <div data-reveal data-delay="1" class="flex h-[580px] md:h-[520px] lg:h-[600px] xl:h-[520px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
-                        <div class="flex items-center justify-between border-b border-dusk/10 px-6 py-4 md:px-8">
+                    <!-- Elevated Warm Cream Testimonial Card (pinned header & author footer, scrollable quote body) -->
+                    <div id="testimonial-card" data-reveal data-delay="1" class="flex h-[580px] md:h-[520px] lg:h-[600px] xl:h-[520px] flex-col overflow-hidden rounded-[26px] border border-white/20 bg-[#faf4eb]/95 text-dusk shadow-warm backdrop-blur-sm">
+                        <div class="flex shrink-0 items-center justify-between border-b border-dusk/10 px-5 py-3.5 sm:px-6 sm:py-4 md:px-8">
                             <div class="flex items-center gap-3">
                                 <span id="quote-status" class="text-xs font-semibold tabular-nums text-dusk/75">1 / 11</span>
                                 <div id="quote-dots" class="hidden sm:flex items-center gap-1"></div>
@@ -686,8 +686,16 @@
                             </div>
                         </div>
 
-                        <!-- Dynamic testimonial slide renders here -->
-                        <div id="quote-slider" tabindex="0" role="region" aria-label="Client testimonial" class="relative flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine md:px-9 md:py-7"></div>
+                        <!-- Dynamic testimonial quote renders here -->
+                        <div class="relative flex min-h-0 flex-1 flex-col">
+                            <div id="quote-slider" tabindex="0" role="region" aria-label="Client testimonial" class="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-5 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pine sm:px-6 sm:py-6 md:px-9 md:py-6"></div>
+                            <div id="quote-scroll-fade" aria-hidden="true" class="pointer-events-none absolute inset-x-[2px] bottom-[2px] h-10 bg-gradient-to-t from-[#faf4eb] via-[#faf4eb]/85 to-transparent opacity-0 transition-opacity duration-200"></div>
+                        </div>
+
+                        <!-- Pinned client attribution footer (always visible across all screen sizes) -->
+                        <div class="shrink-0 border-t border-dusk/10 px-5 py-3.5 sm:px-6 sm:py-4 md:px-9">
+                            <div id="quote-footer"></div>
+                        </div>
                         <p id="quote-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
                     </div>
                 </div>
@@ -1041,7 +1049,10 @@
         ];
 
         // Testimonial slider & modal logic
+        const testimonialCard = document.getElementById('testimonial-card');
         const quoteSlider = document.getElementById('quote-slider');
+        const quoteFooter = document.getElementById('quote-footer');
+        const quoteScrollFade = document.getElementById('quote-scroll-fade');
         const quoteDotsContainer = document.getElementById('quote-dots');
         const quoteStatus = document.getElementById('quote-status');
         const prevQuote = document.getElementById('prev-quote');
@@ -1182,6 +1193,13 @@
             quoteDotsContainer.appendChild(dot);
         });
 
+        function updateQuoteScrollFade() {
+            if (!quoteSlider || !quoteScrollFade) return;
+            const hasMoreBelow = (quoteSlider.scrollHeight - quoteSlider.clientHeight - quoteSlider.scrollTop) > 4;
+            quoteScrollFade.classList.toggle('opacity-100', hasMoreBelow);
+            quoteScrollFade.classList.toggle('opacity-0', !hasMoreBelow);
+        }
+
         function renderQuoteSlide(item, announce) {
             const hasVideoModal = Boolean(item.youtubeUrl);
             const hasFullModal = Array.isArray(item.full) && item.full.length > 0;
@@ -1198,14 +1216,14 @@
             let actionHtml = '';
             if (hasVideoModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-3.5 sm:mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <i class="fa-solid fa-circle-play text-base" aria-hidden="true"></i>
                         <span>Watch the full testimonial</span>
                     </button>
                 `;
             } else if (hasFullModal) {
                 actionHtml = `
-                    <button type="button" id="open-full-review-btn" class="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
+                    <button type="button" id="open-full-review-btn" class="mt-3.5 sm:mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#b54808] transition hover:text-ember-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2">
                         <span>Read full review</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                     </button>
@@ -1214,16 +1232,18 @@
 
             quoteSlider.innerHTML = `
                 <div class="my-auto">
-                    <div id="quote-copy-block" class="space-y-3.5 text-[16px] italic leading-[1.65] text-dusk/85 md:text-[17.5px] ${isInteractive ? 'cursor-pointer' : ''}">
+                    <div id="quote-copy-block" class="space-y-3 text-[15px] italic leading-[1.58] text-dusk/85 sm:space-y-3.5 sm:text-[16px] sm:leading-[1.65] md:text-[17.5px] ${isInteractive ? 'cursor-pointer' : ''}">
                         ${paragraphsHtml}
                     </div>
                     ${actionHtml}
                 </div>
-                <div class="mt-6 shrink-0 border-t border-dusk/10 pt-4">
-                    ${renderAuthorHtml(item, false)}
-                </div>
             `;
+            if (quoteFooter) {
+                quoteFooter.innerHTML = renderAuthorHtml(item, false);
+            }
             quoteSlider.scrollTop = 0;
+            updateQuoteScrollFade();
+            requestAnimationFrame(updateQuoteScrollFade);
 
             if (isInteractive) {
                 const openBtn = document.getElementById('open-full-review-btn');
@@ -1267,21 +1287,35 @@
                 return;
             }
 
+            const animatedEls = [quoteSlider, quoteFooter].filter(Boolean);
             clearTimeout(quoteTransitionTimer);
-            quoteSlider.style.transition = 'opacity 140ms ease, transform 140ms ease';
-            quoteSlider.style.opacity = '0';
-            quoteSlider.style.transform = `translateX(${direction > 0 ? '-10px' : '10px'})`;
+            if (quoteScrollFade) {
+                quoteScrollFade.classList.remove('opacity-100');
+                quoteScrollFade.classList.add('opacity-0');
+            }
+            animatedEls.forEach((el) => {
+                el.style.transition = 'opacity 140ms ease, transform 140ms ease';
+                el.style.opacity = '0';
+                el.style.transform = `translateX(${direction > 0 ? '-10px' : '10px'})`;
+            });
 
             quoteTransitionTimer = setTimeout(() => {
                 renderQuoteSlide(item, announce);
-                quoteSlider.style.transition = 'none';
-                quoteSlider.style.transform = `translateX(${direction > 0 ? '10px' : '-10px'})`;
+                animatedEls.forEach((el) => {
+                    el.style.transition = 'none';
+                    el.style.transform = `translateX(${direction > 0 ? '10px' : '-10px'})`;
+                });
                 void quoteSlider.offsetWidth;
-                quoteSlider.style.transition = 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
-                quoteSlider.style.opacity = '1';
-                quoteSlider.style.transform = 'translateX(0)';
+                animatedEls.forEach((el) => {
+                    el.style.transition = 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateX(0)';
+                });
             }, 140);
         }
+
+        quoteSlider.addEventListener('scroll', updateQuoteScrollFade, { passive: true });
+        document.fonts?.ready.then(updateQuoteScrollFade);
 
         prevQuote.addEventListener('click', () => {
             showQuote(currentQuote - 1);
@@ -1295,12 +1329,13 @@
         // Subtle touch swipe support on mobile for testimonials
         let touchStartX = 0;
         let touchStartY = 0;
-        quoteSlider.addEventListener('touchstart', (e) => {
+        const swipeTarget = testimonialCard || quoteSlider;
+        swipeTarget.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].clientX;
             touchStartY = e.changedTouches[0].clientY;
         }, { passive: true });
 
-        quoteSlider.addEventListener('touchend', (e) => {
+        swipeTarget.addEventListener('touchend', (e) => {
             const dx = e.changedTouches[0].clientX - touchStartX;
             const dy = e.changedTouches[0].clientY - touchStartY;
             if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -1416,6 +1451,7 @@
         window.addEventListener('resize', () => {
             if (isMenuOpen && window.innerWidth >= 1024) setMobileMenu(false);
             updateHeaderBg();
+            updateQuoteScrollFade();
         });
         updateHeaderBg();
 
