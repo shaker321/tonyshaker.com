@@ -843,15 +843,15 @@
     <!-- FOOTER -->
     <footer class="bg-[#264634] px-5 pb-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/80 md:flex-row">
-            <p>© 2026 Tony Shaker LLC</p>
+            <p>© 2027 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
                 <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                 </a>
-                <a href="/#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
-                <a href="/#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
-                <a href="/#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
+                <a href="#about" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">About</a>
+                <a href="#testimonials" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Testimonials</a>
+                <a href="#services" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Services</a>
                 <a href="/companies/" data-track="companies_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">For Companies</a>
                 <a href="/pricing/" data-track="pricing_footer_click" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Pricing &amp; FAQ</a>
                 <a href="/privacy/" class="rounded transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]">Privacy</a>
@@ -1403,8 +1403,8 @@
             header.classList.toggle('shadow-[0_6px_24px_rgba(20,34,26,0.18)]', shouldBeSolid);
         }
 
-        function setMobileMenu(open) {
-            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+        function setMobileMenu(open, restoreFocus = false) {
+            const wasInsideMenu = !open && restoreFocus && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -1443,7 +1443,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false, true);
             });
         }
 

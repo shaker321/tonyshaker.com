@@ -399,7 +399,7 @@
                         </p>
                         <p class="mt-3">
                             <strong>Tony Shaker LLC</strong><br>
-                            Email: <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>
+                            Email: <a href="mailto:hello@tonyshaker.com" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">hello@tonyshaker.com</a>
                         </p>
                     </section>
                 </div>
@@ -409,7 +409,7 @@
 
     <footer class="bg-[#264634] px-5 py-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-white/80 md:flex-row">
-            <p>© 2026 Tony Shaker LLC</p>
+            <p>© 2027 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
                 <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
@@ -497,8 +497,8 @@
         const menuIconClose = document.getElementById('menu-icon-close');
         let isMenuOpen = false;
 
-        function setMobileMenu(open) {
-            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+        function setMobileMenu(open, restoreFocus = false) {
+            const wasInsideMenu = !open && restoreFocus && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -541,7 +541,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false, true);
             });
         }
 

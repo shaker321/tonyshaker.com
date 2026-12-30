@@ -353,7 +353,7 @@
                         </p>
                         <ul class="mt-3 list-disc space-y-3 pl-5">
                             <li>
-                                <strong>Microsoft Clarity:</strong> We partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and market our services. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine the popularity of services and online activity. Additionally, we use this information for site optimization and fraud/security purposes. For more information about how Microsoft collects and uses your data, visit the <a href="https://privacy.microsoft.com/en-US/privacystatement" target="_blank" rel="noopener noreferrer" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">Microsoft Privacy Statement</a>.
+                                <strong>Microsoft Clarity:</strong> We partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and market our services. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine the popularity of services and online activity. Additionally, we use this information for site optimization and fraud/security purposes. For more information about how Microsoft collects and uses your data, visit the <a href="https://privacy.microsoft.com/en-US/privacystatement" target="_blank" rel="noopener noreferrer" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">Microsoft Privacy Statement</a>.
                             </li>
                             <li>
                                 <strong>Umami Cloud:</strong> We use Umami, a privacy-focused, cookieless analytics service, to measure aggregate page views, referring websites, button clicks, and general device/location trends without tracking you across other websites.
@@ -411,7 +411,7 @@
                     <section>
                         <h2 id="privacy-choices" class="font-serif text-3xl font-semibold text-dusk">6. Your Choices &amp; Privacy Rights</h2>
                         <p class="mt-3">
-                            You can disable cookies through your browser settings, enable a browser <strong>Global Privacy Control (GPC)</strong> signal (which this site automatically honors by disabling analytics and session replay scripts), or opt out directly by visiting <a href="/?no_track=1" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">tonyshaker.com/?no_track=1</a> (which sets a local opt-out preference in your browser). Depending on where you live, you may also have the right to request access to, correction of, or deletion of personal information we hold about you. To make a request, email <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>.
+                            You can disable cookies through your browser settings, enable a browser <strong>Global Privacy Control (GPC)</strong> signal (which this site automatically honors by disabling analytics and session replay scripts), or opt out directly by visiting <a href="/?no_track=1" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">tonyshaker.com/?no_track=1</a> (which sets a local opt-out preference in your browser). Depending on where you live, you may also have the right to request access to, correction of, or deletion of personal information we hold about you. To make a request, email <a href="mailto:hello@tonyshaker.com" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">hello@tonyshaker.com</a>.
                         </p>
                     </section>
 
@@ -429,7 +429,7 @@
                         </p>
                         <p class="mt-3">
                             <strong>Tony Shaker LLC</strong><br>
-                            Email: <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>
+                            Email: <a href="mailto:hello@tonyshaker.com" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">hello@tonyshaker.com</a>
                         </p>
                     </section>
                 </div>
@@ -439,7 +439,7 @@
 
     <footer class="bg-[#264634] px-5 py-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-white/80 md:flex-row">
-            <p>© 2026 Tony Shaker LLC</p>
+            <p>© 2027 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
                 <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
@@ -527,8 +527,8 @@
         const menuIconClose = document.getElementById('menu-icon-close');
         let isMenuOpen = false;
 
-        function setMobileMenu(open) {
-            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+        function setMobileMenu(open, restoreFocus = false) {
+            const wasInsideMenu = !open && restoreFocus && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -571,7 +571,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false, true);
             });
         }
 

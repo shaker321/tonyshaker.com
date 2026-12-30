@@ -16,11 +16,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tonyshaker.com/companies/">
     <meta property="og:title" content="For Companies | Tony Shaker Career Coaching">
-    <meta property="og:description" content="1-on-1 coaching for your leaders—grounded in over a decade at Meta, Bloomberg, and startups.">
+    <meta property="og:description" content="1-on-1 coaching for your leaders, grounded in over a decade at Meta, Bloomberg, and startups.">
     <meta property="og:image" content="https://tonyshaker.com/me.jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="For Companies | Tony Shaker Career Coaching">
-    <meta name="twitter:description" content="1-on-1 coaching for your leaders—grounded in over a decade at Meta, Bloomberg, and startups.">
+    <meta name="twitter:description" content="1-on-1 coaching for your leaders, grounded in over a decade at Meta, Bloomberg, and startups.">
     <meta name="twitter:image" content="https://tonyshaker.com/me.jpeg">
 
     <!-- Analytics: Umami Cloud & Microsoft Clarity -->
@@ -553,7 +553,7 @@
 
     <footer class="bg-[#264634] px-5 pb-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-sm text-white/80 md:flex-row">
-            <p>© 2026 Tony Shaker LLC</p>
+            <p>© 2027 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
                 <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
@@ -644,8 +644,8 @@
         const menuIconClose = document.getElementById('menu-icon-close');
         let isMenuOpen = false;
 
-        function setMobileMenu(open) {
-            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+        function setMobileMenu(open, restoreFocus = false) {
+            const wasInsideMenu = !open && restoreFocus && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -688,7 +688,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false, true);
             });
         }
 

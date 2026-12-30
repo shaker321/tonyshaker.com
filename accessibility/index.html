@@ -315,7 +315,7 @@
                 <p class="mt-4 text-sm text-dusk/70">Last updated: December 30, 2026</p>
 
                 <div class="mt-6 rounded-2xl border border-pine/20 bg-[#e6ede0] p-5">
-                    <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> We want tonyshaker.com to work smoothly for everyone—whether you use a keyboard, screen reader, zoom, or touch. If anything gets in your way, email us directly and we will help you right away and fix the issue.</p>
+                    <p class="text-sm leading-relaxed text-dusk/85"><strong>Plain-English summary:</strong> We want tonyshaker.com to work smoothly for everyone, whether you use a keyboard, screen reader, zoom, or touch. If anything gets in your way, email us directly and we will help you right away and fix the issue.</p>
                     <nav aria-label="Accessibility statement sections" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-pine">
                         <a class="rounded underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#e6ede0]" href="#accessibility-commitment">Commitment</a>
                         <a class="rounded underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#e6ede0]" href="#accessibility-measures">Measures</a>
@@ -353,10 +353,10 @@
                     <section>
                         <h2 id="accessibility-limitations" class="font-serif text-3xl font-semibold text-dusk">3. Known Limitations &amp; Third-Party Tools</h2>
                         <p class="mt-3">
-                            While we control the code on <strong>tonyshaker.com</strong>, a few linked or embedded tools are operated by third-party platforms outside our direct control—including <strong>Cal.com</strong> (for online intro-call scheduling), <strong>YouTube</strong> (for embedded video playback), and <strong>LinkedIn</strong>.
+                            While we control the code on <strong>tonyshaker.com</strong>, a few linked or embedded tools are operated by third-party platforms outside our direct control, including <strong>Cal.com</strong> (for online intro-call scheduling), <strong>YouTube</strong> (for embedded video playback), and <strong>LinkedIn</strong>.
                         </p>
                         <p class="mt-3">
-                            If any third-party tool or part of this site creates a barrier for you—for example, if you have trouble booking a free 25-minute intro call through Cal.com—you can always email us directly at <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a> and we will happily schedule your call or share information in the format that works best for you.
+                            If any third-party tool or part of this site creates a barrier for you (for example, if you have trouble booking a free 25-minute intro call through Cal.com), you can always email us directly at <a href="mailto:hello@tonyshaker.com" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">hello@tonyshaker.com</a> and we will happily schedule your call or share information in the format that works best for you.
                         </p>
                     </section>
 
@@ -367,7 +367,7 @@
                         </p>
                         <p class="mt-3">
                             <strong>Tony Shaker LLC</strong><br>
-                            Email: <a href="mailto:hello@tonyshaker.com" class="font-medium text-pine underline underline-offset-4 hover:text-[#c44f0a]">hello@tonyshaker.com</a>
+                            Email: <a href="mailto:hello@tonyshaker.com" class="rounded font-medium text-pine underline underline-offset-4 transition hover:text-[#c44f0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf4eb]">hello@tonyshaker.com</a>
                         </p>
                         <p class="mt-3">
                             If you are reporting a website issue, letting us know the page URL and the browser or assistive technology you were using helps us fix it faster. We aim to respond to accessibility inquiries within 2 business days.
@@ -380,7 +380,7 @@
 
     <footer class="bg-[#264634] px-5 py-8 md:px-8 lg:px-12">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-white/80 md:flex-row">
-            <p>© 2026 Tony Shaker LLC</p>
+            <p>© 2027 Tony Shaker LLC</p>
 
             <div class="flex flex-wrap items-center justify-center gap-6">
                 <a href="https://linkedin.com/in/tonyshaker" target="_blank" rel="noopener noreferrer" data-track="linkedin_footer_click" class="rounded text-lg transition hover:text-sunflower focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunflower focus-visible:ring-offset-2 focus-visible:ring-offset-[#264634]" aria-label="LinkedIn">
@@ -468,8 +468,8 @@
         const menuIconClose = document.getElementById('menu-icon-close');
         let isMenuOpen = false;
 
-        function setMobileMenu(open) {
-            const wasInsideMenu = !open && mobileMenu?.contains(document.activeElement);
+        function setMobileMenu(open, restoreFocus = false) {
+            const wasInsideMenu = !open && restoreFocus && mobileMenu?.contains(document.activeElement);
             isMenuOpen = open;
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !open);
@@ -512,7 +512,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false);
+                if (e.key === 'Escape' && isMenuOpen) setMobileMenu(false, true);
             });
         }
 
